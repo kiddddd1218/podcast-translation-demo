@@ -1,0 +1,21 @@
+{
+  "title": "Episode 186: Supercomputing",
+  "content": [
+    {
+      "speaker": "Andres Almeida",
+      "text": "From predicting the quiet thump of a supersonic aircraft to helping NASA study potential hazards in space, supercomputers play a critical role in solving some of aerospace’s most complex challenges. On this episode of Small Steps, Giant Leaps, Dr. Marian Nemec, branch chief of computational physics at NASA Ames Research Center in Silicon Valley, California, takes us inside the world of NASA supercomputing. He explains how powerful computing systems help engineers simulate real-world conditions, refine spacecraft and aircraft designs, and make more informed decisions before hardware is ever built or tested."
+    },
+    {
+      "speaker": "Marian Nemec",
+      "text": "Thank you for inviting me. I look forward to this interview."
+    },
+    {
+      "speaker": "Andres Almeida",
+      "text": "Same here. Can you tell us a bit more about what you do? What is your role at NASA?"
+    },
+    {
+      "speaker": "Marian Nemec",
+      "text": "Currently, I have two roles at NASA. One is, I’m a branch chief for computational physics. This is a branch that’s within the Advanced Supercomputing Division at NASA Ames. We’re out in Silicon Valley in California, and we do a lot of simulation work for all of the agency. My second role is the team lead for part of the X-59 program that has to do with prediction tool development and validation. And so, there we’re looking after all the simulations that have to do with noise predictions and performance of the X-59 for NASA."
+    }
+  ]
+}
