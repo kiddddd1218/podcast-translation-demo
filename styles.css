@@ -182,6 +182,23 @@ audio { width: 100%; height: 38px; outline: none; }
   margin-bottom: 4px;
 }
 .col-en p, .col-zh p { margin: 0; white-space: pre-wrap; }
+.variants-wrap { display: grid; gap: 10px; margin-bottom: 12px; }
+.variant-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 11px 12px;
+}
+.variant-card.highlight { background: #eff6ff; border-color: #93c5fd; }
+.variant-card.warn { background: #fff7ed; border-color: #fed7aa; }
+.variant-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+.variant-name { font-weight: 700; font-size: 13px; color: var(--ink); }
+.variant-stats { font-size: 11px; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.badge.warn { background: #ffedd5; color: #c2410c; }
+.ref-box { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+.ref-box summary { font-weight: 700; font-size: 12.5px; cursor: pointer; color: var(--ink); }
+.ref-item { margin-top: 8px; }
+.ref-item .ref-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 .footer {
   margin-top: 28px;
   text-align: center;

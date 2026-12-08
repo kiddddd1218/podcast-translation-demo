@@ -1,5 +1,134 @@
 window.DEMO_EPISODES = [
   {
+    "id": "00_tts_bakeoff",
+    "badge": "v1.2 TTS & Translation Bake-Off",
+    "domain": "Astrophysics & Timekeeping · Engine Comparison",
+    "source_url": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/telling-time-on-other-worlds/",
+    "metrics": {
+      "ttfa": "5.5s load (VoxCPM2)",
+      "turns": "5 turns (2 speakers · Dane Turner + Kevin Coggins)",
+      "mode": "Clean Ref + DeepSeek-V4-Pro + Multi-TTS A/B",
+      "notes": "Compare VoxCPM2, IndexTTS-2, Fixed Qwen3-TTS, and Old v1.0 side by side"
+    },
+    "wav_note": "Initial 5 turns (0:00–1:58, 24 kHz mono WAV)",
+    "full_mp3": null,
+    "en_title": "Telling Time on Other Worlds (TTS Engine Bake-Off)",
+    "zh_title": "TTS 引擎对比：在其他星球上计时（v1.2 听感评测）",
+    "speakers": [
+      "Dane Turner",
+      "Kevin Coggins"
+    ],
+    "cover": "assets/00_tts_bakeoff/cover.png",
+    "en_wav": "assets/00_tts_bakeoff/initial_en_5turns.wav",
+    "zh_wav": "assets/00_tts_bakeoff/voxcpm2_tuned_15step.mp3",
+    "zh_mp3": "assets/00_tts_bakeoff/voxcpm2_tuned_15step.mp3",
+    "en_wav_dur": 118.0,
+    "zh_wav_dur": 99.23,
+    "zh_mp3_dur": 99.23,
+    "ref_clips": [
+      {
+        "speaker": "Dane Turner (Host)",
+        "meta": "20.0–28.5s · 40.5 dB SNR dry studio",
+        "wav": "assets/00_tts_bakeoff/ref_dane_turner.wav"
+      },
+      {
+        "speaker": "Kevin Coggins (Guest)",
+        "meta": "106.3–114.4s · 34.6 dB SNR dry studio",
+        "wav": "assets/00_tts_bakeoff/ref_kevin_coggins.wav"
+      }
+    ],
+    "variants": [
+      {
+        "name": "A. IndexTTS-2 (Bilibili Conformer + BigVGAN2 · DeepSeek-V4-Pro)",
+        "badge": "Top Speaker Sim (0.71) · 0.99% CER",
+        "badge_cls": "teal",
+        "style": "highlight",
+        "audio": "assets/00_tts_bakeoff/indextts2_clone.mp3",
+        "stats": "CER 0.99% · Sim 0.71 · SNR 32 dB · RTF 0.98 · 112s"
+      },
+      {
+        "name": "B. VoxCPM2 Ultimate (48 kHz, Ref + EN Text · DeepSeek-V4-Pro)",
+        "badge": "48 kHz · 629 MiB RAM · High Sim",
+        "badge_cls": "teal",
+        "style": "highlight",
+        "audio": "assets/00_tts_bakeoff/voxcpm2_ultimate.mp3",
+        "stats": "CER 3.77% · Sim 0.67 · SNR 47 dB · RTF 0.89 · 103s"
+      },
+      {
+        "name": "C. VoxCPM2 Tuned (48 kHz, 15-step Ref-Only · DeepSeek-V4-Pro)",
+        "badge": "0.79% CER · Cleanest Mandarin",
+        "badge_cls": "teal",
+        "style": "highlight",
+        "audio": "assets/00_tts_bakeoff/voxcpm2_tuned_15step.mp3",
+        "stats": "CER 0.79% · Sim 0.49 · SNR 36 dB · T0 intra-cos 0.70–0.81 · RTF 1.23 · 99s"
+      },
+      {
+        "name": "D. VoxCPM2 Fast (48 kHz, 10-step Ref-Only · DeepSeek-V4-Pro)",
+        "badge": "Fastest 48 kHz · RTF 0.88",
+        "badge_cls": "teal",
+        "style": "",
+        "audio": "assets/00_tts_bakeoff/voxcpm2_refclone.mp3",
+        "stats": "CER 2.38% · Sim 0.59 · SNR 43 dB · RTF 0.88 · 99s"
+      },
+      {
+        "name": "E. Qwen3-TTS-1.7B (Fixed Ref + Chunker + Smooth Pipe · x-vector)",
+        "badge": "Fixed Qwen3 x-vec",
+        "badge_cls": "",
+        "style": "",
+        "audio": "assets/00_tts_bakeoff/qwen3_xvec_fixed.mp3",
+        "stats": "CER 1.19% · Sim 0.59 · SNR 47 dB · RTF 1.00 · 112s"
+      },
+      {
+        "name": "F. Qwen3-TTS-1.7B (Fixed Ref + ICL English Prompt)",
+        "badge": "High Sim · EN Tail Leak",
+        "badge_cls": "warn",
+        "style": "",
+        "audio": "assets/00_tts_bakeoff/qwen3_icl_fixed.mp3",
+        "stats": "CER 10.32% · Sim 0.69 · SNR 31 dB · RTF 0.96 · 104s"
+      },
+      {
+        "name": "G. Old v1.0 Baseline (Broken Music-Bumper Ref + HY-MT2-7B)",
+        "badge": "Before Fix (Turns 0-3)",
+        "badge_cls": "warn",
+        "style": "warn",
+        "audio": "assets/00_tts_bakeoff/old_v10_broken.mp3",
+        "stats": "Old timed ref sliced 73.8..79.6s music bumper -> voice switches & noise"
+      }
+    ],
+    "turns": [
+      {
+        "idx": 1,
+        "speaker": "Dane Turner",
+        "en": "Houston We Have a Podcast. Welcome to the official podcast of the NASA Johnson Space Center. Episode 419: Telling Time on Other Worlds. I’m Dane Turner, and I’ll be your host today. On this podcast, we bring in the experts, scientists, engineers, and astronauts, all to let you know what’s going on in the world of human spaceflight and more. Days, hours, minutes. Time is so ubiquitous to our everyday lives that we often just think of it as numbers on a clock face. We forget that these numbers are tied to the motion of our planet. But what do we do when we aren’t on Earth? How do we tell time in a place where maybe morning, afternoon, and evening don’t necessarily align with our typical Earthly 24 hour day, or even seconds themselves may tick faster on the Moon? On this episode, we have Kevin Coggins, Deputy Associate Administrator for NASA’s Space Communication and Navigation or SCaN program, to help us understand how NASA plans to keep time on other planetary bodies, and why accurate time keeping is so important to space flight. Let’s get started.",
+        "zh": "休斯顿，我们有播客。欢迎收听美国宇航局约翰逊航天中心的官方播客。第419期：在其他世界报时。我是戴恩·特纳，今天由我来主持。在这个播客里，我们会请来专家、科学家、工程师和宇航员，带大家了解载人航天以及更多领域的最新动态。天、小时、分钟，时间在我们的日常生活中无处不在，以至于我们常常只把它当作表盘上的数字。我们忘了这些数字其实和地球自身的运动紧密相连。可如果我们不在地球上，又该怎么办呢？在一个早晨、下午和晚上未必能对应地球上24小时昼夜的地方，我们怎么报时？甚至在月球上，连秒本身都可能走得更快。本期节目我们请到了凯文·科金斯，他是美国宇航局空间通信与导航项目，也就是SCaN的副助理局长，来帮我们理解NASA打算如何在其他行星天体上计时，以及为什么精确计时对太空飞行如此重要。让我们开始吧。"
+      },
+      {
+        "idx": 2,
+        "speaker": "Dane Turner",
+        "en": "Hi, Kevin. Thank you so much for coming on Houston We Have a Podcast today.",
+        "zh": "你好，凯文。非常感谢你今天能来参加“休斯顿，我们有播客”。"
+      },
+      {
+        "idx": 3,
+        "speaker": "Kevin Coggins",
+        "en": "Hey, thanks for having me.",
+        "zh": "嘿，谢谢你们邀请我来。"
+      },
+      {
+        "idx": 4,
+        "speaker": "Dane Turner",
+        "en": "Can you tell us a little bit about your background and how you got started at NASA?",
+        "zh": "能先给我们简单介绍一下你的背景，以及你是怎么进入美国宇航局工作的吗？"
+      },
+      {
+        "idx": 5,
+        "speaker": "Kevin Coggins",
+        "en": "Yeah. So let’s see it’s a strange background. It’s a strange loop that got me to NASA. Joined the Marine Corps at 17. I’m an electrical engineer. Worked in the defense and aerospace industry for many years. Found myself doing position navigation and timing for the Department of War, and then, lo and behold, I found myself doing Space Communications and Navigation at NASA.",
+        "zh": "好的。这么说吧，我的背景挺特别的，能来到美国宇航局，走的是一条挺奇妙的弯路。我17岁就加入了海军陆战队，本身是电气工程师出身，在国防和航空航天行业干了很多年。后来发现自己一直在为国防部做定位、导航和授时相关的工作，再然后，你瞧，我就到了美国宇航局，开始负责空间通信与导航这块儿了。"
+      }
+    ]
+  },
+  {
     "id": "01_physics_time",
     "badge": "Unseen Holdout · Timed",
     "domain": "Astrophysics & Timekeeping",

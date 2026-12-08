@@ -99,6 +99,67 @@
         </div>`;
     }).join("");
 
+    const refBlock = (ep.ref_clips && ep.ref_clips.length) ? `
+      <details class="ref-box">
+        <summary>Extracted Speaker Voice References (${ep.ref_clips.length} clean EN clips)</summary>
+        ${ep.ref_clips.map((rc) => `
+          <div class="ref-item">
+            <div class="ref-lbl">${esc(rc.speaker)} &middot; ${esc(rc.meta)}</div>
+            <audio controls preload="metadata"><source src="${esc(rc.wav)}" type="audio/wav" /></audio>
+          </div>
+        `).join("")}
+      </details>` : "";
+
+    const zhBlock = (ep.variants && ep.variants.length) ? `
+      <div class="audio-card zh">
+        <div class="audio-head">
+          <span class="audio-title">2. Chinese TTS Engine Bake-Off (Same DeepSeek Script)</span>
+          <span class="btn-row">
+            ${[1.0, 1.25, 1.5].map((r) => `<button class="pill-btn ${playbackRate === r ? "active" : ""}" data-rate="${r}" type="button">${r}&times;</button>`).join("")}
+          </span>
+        </div>
+        <div class="variants-wrap">
+          ${ep.variants.map((v) => `
+            <div class="variant-card ${esc(v.style || "")}">
+              <div class="variant-head">
+                <span class="variant-name">${esc(v.name)}</span>
+                <span class="badge ${esc(v.badge_cls || "")}">${esc(v.badge)}</span>
+              </div>
+              <audio controls preload="metadata">
+                <source src="${esc(v.audio)}" type="${esc(v.mime || "audio/mpeg")}" />
+              </audio>
+              <div class="variant-stats">
+                <span>${esc(v.stats)}</span>
+                <span>
+                  ${v.wav ? `<a class="dl-link" href="${esc(v.wav)}" download>WAV</a> &middot; ` : ""}
+                  <a class="dl-link" href="${esc(v.audio)}" download>MP3</a>
+                </span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>` : `
+      <div class="audio-card zh">
+        <div class="audio-head">
+          <span class="audio-title">2. Translated Chinese Podcast</span>
+          <div class="btn-row">
+            <button class="pill-btn ${zhFormat === "wav" ? "active" : ""}" data-fmt="wav" type="button">WAV (${fmtDur(ep.zh_wav_dur)})</button>
+            <button class="pill-btn ${zhFormat === "mp3" ? "active" : ""}" data-fmt="mp3" type="button">MP3 (${fmtDur(ep.zh_mp3_dur)})</button>
+          </div>
+        </div>
+        <audio id="zh-player" controls preload="metadata">
+          <source src="${esc(zhSrc)}" type="${zhMime}" />
+        </audio>
+        <div class="audio-meta">
+          <span>${esc(zhFormat === "wav" ? ep.wav_note : "Full streamed 128 kb/s CBR MP3")}</span>
+          <span class="btn-row">
+            ${[1.0, 1.25, 1.5].map((r) => `<button class="pill-btn ${playbackRate === r ? "active" : ""}" data-rate="${r}" type="button">${r}&times;</button>`).join("")}
+            <a class="dl-link" href="${esc(ep.zh_wav)}" download>WAV</a>
+            <a class="dl-link" href="${esc(ep.zh_mp3)}" download>MP3</a>
+          </span>
+        </div>
+      </div>`;
+
     viewEl.innerHTML = `
       <aside class="card">
         <div class="cover-box"><img src="${esc(ep.cover)}" alt="${esc(ep.zh_title)}" /></div>
@@ -117,27 +178,8 @@
           </div>
         </div>
 
-        <div class="audio-card zh">
-          <div class="audio-head">
-            <span class="audio-title">2. Translated Chinese Podcast</span>
-            <div class="btn-row">
-              <button class="pill-btn ${zhFormat === "wav" ? "active" : ""}" data-fmt="wav" type="button">WAV (${fmtDur(ep.zh_wav_dur)})</button>
-              <button class="pill-btn ${zhFormat === "mp3" ? "active" : ""}" data-fmt="mp3" type="button">MP3 (${fmtDur(ep.zh_mp3_dur)})</button>
-            </div>
-          </div>
-          <audio id="zh-player" controls preload="metadata">
-            <source src="${esc(zhSrc)}" type="${zhMime}" />
-          </audio>
-          <div class="audio-meta">
-            <span>${esc(zhFormat === "wav" ? ep.wav_note : "Full streamed 128 kb/s CBR MP3")}</span>
-            <span class="btn-row">
-              ${[1.0, 1.25, 1.5].map((r) => `<button class="pill-btn ${playbackRate === r ? "active" : ""}" data-rate="${r}" type="button">${r}&times;</button>`).join("")}
-              <a class="dl-link" href="${esc(ep.zh_wav)}" download>WAV</a>
-              <a class="dl-link" href="${esc(ep.zh_mp3)}" download>MP3</a>
-            </span>
-          </div>
-        </div>
-
+        ${refBlock}
+        ${zhBlock}
         ${fullBlock}
 
         <div class="metrics-box">
