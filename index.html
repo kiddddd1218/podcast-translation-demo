@@ -22,11 +22,32 @@
       </div>
     </header>
 
+    <section class="toolbar" aria-label="Evaluation workbench controls">
+      <div class="toolbar-left">
+        <span class="toolbar-title">Human Evaluation &amp; Scoring Workbench</span>
+        <span id="score-progress" class="badge">0 samples scored</span>
+      </div>
+      <div class="toolbar-right">
+        <button id="btn-blind" class="tool-btn" type="button" title="Hide model names and auto metrics for unbiased listening">Blind Mode: OFF</button>
+        <button id="btn-board" class="tool-btn primary" type="button">Scoreboard &amp; Export Feedback</button>
+      </div>
+    </section>
+
     <section aria-label="Select demo episode">
       <div id="episode-tabs" class="tabs"></div>
     </section>
 
     <main id="episode-view" class="grid"></main>
+
+    <div id="board-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="board-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="board-title">Evaluation Scoreboard &amp; Agent Feedback Export</h2>
+          <button id="btn-close-board" class="pill-btn" type="button">Close</button>
+        </div>
+        <div id="board-body"></div>
+      </div>
+    </div>
 
     <footer class="footer">
       All source English clips are public-domain NASA <em>Houston We Have a Podcast</em> episodes used strictly for demonstration
@@ -36,6 +57,7 @@
   </div>
 
   <script src="data.js"></script>
+  <script src="scorer.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

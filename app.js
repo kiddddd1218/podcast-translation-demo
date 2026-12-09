@@ -1,13 +1,27 @@
 (function () {
   const episodes = window.DEMO_EPISODES || [];
+  const Scorer = window.PodcastScorer;
   const tabsEl = document.getElementById("episode-tabs");
   const viewEl = document.getElementById("episode-view");
+  const progressEl = document.getElementById("score-progress");
+  const blindBtn = document.getElementById("btn-blind");
+  const boardBtn = document.getElementById("btn-board");
+  const boardModal = document.getElementById("board-modal");
+  const boardBody = document.getElementById("board-body");
+  const closeBoardBtn = document.getElementById("btn-close-board");
 
   const SPK_COLORS = ["#2563eb", "#0f766e", "#9333ea", "#d97706", "#e11d48", "#0284c7"];
   let currentId = episodes[0] ? episodes[0].id : null;
   let zhFormat = "wav"; // default to WAV per supervisor preference
   let playbackRate = 1.0;
   let transcriptLayout = "side"; // side | stacked
+  let blindMode = false;
+
+  function updateProgress() {
+    if (!Scorer || !progressEl) return;
+    const { done, total } = Scorer.countScored(episodes);
+    progressEl.textContent = `${done} / ${total} samples scored`;
+  }
 
   function fmtDur(sec) {
     const s = Math.round(sec || 0);
@@ -119,24 +133,30 @@
           </span>
         </div>
         <div class="variants-wrap">
-          ${ep.variants.map((v) => `
-            <div class="variant-card ${esc(v.style || "")}">
+          ${ep.variants.map((v, vIdx) => {
+            const sampleId = `${ep.id}::v${vIdx}`;
+            const pId = `player-${ep.id}-v${vIdx}`;
+            const titleTxt = blindMode ? `Blind Candidate #${vIdx + 1}` : v.name;
+            const badgeTxt = blindMode ? "Blind A/B" : v.badge;
+            const badgeCls = blindMode ? "" : (v.badge_cls || "");
+            const cardCls = blindMode ? "" : (v.style || "");
+            const statsTxt = blindMode ? "Model identity & metrics hidden in Blind Mode" : v.stats;
+            return `
+            <div class="variant-card ${esc(cardCls)}">
               <div class="variant-head">
-                <span class="variant-name">${esc(v.name)}</span>
-                <span class="badge ${esc(v.badge_cls || "")}">${esc(v.badge)}</span>
+                <span class="variant-name">${esc(titleTxt)}</span>
+                <span class="badge ${esc(badgeCls)}">${esc(badgeTxt)}</span>
               </div>
-              <audio controls preload="metadata">
+              <audio id="${esc(pId)}" controls preload="metadata">
                 <source src="${esc(v.audio)}" type="${esc(v.mime || "audio/mpeg")}" />
               </audio>
               <div class="variant-stats">
-                <span>${esc(v.stats)}</span>
-                <span>
-                  ${v.wav ? `<a class="dl-link" href="${esc(v.wav)}" download>WAV</a> &middot; ` : ""}
-                  <a class="dl-link" href="${esc(v.audio)}" download>MP3</a>
-                </span>
+                <span>${esc(statsTxt)}</span>
+                ${blindMode ? "" : `<span>${v.wav ? `<a class="dl-link" href="${esc(v.wav)}" download>WAV</a> &middot; ` : ""}<a class="dl-link" href="${esc(v.audio)}" download>MP3</a></span>`}
               </div>
-            </div>
-          `).join("")}
+              ${Scorer ? Scorer.renderAudioBox(sampleId, pId) : ""}
+            </div>`;
+          }).join("")}
         </div>
       </div>` : `
       <div class="audio-card zh">
@@ -158,6 +178,7 @@
             <a class="dl-link" href="${esc(ep.zh_mp3)}" download>MP3</a>
           </span>
         </div>
+        ${Scorer ? Scorer.renderAudioBox(`${ep.id}::main`, "zh-player") : ""}
       </div>`;
 
     viewEl.innerHTML = `
@@ -205,6 +226,7 @@
             <button class="pill-btn ${transcriptLayout === "stacked" ? "active" : ""}" data-layout="stacked" type="button">Stacked</button>
           </div>
         </div>
+        ${Scorer ? Scorer.renderEpisodeBox(ep.id) : ""}
         <div class="turns">${turnsHtml}</div>
       </section>
     `;
@@ -213,13 +235,37 @@
       b.addEventListener("click", () => { zhFormat = b.dataset.fmt; renderEpisode(); });
     });
     viewEl.querySelectorAll("[data-rate]").forEach((b) => {
-      b.addEventListener("click", () => { playbackRate = parseFloat(b.dataset.rate); renderEpisode(); });
+      b.addEventListener("click", () => {
+        playbackRate = parseFloat(b.dataset.rate);
+        viewEl.querySelectorAll("audio").forEach((p) => { p.playbackRate = playbackRate; });
+        viewEl.querySelectorAll("[data-rate]").forEach((x) => x.classList.toggle("active", parseFloat(x.dataset.rate) === playbackRate));
+      });
     });
     viewEl.querySelectorAll("[data-layout]").forEach((b) => {
       b.addEventListener("click", () => { transcriptLayout = b.dataset.layout; renderEpisode(); });
     });
     bindAudioExclusivity();
+    if (Scorer) Scorer.bindScoreControls(viewEl, updateProgress);
+    updateProgress();
   }
+
+  if (blindBtn) {
+    blindBtn.addEventListener("click", () => {
+      blindMode = !blindMode;
+      blindBtn.textContent = blindMode ? "Blind Mode: ON (Names Hidden)" : "Blind Mode: OFF";
+      blindBtn.classList.toggle("active", blindMode);
+      renderEpisode();
+    });
+  }
+  function openBoard() {
+    if (!Scorer || !boardModal || !boardBody) return;
+    Scorer.renderScoreboard(boardBody, episodes, () => { openBoard(); renderEpisode(); });
+    boardModal.classList.remove("hidden");
+  }
+  if (boardBtn) boardBtn.addEventListener("click", openBoard);
+  if (closeBoardBtn) closeBoardBtn.addEventListener("click", () => boardModal.classList.add("hidden"));
+  if (boardModal) boardModal.addEventListener("click", (e) => { if (e.target === boardModal) boardModal.classList.add("hidden"); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && boardModal) boardModal.classList.add("hidden"); });
 
   renderTabs();
   renderEpisode();
