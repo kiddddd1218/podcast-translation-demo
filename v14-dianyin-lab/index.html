@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v1.4 Overnight Deep-Voice DianYin Lab — Research & Listening Report</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">OVERNIGHT EXPERIMENT REPORT &middot; DARVIN SUBNET 326 &middot; 2026-12-09</div>
+      <h1>Solving Deep / Magnetic Voice &ldquo;电音&rdquo; Without Losing Voice Identity</h1>
+      <p class="lead">
+        Systematic multi-track ablation &amp; direct auditory evaluation across 4 deep/magnetic baritone speakers
+        (<strong>Roman Mars</strong>, <strong>Bill McKibben</strong>, <strong>Nick Fountain</strong>, <strong>Daniel Kokotajlo</strong>)
+        and 2 mid-pitch controls, plus full 3-episode stress tests and <code>8 GiB</code> host-RAM / <code>A100-80GB</code> 6-model co-residency proofs.
+      </p>
+      <div id="hero-kpis" class="kpis"></div>
+    </header>
+
+    <section class="panel verdict-panel">
+      <h2>Executive Verdict &amp; Root Cause</h2>
+      <div id="verdict-grid" class="verdict-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="sec-head">
+        <div>
+          <h2>1. Side-by-Side Deep-Voice A/B Listening Bench (6 Speakers)</h2>
+          <p class="sub">Same exact Chinese text &amp; English reference clip across all tracks. Playing any clip pauses all others.</p>
+        </div>
+        <div class="rate-bar">
+          <span>Speed:</span>
+          <button class="pill active" data-rate="1" type="button">1.0&times;</button>
+          <button class="pill" data-rate="1.25" type="button">1.25&times;</button>
+        </div>
+      </div>
+      <div id="spk-tabs" class="tabs"></div>
+      <div id="spk-view"></div>
+    </section>
+
+    <section class="panel">
+      <div class="sec-head">
+        <div>
+          <h2>2. Full ~3-Minute Real Podcast Episodes (v1.3 vs v1.4 Candidates)</h2>
+          <p class="sub">Full multi-turn end-to-end renders with HTDemucs v4 BGM &amp; broadcast leveling (all 33 turns verified).</p>
+        </div>
+        <div class="rate-bar" id="mix-bar">
+          <span>Mix:</span>
+          <button class="pill active" data-mix="music" type="button">With Music (HTDemucs)</button>
+          <button class="pill" data-mix="dry" type="button">Dry Voice Only</button>
+        </div>
+      </div>
+      <div id="ep-tabs" class="tabs"></div>
+      <div id="ep-view"></div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Full 6-Model Production Pod Co-Residency Proof (<code>--memory=8g --cpus=4</code>)</h2>
+      <p class="sub">Measured live with <code>cgroup v2</code> on GPU 6: <code>Whisper-small.en + CAM++ + HY-MT2-7B + Z-Image-Turbo + HTDemucs v4 + TTS</code> on native <code>transformers==4.57.3</code>.</p>
+      <div id="cores-view"></div>
+    </section>
+
+    <section class="panel">
+      <h2>4. All Ablation Tracks Summary &amp; Morning Decision Checklist</h2>
+      <div id="tracks-view"></div>
+    </section>
+
+    <footer class="footer">
+      Standalone overnight lab report &middot; Main supervisor showcase remains untouched at
+      <a href="../"><code>/podcast-translation-demo/</code></a>. All audio encoded at 24 kHz mono 128 kb/s CBR MP3.
+    </footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
