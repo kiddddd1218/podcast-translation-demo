@@ -1,5 +1,110 @@
 window.DEMO_EPISODES = [
   {
+    "id": "00_v12b_polish",
+    "badge": "NEW v1.2b · Anti-翻译腔 + Halt-Fix + 35mm Print Cover",
+    "domain": "太空探索 · Round 3 Polish A/B",
+    "source_url": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/telling-time-on-other-worlds/",
+    "metrics": {
+      "ttfa": "10–14s target (all-local Qwen3-TTS, 8 GiB RAM verified)",
+      "turns": "5 turns (2 speakers · Dane Turner + Kevin Coggins)",
+      "mode": "Xiaoyuzhou Oral Script + Warm 0.82/0.82 Qwen3 + Silence Compression + Framed 35mm Film Cover",
+      "notes": "Fixes every Round 2 item: zero 翻译腔, zero >450ms dead halts, warmer prosody, non-AI editorial film cover"
+    },
+    "wav_note": "Initial 5 turns (0:00–1:58, 24 kHz mono WAV)",
+    "full_mp3": null,
+    "en_title": "Telling Time on Other Worlds (v1.2b Polish A/B)",
+    "zh_title": "v1.2b：在月球和火星上，我们怎么计时？",
+    "speakers": [
+      "Dane Turner",
+      "Kevin Coggins"
+    ],
+    "cover": "assets/00_tts_bakeoff/v12b_cover_photo.png",
+    "en_wav": "assets/00_tts_bakeoff/initial_en_5turns.wav",
+    "zh_wav": "assets/00_tts_bakeoff/v12b_warm_multi.mp3",
+    "zh_mp3": "assets/00_tts_bakeoff/v12b_warm_multi.mp3",
+    "en_wav_dur": 118.0,
+    "zh_wav_dur": 96.22,
+    "zh_mp3_dur": 96.22,
+    "ref_clips": [
+      {
+        "speaker": "Dane Turner (Host)",
+        "meta": "Clean dry studio ref (20.0–28.5s + 2 clips)",
+        "wav": "assets/00_tts_bakeoff/ref_dane_turner.wav"
+      },
+      {
+        "speaker": "Kevin Coggins (Guest)",
+        "meta": "Clean dry studio ref (106.3–114.4s + 2 clips)",
+        "wav": "assets/00_tts_bakeoff/ref_kevin_coggins.wav"
+      }
+    ],
+    "variants": [
+      {
+        "name": "v1.2b Multi-Ref: Warm 0.82 Prosody + Halt-Fix + Xiaoyuzhou Script",
+        "badge": "v1.2b Multi-Ref (0.40% CER · 0 Halts)",
+        "badge_cls": "teal",
+        "style": "highlight",
+        "audio": "assets/00_tts_bakeoff/v12b_warm_multi.mp3",
+        "stats": "CER 0.40% · Sim 0.61 · MaxPause 0.42s (≥450ms: 0) · RTF 0.98 · 96s"
+      },
+      {
+        "name": "v1.2b Single-Ref: Warm 0.82 Prosody + Halt-Fix + Xiaoyuzhou Script",
+        "badge": "v1.2b Single-Ref (0 Halts)",
+        "badge_cls": "teal",
+        "style": "highlight",
+        "audio": "assets/00_tts_bakeoff/v12b_warm_single.mp3",
+        "stats": "CER 2.99% · Sim 0.61 · MaxPause 0.40s (≥450ms: 0) · RTF 1.00 · 100s"
+      },
+      {
+        "name": "Previous v1.2 (46/60): Cold 0.55 Temp + Uncompressed Halts",
+        "badge": "Round 2 Best (46/60)",
+        "badge_cls": "",
+        "style": "",
+        "audio": "assets/00_tts_bakeoff/v12_qwen3_multiref.mp3",
+        "stats": "Had 1.18s/0.90s/1.06s dead halts + cold subtalker 0.55"
+      },
+      {
+        "name": "Round 1 Sample E (42–52/60): Original Fixed Qwen3-TTS",
+        "badge": "Round 1 Winner",
+        "badge_cls": "",
+        "style": "",
+        "audio": "assets/00_tts_bakeoff/qwen3_xvec_fixed.mp3",
+        "stats": "CER 1.19% · Sim 0.59 · SNR 47 dB · RTF 1.00 · 112s"
+      }
+    ],
+    "turns": [
+      {
+        "idx": 1,
+        "speaker": "Dane Turner",
+        "en": "Houston We Have a Podcast. Welcome to the official podcast of the NASA Johnson Space Center. Episode 419: Telling Time on Other Worlds. I’m Dane Turner, and I’ll be your host today. On this podcast, we bring in the experts, scientists, engineers, and astronauts, all to let you know what’s going on in the world of human spaceflight and more. Days, hours, minutes. Time is so ubiquitous to our everyday lives that we often just think of it as numbers on a clock face. We forget that these numbers are tied to the motion of our planet. But what do we do when we aren’t on Earth? How do we tell time in a place where maybe morning, afternoon, and evening don’t necessarily align with our typical Earthly 24 hour day, or even seconds themselves may tick faster on the Moon? On this episode, we have Kevin Coggins, Deputy Associate Administrator for NASA’s Space Communication and Navigation or SCaN program, to help us understand how NASA plans to keep time on other planetary bodies, and why accurate time keeping is so important to space flight. Let’s get started.",
+        "zh": "休斯敦航天播客。欢迎收听NASA约翰逊航天中心的官方播客。第419期：在其他星球上怎么计时。我是戴恩·特纳，今天由我来主持。这档播客会请来专家、科学家、工程师和宇航员，带大家了解载人航天以及更广阔的太空世界里正在发生的事。一天、一小时、一分钟，时间在我们生活里到处都是，大家早就习以为常，觉得它不过是表盘上的几个数字。可我们常常忘了，这些数字其实一直跟着地球的运动在走。那要是人不在地球上呢？如果到了一个地方，那里的早晨、下午、晚上不一定能对上我们习惯的24小时，甚至秒本身在月球上都会走得快一点，我们又该怎么计时？今天这期节目，我们请到了凯文·科金斯，他是NASA太空通信与导航项目，也就是SCaN的副助理局长，来帮我们弄清楚NASA打算怎么在其他星球上计时，以及为什么精准计时对太空飞行这么重要。咱们开始吧。"
+      },
+      {
+        "idx": 2,
+        "speaker": "Dane Turner",
+        "en": "Hi, Kevin. Thank you so much for coming on Houston We Have a Podcast today.",
+        "zh": "凯文你好，特别感谢你今天能来上休斯敦航天播客。"
+      },
+      {
+        "idx": 3,
+        "speaker": "Kevin Coggins",
+        "en": "Hey, thanks for having me.",
+        "zh": "嗨，谢谢你们请我来。"
+      },
+      {
+        "idx": 4,
+        "speaker": "Dane Turner",
+        "en": "Can you tell us a little bit about your background and how you got started at NASA?",
+        "zh": "能不能先给我们简单介绍一下你的背景，还有你是怎么来到NASA工作的？"
+      },
+      {
+        "idx": 5,
+        "speaker": "Kevin Coggins",
+        "en": "Yeah. So let’s see it’s a strange background. It’s a strange loop that got me to NASA. Joined the Marine Corps at 17. I’m an electrical engineer. Worked in the defense and aerospace industry for many years. Found myself doing position navigation and timing for the Department of War, and then, lo and behold, I found myself doing Space Communications and Navigation at NASA.",
+        "zh": "是啊，怎么说呢，我的背景挺特别的，绕了个挺奇怪的弯才来到NASA。我17岁就加入了海军陆战队，本身是电气工程师出身，在国防和航空航天行业干了很多年。后来发现自己一直在给国防部做定位、导航和授时相关的工作，再然后，嘿，一转眼我就到了NASA，做起了太空通信与导航。"
+      }
+    ]
+  },
+  {
     "id": "00_v12_candidate",
     "badge": "NEW v1.2 Candidate · Multi-Ref + New Cover",
     "domain": "太空探索 · v1.2 A/B Polish",
