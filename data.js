@@ -1,30 +1,30 @@
 window.DEMO_EPISODES = [
   {
     "id": "00_v12b_polish",
-    "badge": "NEW v1.2b · Anti-翻译腔 + Halt-Fix + 35mm Print Cover",
-    "domain": "太空探索 · Round 3 Polish A/B",
+    "badge": "NEW v1.2c · Natural Breathing + Anti-翻译腔 + 35mm Cover",
+    "domain": "太空探索 · v1.2c Natural Pacing A/B",
     "source_url": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/telling-time-on-other-worlds/",
     "metrics": {
       "ttfa": "10–14s target (all-local Qwen3-TTS, 8 GiB RAM verified)",
       "turns": "5 turns (2 speakers · Dane Turner + Kevin Coggins)",
-      "mode": "Xiaoyuzhou Oral Script + Warm 0.82/0.82 Qwen3 + Silence Compression + Framed 35mm Film Cover",
-      "notes": "Fixes every Round 2 item: zero 翻译腔, zero >450ms dead halts, warmer prosody, non-AI editorial film cover"
+      "mode": "Intact Sentences (0 mid-clause splits) + Natural 0.3–0.75s Breaths + 35mm Film Cover",
+      "notes": "Restores natural sentence/turn breathing (300/340/500ms) while keeping 0 mid-sentence halts and 0 >0.85s stalls"
     },
     "wav_note": "Initial 5 turns (0:00–1:58, 24 kHz mono WAV)",
     "full_mp3": null,
-    "en_title": "Telling Time on Other Worlds (v1.2b Polish A/B)",
-    "zh_title": "v1.2b：在月球和火星上，我们怎么计时？",
+    "en_title": "Telling Time on Other Worlds (v1.2c Natural Pacing)",
+    "zh_title": "v1.2c：在月球和火星上，我们怎么计时？",
     "speakers": [
       "Dane Turner",
       "Kevin Coggins"
     ],
     "cover": "assets/00_tts_bakeoff/v12b_cover_photo.png",
     "en_wav": "assets/00_tts_bakeoff/initial_en_5turns.wav",
-    "zh_wav": "assets/00_tts_bakeoff/v12b_warm_multi.mp3",
-    "zh_mp3": "assets/00_tts_bakeoff/v12b_warm_multi.mp3",
+    "zh_wav": "assets/00_tts_bakeoff/v12c_natural_pacing.mp3",
+    "zh_mp3": "assets/00_tts_bakeoff/v12c_natural_pacing.mp3",
     "en_wav_dur": 118.0,
-    "zh_wav_dur": 96.22,
-    "zh_mp3_dur": 96.22,
+    "zh_wav_dur": 107.1,
+    "zh_mp3_dur": 107.1,
     "ref_clips": [
       {
         "speaker": "Dane Turner (Host)",
@@ -39,28 +39,28 @@ window.DEMO_EPISODES = [
     ],
     "variants": [
       {
-        "name": "v1.2b Multi-Ref: Warm 0.82 Prosody + Halt-Fix + Xiaoyuzhou Script",
-        "badge": "v1.2b Multi-Ref (0.40% CER · 0 Halts)",
+        "name": "v1.2c NEW: Natural Breathing Pacing + Intact Sentences (0 mid-splits)",
+        "badge": "v1.2c Natural Breaths (0.20% CER)",
         "badge_cls": "teal",
         "style": "highlight",
+        "audio": "assets/00_tts_bakeoff/v12c_natural_pacing.mp3",
+        "stats": "CER 0.20% · Natural pauses (0.3–0.75s): 42 · Stalls >0.85s: 0 · MaxPause 0.72s · 107s"
+      },
+      {
+        "name": "v1.2b Multi-Ref (Over-compressed: no pauses / stressful)",
+        "badge": "v1.2b Too Fast",
+        "badge_cls": "warn",
+        "style": "",
         "audio": "assets/00_tts_bakeoff/v12b_warm_multi.mp3",
         "stats": "CER 0.40% · Sim 0.61 · MaxPause 0.42s (≥450ms: 0) · RTF 0.98 · 96s"
       },
       {
-        "name": "v1.2b Single-Ref: Warm 0.82 Prosody + Halt-Fix + Xiaoyuzhou Script",
-        "badge": "v1.2b Single-Ref (0 Halts)",
-        "badge_cls": "teal",
-        "style": "highlight",
-        "audio": "assets/00_tts_bakeoff/v12b_warm_single.mp3",
-        "stats": "CER 2.99% · Sim 0.61 · MaxPause 0.40s (≥450ms: 0) · RTF 1.00 · 100s"
-      },
-      {
-        "name": "Previous v1.2 (46/60): Cold 0.55 Temp + Uncompressed Halts",
+        "name": "Previous v1.2 (46/60): Cold 0.55 Temp + Mid-Sentence Split at [0:48]",
         "badge": "Round 2 Best (46/60)",
         "badge_cls": "",
         "style": "",
         "audio": "assets/00_tts_bakeoff/v12_qwen3_multiref.mp3",
-        "stats": "Had 1.18s/0.90s/1.06s dead halts + cold subtalker 0.55"
+        "stats": "Had 1.18s stall + mid-sentence split + cold subtalker 0.55"
       },
       {
         "name": "Round 1 Sample E (42–52/60): Original Fixed Qwen3-TTS",
