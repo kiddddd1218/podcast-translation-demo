@@ -76,11 +76,58 @@
     });
   }
 
+  function renderKeypointBar(ep, kind, playerId, totalDur, spkColorMap, spkNumMap) {
+    const sKey = `${kind}_start`, eKey = `${kind}_end`;
+    const timed = (ep.turns || []).filter((t) => typeof t[sKey] === "number" && typeof t[eKey] === "number");
+    if (!timed.length || !totalDur) return "";
+    const dur = Math.max(totalDur, timed[timed.length - 1][eKey] || 1);
+    const segs = timed.map((t) => {
+      const col = spkColorMap[t.speaker] || "#2563eb";
+      const sNum = spkNumMap[t.speaker] || 1;
+      const left = Math.max(0, Math.min(100, (t[sKey] / dur) * 100));
+      const width = Math.max(0.8, Math.min(100 - left, ((t[eKey] - t[sKey]) / dur) * 100));
+      const lbl = width >= 6.5 ? `S${sNum}` : "";
+      const tip = `Turn ${t.idx} · Speaker ${sNum} (${t.speaker}) · ${fmtDur(t[sKey])}–${fmtDur(t[eKey])}`;
+      return `<div class="kp-seg" data-kp-turn="${t.idx}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%;background:${col};" title="${esc(tip)}">${lbl}</div>`;
+    }).join("");
+    const pins = timed.map((t) => {
+      const col = spkColorMap[t.speaker] || "#2563eb";
+      const sNum = spkNumMap[t.speaker] || 1;
+      const left = Math.max(0.5, Math.min(99.5, (t[sKey] / dur) * 100));
+      const tip = `Jump to Turn ${t.idx}: Speaker ${sNum} (${t.speaker}) @ ${fmtDur(t[sKey])}`;
+      return `<button class="kp-pin" type="button" data-seek-player="${esc(playerId)}" data-seek="${t[sKey]}" style="left:${left.toFixed(2)}%;background:${col};" title="${esc(tip)}" aria-label="${esc(tip)}"></button>`;
+    }).join("");
+    const legend = ep.speakers.map((s) => {
+      const col = spkColorMap[s] || "#2563eb";
+      const sNum = spkNumMap[s] || 1;
+      return `<span class="kp-leg-item"><span class="dot" style="background:${col};"></span>S${sNum} ${esc(s.split(" ")[0])}</span>`;
+    }).join("");
+    const chips = timed.map((t) => {
+      const col = spkColorMap[t.speaker] || "#2563eb";
+      const sNum = spkNumMap[t.speaker] || 1;
+      return `<button class="kp-chip" type="button" data-kp-turn="${t.idx}" data-seek-player="${esc(playerId)}" data-seek="${t[sKey]}" title="${esc(`Turn ${t.idx} · ${t.speaker} @ ${fmtDur(t[sKey])}`)}"><span class="dot" style="background:${col};"></span>S${sNum} ${fmtDur(t[sKey])}</button>`;
+    }).join("");
+    return `
+      <div class="kp-wrap" data-kp-wrap="${esc(playerId)}" data-kp-kind="${esc(kind)}" data-kp-dur="${dur}">
+        <div class="kp-head">
+          <span class="kp-now" data-kp-now="${esc(playerId)}">Speaker Keypoints (click to jump)</span>
+          <span class="kp-legend">${legend}</span>
+        </div>
+        <div class="kp-track" data-kp-track="${esc(playerId)}" data-kp-dur="${dur}">
+          <div class="kp-segs">${segs}</div>
+          ${pins}
+          <div class="kp-playhead" data-kp-head="${esc(playerId)}"></div>
+        </div>
+        <div class="kp-chips">${chips}</div>
+      </div>`;
+  }
+
   function renderEpisode() {
     const ep = episodes.find((e) => e.id === currentId);
     if (!ep) return;
     const spkColorMap = {};
-    ep.speakers.forEach((s, i) => { spkColorMap[s] = SPK_COLORS[i % SPK_COLORS.length]; });
+    const spkNumMap = {};
+    ep.speakers.forEach((s, i) => { spkColorMap[s] = SPK_COLORS[i % SPK_COLORS.length]; spkNumMap[s] = i + 1; });
 
     const zhSrc = zhFormat === "wav" ? ep.zh_wav : ep.zh_mp3;
     const zhMime = zhFormat === "wav" ? "audio/wav" : "audio/mpeg";
@@ -103,13 +150,20 @@
 
     const turnsHtml = ep.turns.map((t) => {
       const col = spkColorMap[t.speaker] || "#2563eb";
+      const sNum = spkNumMap[t.speaker] || 1;
+      const jumps = (typeof t.en_start === "number" || typeof t.zh_start === "number") ? `
+        <span class="turn-jumps">
+          ${typeof t.en_start === "number" ? `<button class="jump-btn" type="button" data-seek-player="en-player" data-seek="${t.en_start}">&#9654; EN ${fmtDur(t.en_start)}</button>` : ""}
+          ${typeof t.zh_start === "number" ? `<button class="jump-btn" type="button" data-seek-player="zh-player" data-seek="${t.zh_start}">&#9654; ZH ${fmtDur(t.zh_start)}</button>` : ""}
+        </span>` : "";
       return `
-        <div class="turn-row ${transcriptLayout}">
+        <div class="turn-row ${transcriptLayout}" data-turn-row="${t.idx}">
           <div class="turn-head">
             <span class="spk-pill" style="background:${col}18;color:${col};border-color:${col}44;">
               <span class="dot" style="background:${col};"></span>
-              Turn ${t.idx} &middot; ${esc(t.speaker)}
+              Turn ${t.idx} &middot; S${sNum} ${esc(t.speaker)}
             </span>
+            ${jumps}
           </div>
           <div class="turn-cols ${transcriptLayout}">
             <div class="col-en"><div class="col-lbl">Initial English</div><p>${esc(t.en)}</p></div>
@@ -183,6 +237,7 @@
             <a class="dl-link" href="${esc(ep.zh_mp3)}" download>MP3</a>
           </span>
         </div>
+        ${renderKeypointBar(ep, "zh", "zh-player", zhDur, spkColorMap, spkNumMap)}
         ${(evalMode && Scorer) ? Scorer.renderAudioBox(`${ep.id}::main`, "zh-player") : ""}
       </div>`;
 
@@ -195,13 +250,14 @@
             <span class="audio-title">1. Initial English Audio (WAV)</span>
             <span class="badge">${fmtDur(ep.en_wav_dur)} &middot; 24 kHz WAV</span>
           </div>
-          <audio controls preload="metadata">
+          <audio id="en-player" controls preload="metadata">
             <source src="${esc(ep.en_wav)}" type="audio/wav" />
           </audio>
           <div class="audio-meta">
             <span>Original English podcast speakers (A/B voice reference)</span>
             <a class="dl-link" href="${esc(ep.en_wav)}" download>Download WAV</a>
           </div>
+          ${renderKeypointBar(ep, "en", "en-player", ep.en_wav_dur, spkColorMap, spkNumMap)}
         </div>
 
         ${refBlock}
@@ -250,8 +306,69 @@
       b.addEventListener("click", () => { transcriptLayout = b.dataset.layout; renderEpisode(); });
     });
     bindAudioExclusivity();
+    bindKeypointTimelines(ep, spkColorMap, spkNumMap);
     if (Scorer) Scorer.bindScoreControls(viewEl, updateProgress);
     updateProgress();
+  }
+
+  function bindKeypointTimelines(ep, spkColorMap, spkNumMap) {
+    function seekAndPlay(playerId, sec) {
+      const p = document.getElementById(playerId);
+      if (!p) return;
+      const go = () => { p.currentTime = Math.max(0, sec); p.play().catch(() => {}); };
+      if (p.readyState >= 1) go();
+      else { p.addEventListener("loadedmetadata", go, { once: true }); p.load(); }
+    }
+    viewEl.querySelectorAll("[data-seek-player]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        seekAndPlay(btn.dataset.seekPlayer, parseFloat(btn.dataset.seek) || 0);
+      });
+    });
+    viewEl.querySelectorAll("[data-kp-track]").forEach((track) => {
+      track.addEventListener("click", (ev) => {
+        if (ev.target.closest(".kp-pin")) return;
+        const rect = track.getBoundingClientRect();
+        const frac = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
+        const p = document.getElementById(track.dataset.kpTrack);
+        const dur = (p && isFinite(p.duration) && p.duration > 0) ? p.duration : parseFloat(track.dataset.kpDur) || 1;
+        seekAndPlay(track.dataset.kpTrack, frac * dur);
+      });
+    });
+    viewEl.querySelectorAll("[data-kp-wrap]").forEach((wrap) => {
+      const pId = wrap.dataset.kpWrap;
+      const kind = wrap.dataset.kpKind;
+      const sKey = `${kind}_start`, eKey = `${kind}_end`;
+      const p = document.getElementById(pId);
+      const head = wrap.querySelector(`[data-kp-head="${pId}"]`);
+      const nowLbl = wrap.querySelector(`[data-kp-now="${pId}"]`);
+      if (!p) return;
+      const sync = () => {
+        const dur = (isFinite(p.duration) && p.duration > 0) ? p.duration : parseFloat(wrap.dataset.kpDur) || 1;
+        const cur = p.currentTime || 0;
+        if (head) head.style.left = `${Math.max(0, Math.min(100, (cur / dur) * 100)).toFixed(2)}%`;
+        let active = null;
+        for (const t of ep.turns || []) {
+          if (typeof t[sKey] === "number" && cur >= t[sKey] - 0.15) active = t;
+        }
+        wrap.querySelectorAll("[data-kp-turn]").forEach((el) => {
+          el.classList.toggle("active", Boolean(active && parseInt(el.dataset.kpTurn, 10) === active.idx));
+        });
+        if (!p.paused) {
+          viewEl.querySelectorAll("[data-turn-row]").forEach((row) => {
+            row.classList.toggle("playing", Boolean(active && parseInt(row.dataset.turnRow, 10) === active.idx));
+          });
+        }
+        if (nowLbl && active) {
+          const col = spkColorMap[active.speaker] || "#2563eb";
+          const sNum = spkNumMap[active.speaker] || 1;
+          nowLbl.innerHTML = `<span class="dot" style="background:${col};"></span>Speaker ${sNum}: ${esc(active.speaker)} &middot; ${fmtDur(cur)}`;
+        }
+      };
+      p.addEventListener("timeupdate", sync);
+      p.addEventListener("seeked", sync);
+      p.addEventListener("play", sync);
+    });
   }
 
   if (evalToggleBtn) {
