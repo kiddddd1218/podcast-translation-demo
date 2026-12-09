@@ -5,10 +5,10 @@ window.DEMO_EPISODES = [
     "domain": "Frontier AI & Superintelligence Debate (3 Speakers)",
     "source_url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
     "metrics": {
-      "ttfa": "10–14s target (8 GiB RAM verified)",
+      "ttfa": "12.8s verified (8 GiB RAM, 4 CPU)",
       "turns": "4 turns · Dwarkesh Patel & Ege Erdil & Daniel Kokotajlo",
-      "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + Broadcast Leveler + 35mm Cover",
-      "notes": "CER 0.92% · 49 natural breaths · 0 stalls >0.85s · Pristine studio dry mix (leveled)"
+      "mode": "v1.3 · DeepSeek-V4-Pro + Qwen3-TTS (EOS Guard) + Seed-VC v2 (15-step) + HTDemucs BGM",
+      "notes": "CAM++ Sim 0.818 · CER 1.03% · Seed-VC RTF 0.040 · Pristine studio dry mix (0% BGM false positive)"
     },
     "wav_note": "24 kHz mono uncompressed WAV (Dwarkesh Podcast excerpt)",
     "full_mp3": null,
@@ -26,8 +26,8 @@ window.DEMO_EPISODES = [
     "zh_dry_wav": null,
     "zh_dry_mp3": null,
     "en_wav_dur": 188.0,
-    "zh_wav_dur": 167.17,
-    "zh_mp3_dur": 167.17,
+    "zh_wav_dur": 168.38,
+    "zh_mp3_dur": 168.38,
     "ref_clips": [
       {
         "speaker": "Dwarkesh Patel (德瓦凯什·帕特尔)",
@@ -54,7 +54,7 @@ window.DEMO_EPISODES = [
         "en_start": 0.17,
         "en_end": 43.84,
         "zh_start": 0.0,
-        "zh_end": 42.53
+        "zh_end": 42.56
       },
       {
         "idx": 2,
@@ -63,8 +63,8 @@ window.DEMO_EPISODES = [
         "zh": "我主要怀疑的地方，也是我和丹尼尔、还有我和保罗之间最大的分歧，其实就是你有多相信“纯软件奇点”这件事。这个想法说的是，你手里有一批基本固定的算力，还有一批至少不是合成出来的数据，量也大致固定。然后你做出了更强的AI，这些AI能用同样的资源，效率高得多地去推进AI研究。接着就形成一个反馈循环，在它慢慢熄火之前，至少能往上冲好几个数量级。这个提升幅度特别大，可能相当于十年进展被压缩到六个月里，类似这种感觉。我觉得现在手上的证据，还不足以让我对这件事给出很高的概率。我可能觉得未来三年里发生的概率是10%到20%。这大概就是我们最大的分歧点，因为丹尼尔觉得这个概率超过50%。",
         "en_start": 43.9,
         "en_end": 97.2,
-        "zh_start": 42.88,
-        "zh_end": 93.23
+        "zh_start": 43.04,
+        "zh_end": 96.01
       },
       {
         "idx": 3,
@@ -73,8 +73,8 @@ window.DEMO_EPISODES = [
         "zh": "那你为什么觉得未来几年内出现极端超级智能的概率超过50%？埃格觉得这个概率只有10%到20%。",
         "en_start": 97.25,
         "en_end": 108.82,
-        "zh_start": 93.58,
-        "zh_end": 102.21
+        "zh_start": 96.49,
+        "zh_end": 104.58
       },
       {
         "idx": 4,
@@ -83,8 +83,8 @@ window.DEMO_EPISODES = [
         "zh": "首先我想说，我并不觉得过两年我们大概率就全完蛋了。我更想说的是，除非我们能大幅拖慢这些AI公司的脚步，否则过个两三年，我们很可能就会失去控制，到时候就是一群失对齐的AI在主导局面。但现在看起来，我们离把AI研究流程完全自动化已经非常近了。这是我最核心的判断。那到底有多近？感觉2027年就会发生。也可能不是，也许2028、2029年。我会说2027年实现的概率稍微高一点。然后我认为，一旦研究流程被完全自动化，事情大概率会加速。而且我确实觉得，更可能的情况是它会像埃格描述的那样，加速得非常猛。当然这里头也有不确定性。接着我认为，当前AI系统的很多短板，比如数据利用效率低之类的，随着进展急剧加速，会相对很快地被消解掉。最后你会得到一批AI，它们能灵活地从各种经验里快速学习。你或许可以把它们叫作“全面碾压顶级专家”的AI。在我看来，这种全面碾压顶级专家的AI，实际上就已经是超级智能了。",
         "en_start": 108.89,
         "en_end": 187.47,
-        "zh_start": 102.56,
-        "zh_end": 167.17
+        "zh_start": 105.06,
+        "zh_end": 168.38
       }
     ]
   },
@@ -94,10 +94,10 @@ window.DEMO_EPISODES = [
     "domain": "Capitalism & Value Investing Banter (2 Co-Hosts)",
     "source_url": "https://www.npr.org/2026/12/04/nx-s1-6065758/warren-buffett-geico-berkshire-hathaway",
     "metrics": {
-      "ttfa": "10–14s target (8 GiB RAM verified)",
+      "ttfa": "12.8s verified (8 GiB RAM, 4 CPU)",
       "turns": "8 turns · Jeff Guo & Nick Fountain",
-      "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + Broadcast Leveler + 35mm Cover",
-      "notes": "CER 2.32% · 49 natural breaths · 0 stalls >0.85s · Both Music (Demucs v4 + WSOLA) & Dry Voice versions"
+      "mode": "v1.3 · DeepSeek-V4-Pro + Qwen3-TTS (EOS Guard) + Seed-VC v2 (15-step) + HTDemucs BGM",
+      "notes": "CAM++ Sim 0.740 · CER 1.42% · Seed-VC RTF 0.039 · Music (HTDemucs v4 8.4% + WSOLA) & Dry toggle"
     },
     "wav_note": "24 kHz mono uncompressed WAV (NPR Planet Money excerpt)",
     "full_mp3": null,
@@ -114,8 +114,8 @@ window.DEMO_EPISODES = [
     "zh_dry_wav": "assets/real3_showcase/02_planet_money/translated_zh_dry.wav",
     "zh_dry_mp3": "assets/real3_showcase/02_planet_money/translated_zh_dry.mp3",
     "en_wav_dur": 164.8,
-    "zh_wav_dur": 159.08,
-    "zh_mp3_dur": 159.08,
+    "zh_wav_dur": 161.87,
+    "zh_mp3_dur": 161.87,
     "ref_clips": [
       {
         "speaker": "Jeff Guo (杰夫·郭)",
@@ -137,7 +137,7 @@ window.DEMO_EPISODES = [
         "en_start": 0.0,
         "en_end": 2.0,
         "zh_start": 0.0,
-        "zh_end": 3.89
+        "zh_end": 3.88
       },
       {
         "idx": 2,
@@ -146,8 +146,8 @@ window.DEMO_EPISODES = [
         "zh": "我是尼克·方丹。今天这期节目，咱们来看看沃伦·巴菲特做过的三笔特别典型的交易。因为抛开他那股中西部魅力和爱吃猪柳麦满分不谈，说到底，巴菲特骨子里就是个做交易的人。",
         "en_start": 2.24,
         "en_end": 14.6,
-        "zh_start": 4.24,
-        "zh_end": 19.39
+        "zh_start": 4.37,
+        "zh_end": 20.0
       },
       {
         "idx": 3,
@@ -156,8 +156,8 @@ window.DEMO_EPISODES = [
         "zh": "从他的这些交易里，你不仅能搞明白他为什么能富得流油，还能看懂资本主义和资本市场到底是怎么运转的。所以今天咱们就通过三笔交易，来把巴菲特这个人，还有资本主义本身，给讲透。先说第一笔交易，它其实能澄清一个关于巴菲特传说里的小误解。因为现在大家记住的巴菲特，都是长期投资公司那一套，挑那些基本面扎实、有长期价值的公司，买了就拿着不动。可一开始，巴菲特做的很多交易，其实就是想赶紧赚点快钱。",
         "en_start": 14.6,
         "en_end": 56.17,
-        "zh_start": 19.74,
-        "zh_end": 52.87
+        "zh_start": 20.48,
+        "zh_end": 53.9
       },
       {
         "idx": 4,
@@ -166,8 +166,8 @@ window.DEMO_EPISODES = [
         "zh": "没错。不过在聊第一笔交易之前，咱先交代点背景。小巴菲特打小就是个特别能折腾的人。他出生在大萧条时期的奥马哈。你发现没有，每个上了年纪的人都会讲自己小时候送报纸的故事，对吧？巴菲特呢，同时干了五条送报线路。他就是那种孩子。",
         "en_start": 56.43,
         "en_end": 75.59,
-        "zh_start": 53.22,
-        "zh_end": 74.25
+        "zh_start": 54.38,
+        "zh_end": 74.35
       },
       {
         "idx": 5,
@@ -176,8 +176,8 @@ window.DEMO_EPISODES = [
         "zh": "可不是嘛，小巴菲特送报纸挣得实在太多了，才14岁就得去报税。报税的时候，他还特意把保养自行车的钱给扣掉了。毕竟那车就是他的营业成本啊。",
         "en_start": 75.59,
         "en_end": 90.35,
-        "zh_start": 74.6,
-        "zh_end": 85.99
+        "zh_start": 74.83,
+        "zh_end": 87.33
       },
       {
         "idx": 6,
@@ -186,8 +186,8 @@ window.DEMO_EPISODES = [
         "zh": "那当然。不过真正让他开始发光的，是他二十出头那会儿。他搬到纽约，去跟他心目中的偶像本杰明·格雷厄姆学习。格雷厄姆在哥伦比亚商学院教书，还写过一本书，巴菲特简直把那本书当《圣经》一样读。巴菲特的一个室友说过，那感觉就像他找到了神一样。",
         "en_start": 90.63,
         "en_end": 111.39,
-        "zh_start": 86.34,
-        "zh_end": 107.03
+        "zh_start": 87.81,
+        "zh_end": 109.92
       },
       {
         "idx": 7,
@@ -196,8 +196,8 @@ window.DEMO_EPISODES = [
         "zh": "格雷厄姆那本书叫《聪明的投资者》。书里最核心的一句话就是：聪明的投资者得去看一家公司的财务数据，看它到底赚多少钱，看它的办公室、设备这些家底值多少。听起来是不是特别理所当然？可在那个年代，这套说法还真没多少人当回事。",
         "en_start": 111.53,
         "en_end": 131.27,
-        "zh_start": 107.38,
-        "zh_end": 127.95
+        "zh_start": 110.4,
+        "zh_end": 129.5
       },
       {
         "idx": 8,
@@ -206,8 +206,8 @@ window.DEMO_EPISODES = [
         "zh": "是啊，上世纪40年代格雷厄姆写这本书的时候，很多投资人挑股票基本靠感觉、靠热度，把股市当成星座运势或者赌场下注一样。但格雷厄姆特别推崇老老实实翻公司的账本、看资产负债表。他教给学生，包括巴菲特在内，最重要的一招就是：只要你肯花时间下功夫，把财务报表一页页啃透，就能挖到那种特别离谱的便宜货——公司实际值多少钱，远远高出它在市场上的卖价。",
         "en_start": 131.73,
         "en_end": 164.49,
-        "zh_start": 128.3,
-        "zh_end": 159.08
+        "zh_start": 129.98,
+        "zh_end": 161.87
       }
     ]
   },
@@ -217,10 +217,10 @@ window.DEMO_EPISODES = [
     "domain": "Industrial Design & Energy History Documentary (3 Voices)",
     "source_url": "https://99percentinvisible.org/?p=48717",
     "metrics": {
-      "ttfa": "10–14s target (8 GiB RAM verified)",
+      "ttfa": "12.8s verified (8 GiB RAM, 4 CPU)",
       "turns": "21 turns · Roman Mars & Bill McKibben & Jimmy Carter",
-      "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + Broadcast Leveler + 35mm Cover",
-      "notes": "CER 1.56% · 70 natural breaths · 0 stalls >0.85s · Both Music (Demucs v4 + WSOLA) & Dry Voice versions"
+      "mode": "v1.3 · DeepSeek-V4-Pro + Qwen3-TTS (EOS Guard) + Seed-VC v2 (15-step) + HTDemucs BGM",
+      "notes": "CAM++ Sim 0.761 · Turn CER 2.16% · Seed-VC RTF 0.056 · Music (HTDemucs v4 24.5% + WSOLA) & Dry toggle"
     },
     "wav_note": "24 kHz mono uncompressed WAV (99% Invisible excerpt)",
     "full_mp3": null,
@@ -238,8 +238,8 @@ window.DEMO_EPISODES = [
     "zh_dry_wav": "assets/real3_showcase/03_99pi_design/translated_zh_dry.wav",
     "zh_dry_mp3": "assets/real3_showcase/03_99pi_design/translated_zh_dry.mp3",
     "en_wav_dur": 208.0,
-    "zh_wav_dur": 188.89,
-    "zh_mp3_dur": 188.89,
+    "zh_wav_dur": 186.23,
+    "zh_mp3_dur": 186.23,
     "ref_clips": [
       {
         "speaker": "Roman Mars (罗曼·马尔斯)",
@@ -266,7 +266,7 @@ window.DEMO_EPISODES = [
         "en_start": 0.0,
         "en_end": 29.86,
         "zh_start": 0.0,
-        "zh_end": 22.77
+        "zh_end": 24.66
       },
       {
         "idx": 2,
@@ -275,8 +275,8 @@ window.DEMO_EPISODES = [
         "zh": "卡特本身就是个工程师。他在海军服役那会儿，干的就是在潜艇上管理核反应堆的活儿。",
         "en_start": 30.62,
         "en_end": 38.26,
-        "zh_start": 23.12,
-        "zh_end": 30.93
+        "zh_start": 25.14,
+        "zh_end": 32.63
       },
       {
         "idx": 3,
@@ -285,8 +285,8 @@ window.DEMO_EPISODES = [
         "zh": "这位是比尔·麦吉本，以前是记者，后来成了环保活动家。",
         "en_start": 38.94,
         "en_end": 42.24,
-        "zh_start": 31.28,
-        "zh_end": 35.99
+        "zh_start": 33.11,
+        "zh_end": 38.21
       },
       {
         "idx": 4,
@@ -295,8 +295,8 @@ window.DEMO_EPISODES = [
         "zh": "他对技术有很深的理解，在能源问题上也想得特别多。没办法，他必须得想。",
         "en_start": 42.48,
         "en_end": 48.6,
-        "zh_start": 36.34,
-        "zh_end": 43.73
+        "zh_start": 38.69,
+        "zh_end": 44.83
       },
       {
         "idx": 5,
@@ -305,8 +305,8 @@ window.DEMO_EPISODES = [
         "zh": "接连两次严重的石油危机之后，油价一路飙到天上。而当时的美国，消耗着全球差不多三分之一的石油供应，这问题可就大了。",
         "en_start": 48.96,
         "en_end": 59.78,
-        "zh_start": 44.08,
-        "zh_end": 54.59
+        "zh_start": 45.31,
+        "zh_end": 55.74
       },
       {
         "idx": 6,
@@ -315,8 +315,8 @@ window.DEMO_EPISODES = [
         "zh": "今天，我们直接利用太阳的能量，就是在用上天赐予我们的、我们所能见到的最可再生的能源，来替代我们日益枯竭的化石燃料。",
         "en_start": 59.78,
         "en_end": 73.88,
-        "zh_start": 54.94,
-        "zh_end": 66.63
+        "zh_start": 56.22,
+        "zh_end": 66.8
       },
       {
         "idx": 7,
@@ -325,8 +325,8 @@ window.DEMO_EPISODES = [
         "zh": "卡特说，太阳能板也许就是出路。",
         "en_start": 74.56,
         "en_end": 77.94,
-        "zh_start": 66.98,
-        "zh_end": 70.19
+        "zh_start": 67.28,
+        "zh_end": 70.21
       },
       {
         "idx": 8,
@@ -335,8 +335,8 @@ window.DEMO_EPISODES = [
         "zh": "太阳能既可行又划算，这一点已经没有任何疑问了。",
         "en_start": 77.94,
         "en_end": 85.52,
-        "zh_start": 70.54,
-        "zh_end": 74.35
+        "zh_start": 70.69,
+        "zh_end": 75.29
       },
       {
         "idx": 9,
@@ -345,8 +345,8 @@ window.DEMO_EPISODES = [
         "zh": "说到底，这本来就是我们自己的技术。",
         "en_start": 86.28,
         "en_end": 88.7,
-        "zh_start": 74.7,
-        "zh_end": 77.93
+        "zh_start": 75.77,
+        "zh_end": 78.88
       },
       {
         "idx": 10,
@@ -355,8 +355,8 @@ window.DEMO_EPISODES = [
         "zh": "太阳能技术其实最早就是在美国搞出来的，第一块现代太阳能电池，1954年在新泽西的贝尔实验室诞生。到了七十年代，还有不少嬉皮士在那边自己捣鼓太阳能，算是开路先锋。",
         "en_start": 89.36,
         "en_end": 106.06,
-        "zh_start": 78.28,
-        "zh_end": 93.51
+        "zh_start": 79.36,
+        "zh_end": 93.59
       },
       {
         "idx": 11,
@@ -365,8 +365,8 @@ window.DEMO_EPISODES = [
         "zh": "可吉米·卡特当年装的那些板子，跟咱们现在熟悉的太阳能板完全不是一回事。",
         "en_start": 106.66,
         "en_end": 110.16,
-        "zh_start": 93.86,
-        "zh_end": 100.05
+        "zh_start": 94.07,
+        "zh_end": 100.11
       },
       {
         "idx": 12,
@@ -375,8 +375,8 @@ window.DEMO_EPISODES = [
         "zh": "这些并不是光伏板。",
         "en_start": 110.46,
         "en_end": 113.14,
-        "zh_start": 100.4,
-        "zh_end": 102.19
+        "zh_start": 100.59,
+        "zh_end": 102.15
       },
       {
         "idx": 13,
@@ -385,8 +385,8 @@ window.DEMO_EPISODES = [
         "zh": "不是现在用来发电的那种。当时的技术还要更原始一些。",
         "en_start": 113.54,
         "en_end": 118.42,
-        "zh_start": 102.54,
-        "zh_end": 107.11
+        "zh_start": 102.63,
+        "zh_end": 106.78
       },
       {
         "idx": 14,
@@ -395,8 +395,8 @@ window.DEMO_EPISODES = [
         "zh": "这些是太阳能热水板。原理很简单，就是让水流过一块带黑色背板的玻璃面板，把水加热。",
         "en_start": 118.42,
         "en_end": 129.86,
-        "zh_start": 107.46,
-        "zh_end": 116.55
+        "zh_start": 107.26,
+        "zh_end": 115.75
       },
       {
         "idx": 15,
@@ -405,8 +405,8 @@ window.DEMO_EPISODES = [
         "zh": "可它们确实管用。",
         "en_start": 130.14,
         "en_end": 131.8,
-        "zh_start": 116.9,
-        "zh_end": 118.69
+        "zh_start": 116.23,
+        "zh_end": 117.9
       },
       {
         "idx": 16,
@@ -415,8 +415,8 @@ window.DEMO_EPISODES = [
         "zh": "它们烧热水效率高得惊人，特别好用。当时大家都觉得，未来就该是这个样子。",
         "en_start": 132.04,
         "en_end": 139.56,
-        "zh_start": 119.04,
-        "zh_end": 127.35
+        "zh_start": 118.38,
+        "zh_end": 125.85
       },
       {
         "idx": 17,
@@ -425,8 +425,8 @@ window.DEMO_EPISODES = [
         "zh": "卡特当天就站在白宫屋顶上，把这些话一股脑全说了出来。",
         "en_start": 140.12,
         "en_end": 143.72,
-        "zh_start": 127.7,
-        "zh_end": 132.41
+        "zh_start": 126.33,
+        "zh_end": 131.52
       },
       {
         "idx": 18,
@@ -435,8 +435,8 @@ window.DEMO_EPISODES = [
         "zh": "他当时说，再过一代人，这个太阳能热水器、这块太阳能板，要么就成了一件稀罕玩意儿、一件博物馆里的展品，证明我们曾经有一条路没走下去；要么，它就能成为美国人民有史以来最伟大探索里的一小块拼图。",
         "en_start": 143.72,
         "en_end": 165.94,
-        "zh_start": 132.76,
-        "zh_end": 150.71
+        "zh_start": 132.0,
+        "zh_end": 149.87
       },
       {
         "idx": 19,
@@ -445,8 +445,8 @@ window.DEMO_EPISODES = [
         "zh": "可这些板子连一代人都没撑过去。",
         "en_start": 166.34,
         "en_end": 171.94,
-        "zh_start": 151.06,
-        "zh_end": 153.89
+        "zh_start": 150.35,
+        "zh_end": 152.66
       },
       {
         "idx": 20,
@@ -455,8 +455,8 @@ window.DEMO_EPISODES = [
         "zh": "可不嘛，他这话说得一点没错，也就二十年工夫，这些板子真就进了博物馆。",
         "en_start": 171.94,
         "en_end": 178.38,
-        "zh_start": 154.24,
-        "zh_end": 161.67
+        "zh_start": 153.14,
+        "zh_end": 160.04
       },
       {
         "idx": 21,
@@ -465,8 +465,8 @@ window.DEMO_EPISODES = [
         "zh": "这番话后来被证明简直像预言一样准。那32块太阳能板，几乎应验了他说的每一种可能：成了个稀罕物件，进了博物馆，也成了这个国家最有力、最持久的象征之一，代表一条没走下去的路。只不过，至少到现在为止，它们还没能成为那场伟大探索的一部分。我们这期节目想问的问题，其实挺大的，就是：为什么？",
         "en_start": 182.05,
         "en_end": 207.47,
-        "zh_start": 162.02,
-        "zh_end": 188.89
+        "zh_start": 160.52,
+        "zh_end": 186.23
       }
     ]
   }
