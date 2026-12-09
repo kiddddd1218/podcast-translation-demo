@@ -9,27 +9,28 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <h1>AI Podcast Translation &amp; Zero-Shot Voice Cloning Demo</h1>
+      <h1>AI Podcast Translation &amp; Zero-Shot Voice Cloning — v1.2 Showcase</h1>
       <p>
-        End-to-end English-to-Chinese podcast translation preserving per-speaker vocal timbre, conversational cadence,
-        strict 1-to-1 turn alignment, and custom 1024&times;1024 cover art on a single A100-80GB under an 8 GiB host RAM cap.
+        End-to-end English-to-Chinese podcast translation across 3 distinct categories (Space Physics, Artificial Intelligence,
+        and International Space Policy) preserving per-speaker timbre, natural conversational pacing, strict 1-to-1 turn
+        alignment, and bespoke 35mm archival-style 1024&times;1024 editorial covers on a single A100-80GB under an 8 GiB RAM cap.
       </p>
       <div class="kpis">
-        <span class="kpi">NEW: v1.2 Multi-TTS Bake-Off (VoxCPM2 &middot; IndexTTS-2 &middot; Qwen3-TTS)</span>
-        <span class="kpi">DeepSeek-V4-Pro Spoken Chinese Translation</span>
-        <span class="kpi">Darvin v1.0 Eval: 16/16 Pass (0% Fail, p95 TTFA 28.56s)</span>
-        <span class="kpi">Cleared Public-Domain NASA Audio</span>
+        <span class="kpi">DeepSeek-V4-Pro Oral Chinese Script (Zero 翻译腔)</span>
+        <span class="kpi">Qwen3-TTS-1.7B Multi-Ref + Intact-Sentence Pacing</span>
+        <span class="kpi">Z-Image-Turbo 35mm Archival Print Covers</span>
+        <span class="kpi">3 Categories &middot; 2- &amp; 3-Speaker Casts (M/F)</span>
       </div>
     </header>
 
-    <section class="toolbar" aria-label="Evaluation workbench controls">
+    <section class="toolbar" aria-label="Presentation and evaluation controls">
       <div class="toolbar-left">
-        <span class="toolbar-title">Human Evaluation &amp; Scoring Workbench</span>
-        <span id="score-progress" class="badge">0 samples scored</span>
+        <span class="toolbar-title">v1.2 Production Showcase (3 Categories)</span>
+        <span id="score-progress" class="badge">3 episodes ready</span>
       </div>
       <div class="toolbar-right">
-        <button id="btn-blind" class="tool-btn" type="button" title="Hide model names and auto metrics for unbiased listening">Blind Mode: OFF</button>
-        <button id="btn-board" class="tool-btn primary" type="button">Scoreboard &amp; Export Feedback</button>
+        <button id="btn-eval-toggle" class="tool-btn" type="button" title="Toggle interactive Darvin rubric scoring cards">Evaluation Mode: OFF</button>
+        <button id="btn-board" class="tool-btn primary" type="button">Scoreboard &amp; Export</button>
       </div>
     </section>
 

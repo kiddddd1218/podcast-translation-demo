@@ -4,7 +4,7 @@
   const tabsEl = document.getElementById("episode-tabs");
   const viewEl = document.getElementById("episode-view");
   const progressEl = document.getElementById("score-progress");
-  const blindBtn = document.getElementById("btn-blind");
+  const evalToggleBtn = document.getElementById("btn-eval-toggle");
   const boardBtn = document.getElementById("btn-board");
   const boardModal = document.getElementById("board-modal");
   const boardBody = document.getElementById("board-body");
@@ -15,10 +15,15 @@
   let zhFormat = "wav"; // default to WAV per supervisor preference
   let playbackRate = 1.0;
   let transcriptLayout = "side"; // side | stacked
+  let evalMode = false;
   let blindMode = false;
 
   function updateProgress() {
-    if (!Scorer || !progressEl) return;
+    if (!progressEl) return;
+    if (!evalMode || !Scorer) {
+      progressEl.textContent = `${episodes.length} categories ready · v1.2 pipeline`;
+      return;
+    }
     const { done, total } = Scorer.countScored(episodes);
     progressEl.textContent = `${done} / ${total} samples scored`;
   }
@@ -44,7 +49,7 @@
         <img src="${esc(ep.cover)}" alt="${esc(ep.zh_title)}" loading="lazy" />
         <div>
           <div class="tab-title">${idx + 1}. ${esc(ep.zh_title)}</div>
-          <div class="tab-sub">${esc(ep.en_title)}</div>
+          <div class="tab-sub">${esc(ep.badge)} &middot; ${esc(ep.en_title)}</div>
           <div class="tab-sub">${esc(ep.speakers.length)} speakers &middot; ${fmtDur(ep.zh_mp3_dur)}</div>
         </div>
       </button>
@@ -178,7 +183,7 @@
             <a class="dl-link" href="${esc(ep.zh_mp3)}" download>MP3</a>
           </span>
         </div>
-        ${Scorer ? Scorer.renderAudioBox(`${ep.id}::main`, "zh-player") : ""}
+        ${(evalMode && Scorer) ? Scorer.renderAudioBox(`${ep.id}::main`, "zh-player") : ""}
       </div>`;
 
     viewEl.innerHTML = `
@@ -226,7 +231,7 @@
             <button class="pill-btn ${transcriptLayout === "stacked" ? "active" : ""}" data-layout="stacked" type="button">Stacked</button>
           </div>
         </div>
-        ${Scorer ? Scorer.renderEpisodeBox(ep.id) : ""}
+        ${(evalMode && Scorer) ? Scorer.renderEpisodeBox(ep.id) : ""}
         <div class="turns">${turnsHtml}</div>
       </section>
     `;
@@ -249,11 +254,11 @@
     updateProgress();
   }
 
-  if (blindBtn) {
-    blindBtn.addEventListener("click", () => {
-      blindMode = !blindMode;
-      blindBtn.textContent = blindMode ? "Blind Mode: ON (Names Hidden)" : "Blind Mode: OFF";
-      blindBtn.classList.toggle("active", blindMode);
+  if (evalToggleBtn) {
+    evalToggleBtn.addEventListener("click", () => {
+      evalMode = !evalMode;
+      evalToggleBtn.textContent = evalMode ? "Evaluation Mode: ON" : "Evaluation Mode: OFF";
+      evalToggleBtn.classList.toggle("active", evalMode);
       renderEpisode();
     });
   }
