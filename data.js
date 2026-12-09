@@ -7,8 +7,8 @@ window.DEMO_EPISODES = [
     "metrics": {
       "ttfa": "10–14s target (8 GiB RAM verified)",
       "turns": "4 turns · Dwarkesh Patel & Ege Erdil & Daniel Kokotajlo",
-      "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + 35mm Cover",
-      "notes": "CER 0.92% · 49 natural breaths · 0 stalls >0.85s · Pristine studio dry mix"
+      "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + Broadcast Leveler + 35mm Cover",
+      "notes": "CER 0.92% · 49 natural breaths · 0 stalls >0.85s · Pristine studio dry mix (leveled)"
     },
     "wav_note": "24 kHz mono uncompressed WAV (Dwarkesh Podcast excerpt)",
     "full_mp3": null,
@@ -23,6 +23,8 @@ window.DEMO_EPISODES = [
     "en_wav": "assets/real3_showcase/01_dwarkesh_ai/initial_en.wav",
     "zh_wav": "assets/real3_showcase/01_dwarkesh_ai/translated_zh.wav",
     "zh_mp3": "assets/real3_showcase/01_dwarkesh_ai/translated_zh.mp3",
+    "zh_dry_wav": null,
+    "zh_dry_mp3": null,
     "en_wav_dur": 188.0,
     "zh_wav_dur": 167.17,
     "zh_mp3_dur": 167.17,
@@ -94,8 +96,8 @@ window.DEMO_EPISODES = [
     "metrics": {
       "ttfa": "10–14s target (8 GiB RAM verified)",
       "turns": "8 turns · Jeff Guo & Nick Fountain",
-      "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + 35mm Cover",
-      "notes": "CER 2.32% · 49 natural breaths · 0 stalls >0.85s · Original BGM bed preserved (HDEMUCS)"
+      "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + Broadcast Leveler + 35mm Cover",
+      "notes": "CER 2.32% · 49 natural breaths · 0 stalls >0.85s · Both Music (Demucs v4 + WSOLA) & Dry Voice versions"
     },
     "wav_note": "24 kHz mono uncompressed WAV (NPR Planet Money excerpt)",
     "full_mp3": null,
@@ -109,6 +111,8 @@ window.DEMO_EPISODES = [
     "en_wav": "assets/real3_showcase/02_planet_money/initial_en.wav",
     "zh_wav": "assets/real3_showcase/02_planet_money/translated_zh.wav",
     "zh_mp3": "assets/real3_showcase/02_planet_money/translated_zh.mp3",
+    "zh_dry_wav": "assets/real3_showcase/02_planet_money/translated_zh_dry.wav",
+    "zh_dry_mp3": "assets/real3_showcase/02_planet_money/translated_zh_dry.mp3",
     "en_wav_dur": 164.8,
     "zh_wav_dur": 159.08,
     "zh_mp3_dur": 159.08,
@@ -215,8 +219,8 @@ window.DEMO_EPISODES = [
     "metrics": {
       "ttfa": "10–14s target (8 GiB RAM verified)",
       "turns": "21 turns · Roman Mars & Bill McKibben & Jimmy Carter",
-      "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + 35mm Cover",
-      "notes": "CER 1.56% · 70 natural breaths · 0 stalls >0.85s · Original BGM bed preserved (HDEMUCS)"
+      "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + Broadcast Leveler + 35mm Cover",
+      "notes": "CER 1.56% · 70 natural breaths · 0 stalls >0.85s · Both Music (Demucs v4 + WSOLA) & Dry Voice versions"
     },
     "wav_note": "24 kHz mono uncompressed WAV (99% Invisible excerpt)",
     "full_mp3": null,
@@ -231,6 +235,8 @@ window.DEMO_EPISODES = [
     "en_wav": "assets/real3_showcase/03_99pi_design/initial_en.wav",
     "zh_wav": "assets/real3_showcase/03_99pi_design/translated_zh.wav",
     "zh_mp3": "assets/real3_showcase/03_99pi_design/translated_zh.mp3",
+    "zh_dry_wav": "assets/real3_showcase/03_99pi_design/translated_zh_dry.wav",
+    "zh_dry_mp3": "assets/real3_showcase/03_99pi_design/translated_zh_dry.mp3",
     "en_wav_dur": 208.0,
     "zh_wav_dur": 188.89,
     "zh_mp3_dur": 188.89,

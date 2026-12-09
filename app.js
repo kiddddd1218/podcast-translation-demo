@@ -13,6 +13,7 @@
   const SPK_COLORS = ["#2563eb", "#0f766e", "#9333ea", "#d97706", "#e11d48", "#0284c7"];
   let currentId = episodes[0] ? episodes[0].id : null;
   let zhFormat = "wav"; // default to WAV per supervisor preference
+  let zhMix = "music"; // music | dry
   let playbackRate = 1.0;
   let transcriptLayout = "side"; // side | stacked
   let evalMode = false;
@@ -129,9 +130,16 @@
     const spkNumMap = {};
     ep.speakers.forEach((s, i) => { spkColorMap[s] = SPK_COLORS[i % SPK_COLORS.length]; spkNumMap[s] = i + 1; });
 
-    const zhSrc = zhFormat === "wav" ? ep.zh_wav : ep.zh_mp3;
+    const hasMusicToggle = Boolean(ep.zh_dry_wav);
+    const activeMix = hasMusicToggle ? zhMix : "dry";
+    const curZhWav = (hasMusicToggle && activeMix === "dry") ? ep.zh_dry_wav : ep.zh_wav;
+    const curZhMp3 = (hasMusicToggle && activeMix === "dry") ? ep.zh_dry_mp3 : ep.zh_mp3;
+    const zhSrc = zhFormat === "wav" ? curZhWav : curZhMp3;
     const zhMime = zhFormat === "wav" ? "audio/wav" : "audio/mpeg";
     const zhDur = zhFormat === "wav" ? ep.zh_wav_dur : ep.zh_mp3_dur;
+    const mixLabel = hasMusicToggle
+      ? (activeMix === "music" ? "With Original Music (Demucs v4 + WSOLA)" : "Clean Dry Voice (No Music)")
+      : "Pristine Studio Dry Voice (No BGM in Original)";
 
     const fullBlock = ep.full_mp3 ? `
       <div class="audio-card">
@@ -222,6 +230,10 @@
         <div class="audio-head">
           <span class="audio-title">2. Translated Chinese Podcast</span>
           <div class="btn-row">
+            ${hasMusicToggle ? `
+              <button class="pill-btn ${activeMix === "music" ? "active" : ""}" data-mix="music" type="button">With Music</button>
+              <button class="pill-btn ${activeMix === "dry" ? "active" : ""}" data-mix="dry" type="button">No Music (Dry)</button>
+            ` : `<span class="badge">Studio Dry</span>`}
             <button class="pill-btn ${zhFormat === "wav" ? "active" : ""}" data-fmt="wav" type="button">WAV (${fmtDur(ep.zh_wav_dur)})</button>
             <button class="pill-btn ${zhFormat === "mp3" ? "active" : ""}" data-fmt="mp3" type="button">MP3 (${fmtDur(ep.zh_mp3_dur)})</button>
           </div>
@@ -230,11 +242,11 @@
           <source src="${esc(zhSrc)}" type="${zhMime}" />
         </audio>
         <div class="audio-meta">
-          <span>${esc(zhFormat === "wav" ? ep.wav_note : "Full streamed 128 kb/s CBR MP3")}</span>
+          <span>${esc(mixLabel)} &middot; ${esc(zhFormat === "wav" ? "24 kHz WAV" : "128k MP3")}</span>
           <span class="btn-row">
             ${[1.0, 1.25, 1.5].map((r) => `<button class="pill-btn ${playbackRate === r ? "active" : ""}" data-rate="${r}" type="button">${r}&times;</button>`).join("")}
-            <a class="dl-link" href="${esc(ep.zh_wav)}" download>WAV</a>
-            <a class="dl-link" href="${esc(ep.zh_mp3)}" download>MP3</a>
+            <a class="dl-link" href="${esc(curZhWav)}" download>WAV</a>
+            <a class="dl-link" href="${esc(curZhMp3)}" download>MP3</a>
           </span>
         </div>
         ${renderKeypointBar(ep, "zh", "zh-player", zhDur, spkColorMap, spkNumMap)}
@@ -292,8 +304,24 @@
       </section>
     `;
 
+    function reRenderPreservingZhTime(mutateFn) {
+      const oldP = document.getElementById("zh-player");
+      const savedT = oldP ? (oldP.currentTime || 0) : 0;
+      const wasPlaying = Boolean(oldP && !oldP.paused);
+      mutateFn();
+      renderEpisode();
+      const newP = document.getElementById("zh-player");
+      if (newP && savedT > 0) {
+        const restore = () => { newP.currentTime = savedT; if (wasPlaying) newP.play().catch(() => {}); };
+        if (newP.readyState >= 1) restore();
+        else { newP.addEventListener("loadedmetadata", restore, { once: true }); newP.load(); }
+      }
+    }
+    viewEl.querySelectorAll("[data-mix]").forEach((b) => {
+      b.addEventListener("click", () => reRenderPreservingZhTime(() => { zhMix = b.dataset.mix; }));
+    });
     viewEl.querySelectorAll("[data-fmt]").forEach((b) => {
-      b.addEventListener("click", () => { zhFormat = b.dataset.fmt; renderEpisode(); });
+      b.addEventListener("click", () => reRenderPreservingZhTime(() => { zhFormat = b.dataset.fmt; }));
     });
     viewEl.querySelectorAll("[data-rate]").forEach((b) => {
       b.addEventListener("click", () => {
