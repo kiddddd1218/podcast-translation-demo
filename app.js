@@ -22,7 +22,7 @@
   function updateProgress() {
     if (!progressEl) return;
     if (!evalMode || !Scorer) {
-      progressEl.textContent = `${episodes.length} categories ready · v1.3 pipeline`;
+      progressEl.textContent = `${episodes.length} categories ready · v1.3 (no-SeedVC)`;
       return;
     }
     const { done, total } = Scorer.countScored(episodes);
