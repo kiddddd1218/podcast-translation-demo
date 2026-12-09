@@ -199,7 +199,7 @@
             <source src="${esc(ep.en_wav)}" type="audio/wav" />
           </audio>
           <div class="audio-meta">
-            <span>Original NASA English speakers (A/B voice reference)</span>
+            <span>Original English podcast speakers (A/B voice reference)</span>
             <a class="dl-link" href="${esc(ep.en_wav)}" download>Download WAV</a>
           </div>
         </div>

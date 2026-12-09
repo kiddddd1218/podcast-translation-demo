@@ -1,208 +1,334 @@
 window.DEMO_EPISODES = [
   {
-    "id": "01_space_time",
-    "badge": "太空探索 · Space Physics",
-    "domain": "Astrophysics & Planetary Timekeeping (2 Male Speakers)",
-    "source_url": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/telling-time-on-other-worlds/",
+    "id": "01_dwarkesh_ai",
+    "badge": "前沿 AI · Dwarkesh Podcast",
+    "domain": "Frontier AI & Superintelligence Debate (3 Speakers)",
+    "source_url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
     "metrics": {
       "ttfa": "10–14s target (8 GiB RAM verified)",
-      "turns": "5 turns · Dane Turner (Host) & Kevin Coggins (Guest)",
+      "turns": "4 turns · Dwarkesh Patel & Ege Erdil & Daniel Kokotajlo",
       "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + 35mm Cover",
-      "notes": "CER 0.20% · 42 natural breaths · 0 stalls >0.85s · RTF 0.92"
+      "notes": "CER 0.92% · 49 natural breaths · 0 stalls >0.85s · Pristine studio dry mix"
     },
-    "wav_note": "24 kHz mono uncompressed WAV (exact 5-turn match)",
+    "wav_note": "24 kHz mono uncompressed WAV (Dwarkesh Podcast excerpt)",
     "full_mp3": null,
-    "en_title": "Telling Time on Other Worlds",
-    "zh_title": "在月球和火星上，我们怎么计时？",
+    "en_title": "AI Researchers Debate What We Should Do Next (Dwarkesh Podcast)",
+    "zh_title": "AI失控倒计时：两位研究者激辩超级智能何时到来",
     "speakers": [
-      "Dane Turner",
-      "Kevin Coggins"
+      "Dwarkesh Patel",
+      "Ege Erdil",
+      "Daniel Kokotajlo"
     ],
-    "cover": "assets/v12c_showcase/01_space_time/cover.png",
-    "en_wav": "assets/v12c_showcase/01_space_time/initial_en.wav",
-    "zh_wav": "assets/v12c_showcase/01_space_time/translated_zh.wav",
-    "zh_mp3": "assets/v12c_showcase/01_space_time/translated_zh.mp3",
-    "en_wav_dur": 118.0,
-    "zh_wav_dur": 107.1,
-    "zh_mp3_dur": 107.1,
+    "cover": "assets/real3_showcase/01_dwarkesh_ai/cover.png",
+    "en_wav": "assets/real3_showcase/01_dwarkesh_ai/initial_en.wav",
+    "zh_wav": "assets/real3_showcase/01_dwarkesh_ai/translated_zh.wav",
+    "zh_mp3": "assets/real3_showcase/01_dwarkesh_ai/translated_zh.mp3",
+    "en_wav_dur": 188.0,
+    "zh_wav_dur": 167.17,
+    "zh_mp3_dur": 167.17,
     "ref_clips": [
       {
-        "speaker": "Dane Turner (Host · 戴恩·特纳)",
-        "meta": "20.0–28.5s · 40.5 dB SNR · 3-clip centroid",
-        "wav": "assets/v12c_showcase/01_space_time/ref_dane_turner.wav"
+        "speaker": "Dwarkesh Patel (德瓦凯什·帕特尔)",
+        "meta": "97.2–105.8s · 54.9 dB SNR · 1-clip ref",
+        "wav": "assets/real3_showcase/01_dwarkesh_ai/ref_dwarkesh_patel.wav"
       },
       {
-        "speaker": "Kevin Coggins (Guest · 凯文·科金斯)",
-        "meta": "106.3–114.4s · 34.6 dB SNR · 3-clip centroid",
-        "wav": "assets/v12c_showcase/01_space_time/ref_kevin_coggins.wav"
+        "speaker": "Ege Erdil (埃格·埃尔迪尔)",
+        "meta": "45.9–54.4s · 31.2 dB SNR · 1-clip ref",
+        "wav": "assets/real3_showcase/01_dwarkesh_ai/ref_ege_erdil.wav"
+      },
+      {
+        "speaker": "Daniel Kokotajlo (丹尼尔·科科塔伊洛)",
+        "meta": "144.3–152.8s · 40.8 dB SNR · 1-clip ref",
+        "wav": "assets/real3_showcase/01_dwarkesh_ai/ref_daniel_kokotajlo.wav"
       }
     ],
     "turns": [
       {
         "idx": 1,
-        "speaker": "Dane Turner",
-        "en": "Houston We Have a Podcast. Welcome to the official podcast of the NASA Johnson Space Center. Episode 419: Telling Time on Other Worlds. I’m Dane Turner, and I’ll be your host today. On this podcast, we bring in the experts, scientists, engineers, and astronauts, all to let you know what’s going on in the world of human spaceflight and more. Days, hours, minutes. Time is so ubiquitous to our everyday lives that we often just think of it as numbers on a clock face. We forget that these numbers are tied to the motion of our planet. But what do we do when we aren’t on Earth? How do we tell time in a place where maybe morning, afternoon, and evening don’t necessarily align with our typical Earthly 24 hour day, or even seconds themselves may tick faster on the Moon? On this episode, we have Kevin Coggins, Deputy Associate Administrator for NASA’s Space Communication and Navigation or SCaN program, to help us understand how NASA plans to keep time on other planetary bodies, and why accurate time keeping is so important to space flight. Let’s get started.",
-        "zh": "休斯敦航天播客。欢迎收听NASA约翰逊航天中心的官方播客。第419期：在其他星球上怎么计时。我是戴恩·特纳，今天由我来主持。这档播客会请来专家、科学家、工程师和宇航员，带大家了解载人航天以及更广阔的太空世界里正在发生的事。一天、一小时、一分钟，时间在我们生活里到处都是，大家早就习以为常，觉得它不过是表盘上的几个数字。可我们常常忘了，这些数字其实一直跟着地球的运动在走。那要是人不在地球上呢？如果到了一个地方，那里的早晨、下午、晚上不一定能对上我们习惯的24小时，甚至秒本身在月球上都会走得快一点，我们又该怎么计时？今天这期节目，我们请到了凯文·科金斯，他是NASA太空通信与导航项目，也就是SCaN的副助理局长，来帮我们弄清楚NASA打算怎么在其他星球上计时，以及为什么精准计时对太空飞行这么重要。咱们开始吧。"
+        "speaker": "Dwarkesh Patel",
+        "en": "Today I'm joined by Ege Erdil and Daniel Kokotajlo. Ege is a researcher at Google DeepMind. Daniel is one of the authors at the AI Futures Project, which published AI 2027 and AI 2040. I wouldn't call this exactly a debate because I hope it'll be more a discussion, but there is a set of key disagreements you guys have, which leads one of you, Daniel, to believe that AI is likely to kill us all within the next few years. And Ege, you believe that will not happen. I feel like a big crux in this conversation is just timelines. How soon do you expect extreme super intelligence? Ege, I feel like, I don't know, I've articulated and Paul has articulated in the last episode why there could be extreme super intelligence soon. Why do you think that's unlikely?",
+        "zh": "今天请到了两位嘉宾，埃格·埃尔迪尔和丹尼尔·科科塔伊洛。埃格是谷歌DeepMind的研究员，丹尼尔是AI未来项目的作者之一，他们发过《AI 2027》和《AI 2040》。我不太想把这场对话叫辩论，更希望是讨论，但你们俩确实有一些核心分歧，导致丹尼尔认为AI很可能在未来几年内把我们都干掉，而埃格你觉得这不会发生。我觉得这场对话最大的关键点就是时间线：极端超级智能到底多快会来？埃格，我记得上一期我和保罗都聊过，为什么极端超级智能可能很快出现。你为什么觉得这不太可能？"
       },
       {
         "idx": 2,
-        "speaker": "Dane Turner",
-        "en": "Hi, Kevin. Thank you so much for coming on Houston We Have a Podcast today.",
-        "zh": "凯文你好，特别感谢你今天能来上休斯敦航天播客。"
+        "speaker": "Ege Erdil",
+        "en": "I think the main things I'm skeptical about are, the main difference between me and Daniel and also I think between me and Paul is just How much do you believe in the software-only singularity? It is this idea that you have fixed pool of computes, roughly fixed amount of data that is at least not synthetic. And then what happens is that you get better AIs. Those AIs are able to use that pool of resources way more efficiently to make progress on AI research. And you get this feedback loop that at least goes for many orders of magnitude before it fizzles out. And then that improvement is so big that you get, I don't know, 10 years of progress in like six months or whatever, something like this. And I think the evidence we have is not sufficient to give like high credence on that. Like I think maybe that's like, I don't know, 10 to 20% likely of happening over the next three years. And I think that's probably the biggest disagreement where like Daniel thinks that's like over 50% likely.",
+        "zh": "我主要怀疑的地方，也是我和丹尼尔、还有我和保罗之间最大的分歧，其实就是你有多相信“纯软件奇点”这件事。这个想法说的是，你手里有一批基本固定的算力，还有一批至少不是合成出来的数据，量也大致固定。然后你做出了更强的AI，这些AI能用同样的资源，效率高得多地去推进AI研究。接着就形成一个反馈循环，在它慢慢熄火之前，至少能往上冲好几个数量级。这个提升幅度特别大，可能相当于十年进展被压缩到六个月里，类似这种感觉。我觉得现在手上的证据，还不足以让我对这件事给出很高的概率。我可能觉得未来三年里发生的概率是10%到20%。这大概就是我们最大的分歧点，因为丹尼尔觉得这个概率超过50%。"
       },
       {
         "idx": 3,
-        "speaker": "Kevin Coggins",
-        "en": "Hey, thanks for having me.",
-        "zh": "嗨，谢谢你们请我来。"
+        "speaker": "Dwarkesh Patel",
+        "en": "So why do you think it's more than 50% likely that there will be extreme super intelligence within the next few years? Whereas Ege thinks that's, I don't know, 10 to 20% likely.",
+        "zh": "那你为什么觉得未来几年内出现极端超级智能的概率超过50%？埃格觉得这个概率只有10%到20%。"
       },
       {
         "idx": 4,
-        "speaker": "Dane Turner",
-        "en": "Can you tell us a little bit about your background and how you got started at NASA?",
-        "zh": "能不能先给我们简单介绍一下你的背景，还有你是怎么来到NASA工作的？"
+        "speaker": "Daniel Kokotajlo",
+        "en": "Yeah. So first of all, I don't think that probably we will all be dead in a couple of years. The thing I would say is unless we substantially slow down the AI companies, then probably we will lose control and there will be misaligned AIs running the show in a couple of years. But it seems like we're getting close to fully automating the AI research process. That would be the main claim. And how close? Seems like it's going to happen in 2027. Maybe not. Maybe 2028, maybe 2029. I'd say it was slightly more likely than that in 2027. And then I think that once you'd have fully automated the research process, probably things will accelerate. I do think that more likely than not, they will accelerate a lot, as Ege was describing. We think there's some uncertainty there. And so then I think that a lot of the limitations of current AI systems, such as the data inefficiency or whatever, will sort of melt away relatively quickly as progress accelerates dramatically. And you'll end up with AIs that are able to sort of flexibly learn quickly from all sorts of experience. You might call them like top expert dominating AIs, perhaps. I think top expert dominating AIs are effectively super intelligence as far as I'm concerned.",
+        "zh": "首先我想说，我并不觉得过两年我们大概率就全完蛋了。我更想说的是，除非我们能大幅拖慢这些AI公司的脚步，否则过个两三年，我们很可能就会失去控制，到时候就是一群失对齐的AI在主导局面。但现在看起来，我们离把AI研究流程完全自动化已经非常近了。这是我最核心的判断。那到底有多近？感觉2027年就会发生。也可能不是，也许2028、2029年。我会说2027年实现的概率稍微高一点。然后我认为，一旦研究流程被完全自动化，事情大概率会加速。而且我确实觉得，更可能的情况是它会像埃格描述的那样，加速得非常猛。当然这里头也有不确定性。接着我认为，当前AI系统的很多短板，比如数据利用效率低之类的，随着进展急剧加速，会相对很快地被消解掉。最后你会得到一批AI，它们能灵活地从各种经验里快速学习。你或许可以把它们叫作“全面碾压顶级专家”的AI。在我看来，这种全面碾压顶级专家的AI，实际上就已经是超级智能了。"
+      }
+    ]
+  },
+  {
+    "id": "02_planet_money",
+    "badge": "商业与金融 · NPR Planet Money",
+    "domain": "Capitalism & Value Investing Banter (2 Co-Hosts)",
+    "source_url": "https://www.npr.org/2026/12/04/nx-s1-6065758/warren-buffett-geico-berkshire-hathaway",
+    "metrics": {
+      "ttfa": "10–14s target (8 GiB RAM verified)",
+      "turns": "8 turns · Jeff Guo & Nick Fountain",
+      "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + 35mm Cover",
+      "notes": "CER 2.32% · 49 natural breaths · 0 stalls >0.85s · Original BGM bed preserved (HDEMUCS)"
+    },
+    "wav_note": "24 kHz mono uncompressed WAV (NPR Planet Money excerpt)",
+    "full_mp3": null,
+    "en_title": "How Warren Buffett Actually Got Rich (NPR Planet Money)",
+    "zh_title": "巴菲特致富密码：三笔交易看懂资本逻辑",
+    "speakers": [
+      "Jeff Guo",
+      "Nick Fountain"
+    ],
+    "cover": "assets/real3_showcase/02_planet_money/cover.png",
+    "en_wav": "assets/real3_showcase/02_planet_money/initial_en.wav",
+    "zh_wav": "assets/real3_showcase/02_planet_money/translated_zh.wav",
+    "zh_mp3": "assets/real3_showcase/02_planet_money/translated_zh.mp3",
+    "en_wav_dur": 164.8,
+    "zh_wav_dur": 159.08,
+    "zh_mp3_dur": 159.08,
+    "ref_clips": [
+      {
+        "speaker": "Jeff Guo (杰夫·郭)",
+        "meta": "75.6–84.1s · 33.7 dB SNR · 1-clip ref",
+        "wav": "assets/real3_showcase/02_planet_money/ref_jeff_guo.wav"
+      },
+      {
+        "speaker": "Nick Fountain (尼克·方丹)",
+        "meta": "90.6–99.1s · 35.1 dB SNR · 1-clip ref",
+        "wav": "assets/real3_showcase/02_planet_money/ref_nick_fountain.wav"
+      }
+    ],
+    "turns": [
+      {
+        "idx": 1,
+        "speaker": "Jeff Guo",
+        "en": "Hello and welcome to Planet Money. I'm Jeff Guo.",
+        "zh": "大家好，欢迎收听《金钱星球》，我是杰夫·郭。"
+      },
+      {
+        "idx": 2,
+        "speaker": "Nick Fountain",
+        "en": "And I'm Nick Fountain. Today on the show, we're going to look at three quintessential deals that Warren Buffett made because beyond the Midwestern charm and sausage McMuffins, Buffett was, at the end of the day, a man of deals.",
+        "zh": "我是尼克·方丹。今天这期节目，咱们来看看沃伦·巴菲特做过的三笔特别典型的交易。因为抛开他那股中西部魅力和爱吃猪柳麦满分不谈，说到底，巴菲特骨子里就是个做交易的人。"
+      },
+      {
+        "idx": 3,
+        "speaker": "Jeff Guo",
+        "en": "And from his deals, you can learn not only what made him so filthy rich, but also how capitalism and capital markets work. So today we are looking at the three deals that explain Warren Buffett and capitalism itself. And the first deal that we're going to talk about, it clears up a little misconception that's lodged in the lore of Warren Buffett. Because the Warren Buffett that is remembered today was all about investing in companies for the long term, picking good solid companies with long-term value, buying and holding. But in the beginning, a lot of the deals Buffett was making, he was just trying to make a quick buck.",
+        "zh": "从他的这些交易里，你不仅能搞明白他为什么能富得流油，还能看懂资本主义和资本市场到底是怎么运转的。所以今天咱们就通过三笔交易，来把巴菲特这个人，还有资本主义本身，给讲透。先说第一笔交易，它其实能澄清一个关于巴菲特传说里的小误解。因为现在大家记住的巴菲特，都是长期投资公司那一套，挑那些基本面扎实、有长期价值的公司，买了就拿着不动。可一开始，巴菲特做的很多交易，其实就是想赶紧赚点快钱。"
+      },
+      {
+        "idx": 4,
+        "speaker": "Nick Fountain",
+        "en": "Yes. Some backstory before we get to that first deal. Little Warren was a hustler from day one. He was born in Omaha during the Great Depression. And you know how every old-timey guy has a story of their first paper route? Buffett had five paper routes simultaneously. He was that kid.",
+        "zh": "没错。不过在聊第一笔交易之前，咱先交代点背景。小巴菲特打小就是个特别能折腾的人。他出生在大萧条时期的奥马哈。你发现没有，每个上了年纪的人都会讲自己小时候送报纸的故事，对吧？巴菲特呢，同时干了五条送报线路。他就是那种孩子。"
       },
       {
         "idx": 5,
-        "speaker": "Kevin Coggins",
-        "en": "Yeah. So let’s see it’s a strange background. It’s a strange loop that got me to NASA. Joined the Marine Corps at 17. I’m an electrical engineer. Worked in the defense and aerospace industry for many years. Found myself doing position navigation and timing for the Department of War, and then, lo and behold, I found myself doing Space Communications and Navigation at NASA.",
-        "zh": "是啊，怎么说呢，我的背景挺特别的，绕了个挺奇怪的弯才来到NASA。我17岁就加入了海军陆战队，本身是电气工程师出身，在国防和航空航天行业干了很多年。后来发现自己一直在给国防部做定位、导航和授时相关的工作，再然后，嘿，一转眼我就到了NASA，做起了太空通信与导航。"
+        "speaker": "Jeff Guo",
+        "en": "Yeah, little Warren Buffett started making so much money delivering newspapers that at the tender age of 14, he had to file a tax return. Where, of course, he made sure to deduct the cost of maintaining his bicycle. Because, you know, that was his business expense.",
+        "zh": "可不是嘛，小巴菲特送报纸挣得实在太多了，才14岁就得去报税。报税的时候，他还特意把保养自行车的钱给扣掉了。毕竟那车就是他的营业成本啊。"
+      },
+      {
+        "idx": 6,
+        "speaker": "Nick Fountain",
+        "en": "Naturally. But where he really started to shine was in his early 20s, when he moved to New York City to study with his hero, Benjamin Graham. Graham taught at Columbia Business School. And he had written a book that Buffett read as if it was his Bible. One of Buffett's roommates said, quote, it was almost like he had found a god.",
+        "zh": "那当然。不过真正让他开始发光的，是他二十出头那会儿。他搬到纽约，去跟他心目中的偶像本杰明·格雷厄姆学习。格雷厄姆在哥伦比亚商学院教书，还写过一本书，巴菲特简直把那本书当《圣经》一样读。巴菲特的一个室友说过，那感觉就像他找到了神一样。"
+      },
+      {
+        "idx": 7,
+        "speaker": "Jeff Guo",
+        "en": "Now, Graham's book was called The Intelligent Investor. And the big message was that intelligent investors need to look at a company's financials, look at how much money the company was making, look at how much the offices and equipment was worth. Which sounds so obvious, right? But at the time, this advice wasn't so obvious.",
+        "zh": "格雷厄姆那本书叫《聪明的投资者》。书里最核心的一句话就是：聪明的投资者得去看一家公司的财务数据，看它到底赚多少钱，看它的办公室、设备这些家底值多少。听起来是不是特别理所当然？可在那个年代，这套说法还真没多少人当回事。"
+      },
+      {
+        "idx": 8,
+        "speaker": "Nick Fountain",
+        "en": "Yeah, in the 1940s, when Graham wrote the book, a lot of investors were kind of picking stocks based on vibes and hype, treating the stock market like it was astrology or like betting at a casino. But Graham was a big proponent of just looking at a company's books, its balance sheets. And one thing he taught his students, including Buffett, was that if you searched long enough and poured over financial statements hard enough, you could find these screaming hot deals where a company was worth way more than what it was selling for.",
+        "zh": "是啊，上世纪40年代格雷厄姆写这本书的时候，很多投资人挑股票基本靠感觉、靠热度，把股市当成星座运势或者赌场下注一样。但格雷厄姆特别推崇老老实实翻公司的账本、看资产负债表。他教给学生，包括巴菲特在内，最重要的一招就是：只要你肯花时间下功夫，把财务报表一页页啃透，就能挖到那种特别离谱的便宜货——公司实际值多少钱，远远高出它在市场上的卖价。"
       }
     ]
   },
   {
-    "id": "02_ai_nasa",
-    "badge": "人工智能 · Artificial Intelligence",
-    "domain": "AI & Science Data Strategy (Female Host + Male Guest)",
-    "source_url": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/ai-at-nasa/",
+    "id": "03_99pi_design",
+    "badge": "设计与历史 · 99% Invisible",
+    "domain": "Industrial Design & Energy History Documentary (3 Voices)",
+    "source_url": "https://99percentinvisible.org/?p=48717",
     "metrics": {
       "ttfa": "10–14s target (8 GiB RAM verified)",
-      "turns": "4 turns · Nilufar Ramji & Kevin Murphy",
+      "turns": "21 turns · Roman Mars & Bill McKibben & Jimmy Carter",
       "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + 35mm Cover",
-      "notes": "CER 0.50% · 50 natural breaths · 0 stalls >0.85s · RTF 1.03"
+      "notes": "CER 1.56% · 70 natural breaths · 0 stalls >0.85s · Original BGM bed preserved (HDEMUCS)"
     },
-    "wav_note": "24 kHz mono uncompressed WAV (exact 4-turn match)",
+    "wav_note": "24 kHz mono uncompressed WAV (99% Invisible excerpt)",
     "full_mp3": null,
-    "en_title": "AI at NASA",
-    "zh_title": "NASA如何驾驭人工智能：从科研到载人航天",
+    "en_title": "White House Solar Panels (100 Objects) (99% Invisible)",
+    "zh_title": "白宫屋顶上的太阳能板：一条未走的路",
     "speakers": [
-      "Nilufar Ramji",
-      "Kevin Murphy"
+      "Roman Mars",
+      "Bill McKibben",
+      "Jimmy Carter"
     ],
-    "cover": "assets/v12c_showcase/02_ai_nasa/cover.png",
-    "en_wav": "assets/v12c_showcase/02_ai_nasa/initial_en.wav",
-    "zh_wav": "assets/v12c_showcase/02_ai_nasa/translated_zh.wav",
-    "zh_mp3": "assets/v12c_showcase/02_ai_nasa/translated_zh.mp3",
-    "en_wav_dur": 203.1,
-    "zh_wav_dur": 166.92,
-    "zh_mp3_dur": 166.92,
+    "cover": "assets/real3_showcase/03_99pi_design/cover.png",
+    "en_wav": "assets/real3_showcase/03_99pi_design/initial_en.wav",
+    "zh_wav": "assets/real3_showcase/03_99pi_design/translated_zh.wav",
+    "zh_mp3": "assets/real3_showcase/03_99pi_design/translated_zh.mp3",
+    "en_wav_dur": 208.0,
+    "zh_wav_dur": 188.89,
+    "zh_mp3_dur": 188.89,
     "ref_clips": [
       {
-        "speaker": "Nilufar Ramji (尼卢法尔·拉姆吉)",
-        "meta": "27.8–33.0s · 29.3 dB SNR · 3-clip ref",
-        "wav": "assets/v12c_showcase/02_ai_nasa/ref_nilufar_ramji.wav"
+        "speaker": "Roman Mars (罗曼·马尔斯)",
+        "meta": "113.5–118.4s · 27.3 dB SNR · 3-clip ref",
+        "wav": "assets/real3_showcase/03_99pi_design/ref_roman_mars.wav"
       },
       {
-        "speaker": "Kevin Murphy (凯文·墨菲)",
-        "meta": "138.7–145.3s · 26.0 dB SNR · 3-clip ref",
-        "wav": "assets/v12c_showcase/02_ai_nasa/ref_kevin_murphy.wav"
+        "speaker": "Bill McKibben (比尔·麦吉本)",
+        "meta": "118.4–126.9s · 38.4 dB SNR · 1-clip ref",
+        "wav": "assets/real3_showcase/03_99pi_design/ref_bill_mckibben.wav"
+      },
+      {
+        "speaker": "Jimmy Carter (吉米·卡特)",
+        "meta": "77.9–85.5s · 39.2 dB SNR · 2-clip ref",
+        "wav": "assets/real3_showcase/03_99pi_design/ref_jimmy_carter.wav"
       }
     ],
     "turns": [
       {
         "idx": 1,
-        "speaker": "Nilufar Ramji",
-        "en": "Houston We Have a Podcast. Welcome to the official podcast of the NASA Johnson Space Center, Episode 424: AI at NASA. I’m Nilufar Ramji, and I’ll be your host today. On this podcast we bring in the experts: scientists, engineers, and astronauts, all to let you know what’s going on in the world of human spaceflight and more. Artificial Intelligence, or AI, continues to be a hot topic across several industries and communities of practice. As humanity continues to innovate, the technology follows. And for decades, and even centuries, that evolution has brought us to the next big leap- computing systems that can perform complex tasks normally done by humans, as it relates to human reasoning, decision making, and creation of content. At NASA, AI helps support missions and research projects, analyzes data to reveal trends and patterns, and develop systems capable of supporting spacecraft autonomously. With safety and security as a top priority, NASA researchers and scientists have been leveraging artificial intelligence for decades. Most recently, they are looking at emerging AI and how it can best serve missions. What this could mean is sifting through satellite imagery, developing technology for autonomous vehicles, and searching for planets outside of our solar system using our deep space telescopes to name some examples. The question remains though, how can NASA continue to adopt these emerging methodologies and work with industry to ensure that advancement continues safely and securely? Joining me today, we have Kevin Murphy, NASA’s Acting Chief Data and AI Officer to tell us about what that landscape looks like. Let’s get started.",
-        "zh": "休斯敦航天播客。欢迎收听NASA约翰逊航天中心官方播客，第424期：NASA的人工智能。我是尼卢法尔·拉姆吉，今天由我来主持。这档节目会请来各路专家，有科学家、工程师，也有宇航员，带大家了解载人航天圈子里正在发生的事。人工智能，也就是AI，在好多行业和圈子里一直是热门话题。人类不停创新，技术也跟着往前走。几十年甚至几百年来，这种演变把我们带到了下一个大跨越——一套能完成复杂任务的计算系统，这些任务以前都得靠人来做，涉及推理、决策，还有生成内容。在NASA，AI帮着支撑各种任务和研究项目，分析数据、找出趋势和规律，还能开发支持航天器自主运行的系统。安全和保障始终是头等大事，NASA的研究人员和科学家其实已经用了几十年人工智能了。最近，他们在研究新兴AI，看它怎么才能最好地服务任务。比如说，从卫星图像里筛信息、开发自动驾驶技术，还有用深空望远镜寻找太阳系外的行星。不过问题还在：NASA该怎么继续采用这些新方法，同时和业界合作，确保技术进步始终安全稳妥？今天来到节目里的，是凯文·墨菲，NASA代理首席数据与AI官，他会跟我们聊聊现在到底是个什么局面。咱们开始吧。"
+        "speaker": "Roman Mars",
+        "en": "It's June 1979, a pleasantly warm, but by no means hot, summer's day in the nation's capital. And Jimmy Carter, the 39th President of the United States, is standing on the roof of the West Wing of the White House in a crisp Navy suit, surrounded by a scrum of reporters. Behind him are four rows of giant black glass boards glinting in the D.C. sunshine. Solar panels.",
+        "zh": "那是1979年6月，华盛顿正值初夏，天气暖和舒服，但远没到热的地步。美国第39任总统吉米·卡特站在白宫西翼的屋顶上，穿着一身笔挺的海军蓝西装，身边围着一大群记者。他身后是四排巨大的黑色玻璃板，在华盛顿的阳光下闪闪发亮。那就是太阳能板。"
       },
       {
         "idx": 2,
-        "speaker": "Nilufar Ramji",
-        "en": "Kevin, thank you so much for joining us on Houston We Have a Podcast. Before we go ahead and get started, can you tell us a little bit about yourself and what you do here at NASA?",
-        "zh": "凯文，特别感谢你来上《休斯敦航天播客》。在咱们正式开始之前，能不能先简单介绍一下你自己，还有你在NASA具体做些什么？"
+        "speaker": "Bill McKibben",
+        "en": "Carter was an engineer. He had spent his military career running nuclear reactors on Navy submarines.",
+        "zh": "卡特本身就是个工程师。他在海军服役那会儿，干的就是在潜艇上管理核反应堆的活儿。"
       },
       {
         "idx": 3,
-        "speaker": "Kevin Murphy",
-        "en": "Sure. Thanks. Really happy to be here and on the podcast. I have a couple of jobs currently, just like a lot of people across NASA, and really happy to do all of them. It’s really, really interesting work. My primary job right now is, I’m the Chief Science Data Officer for the Science Mission Directorate, and that job allows me to look across all of the wonderful scientific information that we have and try to use advanced techniques to understand that gold mine of scientific information. I’m also the Acting Chief AI officer and the Chief Data Officer for the agency, which has given me a really interesting perspective on not only how we use modern data science and AI techniques for our scientific data, but how that applies across engineering, how it applies the business processes, and how that applies just generally for our mission for discovery.",
-        "zh": "当然，谢谢。能来上这期播客，我特别高兴。我现在手头有好几份工作，跟NASA里很多人都一样，而且每份我都干得挺开心，因为确实都特别有意思。我目前最主要的职务，是科学任务理事会的首席科学数据官。这个位置让我能纵览我们手里所有宝贵的科学信息，然后想办法用一些先进技术，去挖掘这座科学信息的金矿。同时，我也是整个NASA的代理首席AI官和首席数据官。这个身份给了我一个特别有意思的视角：不光能看到我们怎么把现代数据科学和AI技术用在科学数据上，还能看到这些技术怎么用到工程上、怎么用到业务流程里，甚至更广一点，怎么服务于我们整个探索发现的使命。"
+        "speaker": "Roman Mars",
+        "en": "This is journalist-turned-environmental activist Bill McKibben.",
+        "zh": "这位是比尔·麦吉本，以前是记者，后来成了环保活动家。"
       },
       {
         "idx": 4,
-        "speaker": "Nilufar Ramji",
-        "en": "So if you could break it down for us, in your own words, can you explain artificial intelligence to us and then take it a step further by explaining why it’s important for us to understand this as an agency.",
-        "zh": "那能不能请你用你自己的话，先给我们拆解一下，到底什么是人工智能？然后再往前一步，说说为什么我们NASA作为一个机构，必须得把这件事搞明白。"
-      }
-    ]
-  },
-  {
-    "id": "03_policy_artemis",
-    "badge": "国际政策 · Space Law & Policy",
-    "domain": "International Diplomacy & Artemis Accords (3-Speaker Panel: 1M + 2F)",
-    "source_url": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/the-artemis-accords/",
-    "metrics": {
-      "ttfa": "10–14s target (8 GiB RAM verified)",
-      "turns": "4 turns · Joseph Zakrzewski & Kathleen Karika & Kim Hurst",
-      "mode": "v1.2c · DeepSeek-V4-Pro + Multi-Ref Qwen3-TTS + 35mm Cover",
-      "notes": "CER 1.26% · 74 natural breaths · 0 stalls >0.85s · RTF 0.83"
-    },
-    "wav_note": "24 kHz mono uncompressed WAV (exact 4-turn match)",
-    "full_mp3": null,
-    "en_title": "The Artemis Accords",
-    "zh_title": "阿尔忒弥斯协定：太空合作的规则与未来",
-    "speakers": [
-      "Joseph Zakrzewski",
-      "Kathleen Karika",
-      "Kim Hurst"
-    ],
-    "cover": "assets/v12c_showcase/03_policy_artemis/cover.png",
-    "en_wav": "assets/v12c_showcase/03_policy_artemis/initial_en.wav",
-    "zh_wav": "assets/v12c_showcase/03_policy_artemis/translated_zh.wav",
-    "zh_mp3": "assets/v12c_showcase/03_policy_artemis/translated_zh.mp3",
-    "en_wav_dur": 246.6,
-    "zh_wav_dur": 216.96,
-    "zh_mp3_dur": 216.96,
-    "ref_clips": [
-      {
-        "speaker": "Joseph Zakrzewski (约瑟夫·扎克热夫斯基)",
-        "meta": "21.7–28.8s · 36.5 dB SNR · 3-clip ref",
-        "wav": "assets/v12c_showcase/03_policy_artemis/ref_joseph_zakrzewski.wav"
+        "speaker": "Bill McKibben",
+        "en": "He had a serious understanding of technology and thought a lot about energy. He had to.",
+        "zh": "他对技术有很深的理解，在能源问题上也想得特别多。没办法，他必须得想。"
       },
       {
-        "speaker": "Kathleen Karika (凯瑟琳·卡里卡)",
-        "meta": "174.3–180.3s · 48.7 dB SNR · 2-clip ref",
-        "wav": "assets/v12c_showcase/03_policy_artemis/ref_kathleen_karika.wav"
+        "idx": 5,
+        "speaker": "Roman Mars",
+        "en": "In the wake of two devastating oil shocks, oil prices were sky-high. And for America, which was consuming about a third of the world's oil supply at the time, this was a big problem.",
+        "zh": "接连两次严重的石油危机之后，油价一路飙到天上。而当时的美国，消耗着全球差不多三分之一的石油供应，这问题可就大了。"
       },
       {
-        "speaker": "Kim Hurst (金·赫斯特)",
-        "meta": "212.0–219.0s · 19.7 dB SNR · 1-clip ref",
-        "wav": "assets/v12c_showcase/03_policy_artemis/ref_kim_hurst.wav"
-      }
-    ],
-    "turns": [
-      {
-        "idx": 1,
-        "speaker": "Joseph Zakrzewski",
-        "en": "Houston We Have a Podcast. Welcome to the official podcast of the NASA Johnson Space Center Episode 422: The Artemis Accords. I’m Joseph Zakrzewski, and I’ll be your host today. On this podcast, we bring in the experts, scientists, engineers, and astronauts, all to let you know what’s going on in the world of human spaceflight and more. Humanity has an innate need to explore. For centuries, we have explored our planet, both land and sea. Then we went beyond the planet’s surface to low Earth orbit. And then, just over 50 years ago, we went even further to explore the equatorial region of the moon with the Apollo program. Now the Artemis program is taking us back to the moon to explore the lunar South Pole, this time with international cooperation coupled with guiding principles to help support and sustain exploration, today and into the future. The Artemis Accords were established in 2020 as principles for a safe, peaceful, and prosperous future in space. Under the Accords, we will explore together, guided by the shared commitments. Joining me today, we have Kathleen Karika, the Administrator’s Senior Advisor for International and Interagency Relations, and Kim Hurst, lead of the Artemis Accords for NASA from the Office of International and Interagency Relations, to tell us all about what that looks like. Let’s get started.",
-        "zh": "《休斯敦航天播客》。欢迎收听NASA约翰逊航天中心的官方播客，第422期：《阿尔忒弥斯协定》。我是约瑟夫·扎克热夫斯基，今天由我来主持。这档节目会请来专家、科学家、工程师和宇航员，带大家了解载人航天以及更广领域的最新动态。人类天生就有探索的冲动。几百年来，我们一直在探索自己的星球，从陆地到海洋。接着，我们离开地表，进入近地轨道。再后来，就在50多年前，我们走得更远，通过阿波罗计划探索了月球的赤道区域。现在，阿尔忒弥斯计划要带我们重返月球，这次是去月球南极，而且有了国际合作，再加上一套指导原则，来支持和保障探索能持续下去，无论今天还是未来。《阿尔忒弥斯协定》在2020年确立，为的是在太空实现安全、和平、繁荣的未来。在这套协定下，我们会一起探索，靠共同的承诺来指引方向。今天来到节目里的，有凯瑟琳·卡里卡，她是NASA局长国际与跨机构事务高级顾问；还有金·赫斯特，来自国际与跨机构事务办公室，负责NASA的《阿尔忒弥斯协定》工作。她们会给我们讲清楚这一切到底是怎么回事。咱们开始吧。"
+        "idx": 6,
+        "speaker": "Jimmy Carter",
+        "en": "Today, in directly harnessing the power of the sun, we are taking the energy that God gave us, the most renewable energy that we will ever see, and using it to replace our dwindling supplies of fossil fuels.",
+        "zh": "今天，我们直接利用太阳的能量，就是在用上天赐予我们的、我们所能见到的最可再生的能源，来替代我们日益枯竭的化石燃料。"
       },
       {
-        "idx": 2,
-        "speaker": "Joseph Zakrzewski",
-        "en": "Kathleen Kim, thank you so much for joining us on Houston We Have a Podcast today to talk all things Artemis Accords. But before we dive into that, I’d love to get to know you a little bit better and your roles at NASA, how you got started, and how that role impacts the Artemis Accords. Thank you for being here.",
-        "zh": "凯瑟琳、金，特别感谢你们今天来到《休斯敦航天播客》，跟咱们好好聊聊《阿尔忒弥斯协定》这些事。不过在正式开聊之前，我想先多了解了解你们，比如你们在NASA具体负责什么、当初是怎么入行的，还有这些工作跟《阿尔忒弥斯协定》有什么关系。谢谢你们来。"
+        "idx": 7,
+        "speaker": "Roman Mars",
+        "en": "Solar panels, Carter said, could be the solution.",
+        "zh": "卡特说，太阳能板也许就是出路。"
       },
       {
-        "idx": 3,
-        "speaker": "Kathleen Karika",
-        "en": "Thank you so much, Joseph. Kim and I are so excited to be here. So just as you mentioned, I am the Senior Advisor to the NASA Administrator for all things International and Interagency. I’ve been in the space industry about 15 years. I’m from the KSC area originally, so although I tried to resist joining space, we just have such an incredible space industry and community that I wasn’t able to cut loose into a different industry. So I’ve always done international I spent most of my career doing international business development, from geo-communication satellites to remote sensing, and then micro gravity research and human space flight sales. So NASA’s, it’s just a wonderful opportunity to come and support the nation and help us return to American Space superiority. As of earlier this week, I’ve been here just over a year, so it’s been, it’s been my absolute pleasure to work with incredible people at NASA like Kim and on the Artemis Accords in that amount of time. Kim?",
-        "zh": "约瑟夫，太谢谢你了，金和我都特别高兴能来。就像你刚才说的，我是NASA局长的高级顾问，所有国际和跨机构相关的事都归我管。我在航天这行干了差不多15年了。我本来就是肯尼迪航天中心那一带的人，所以虽然一开始我还挺抗拒进这行的，可咱们这儿的航天产业和圈子实在太棒了，我根本没法脱身去别的行业。所以我一直都在做国际业务，职业生涯大部分时间都在搞国际业务拓展，从地球同步通信卫星到遥感，再到微重力研究和载人航天销售都做过。所以能来NASA，真的是个特别好的机会，既能给国家出力，也能帮着美国重新拿回太空优势。到这周早些时候，我刚满一年，能在这么短时间里跟NASA这些特别棒的人共事，比如金，还有一起推进《阿尔忒弥斯协定》，我真是特别开心。金，你来说说？"
+        "idx": 8,
+        "speaker": "Jimmy Carter",
+        "en": "There is no longer any question that solar energy is both feasible and also cost-effective.",
+        "zh": "太阳能既可行又划算，这一点已经没有任何疑问了。"
       },
       {
-        "idx": 4,
-        "speaker": "Kim Hurst",
-        "en": "Yeah, thank you Kathleen, and thank you Joseph for having us today. So, Kim Hurst, I work in the Office of International and interagency relations. I’ve been at NASA for about 10 years now, and I’ve had the pleasure of working and supporting almost every single mission directorate within NASA. So I started my time at NASA supporting Human Exploration and Operations. Then I moved over to our Science Mission Directorate, where I spent a lot of time focused on Earth Science. Then I went over to our aeronautics and research division, and now I find myself as NASA’s lead for the Artemis Accords. And so really excited to have this opportunity today to talk a little bit about Artemis Accords, but also my second job is supporting NASA’s Exploration Science Strategy and Integration Office, which houses our Commercial Lunar Payload Services Program. And you’ll hear a little bit more about that when we talk today, because there’s some opportunities out there for our Artemis Accords partners to contribute to the clips program.",
-        "zh": "谢谢凯瑟琳，也谢谢约瑟夫今天请我们来。我是金·赫斯特，在NASA的国际与跨机构关系办公室工作。我来NASA差不多十年了，这期间特别有幸，几乎支持过NASA每一个任务部门。刚来的时候，我负责的是载人探索与运营，后来转到科学任务部，花了很多时间做地球科学。再之后又去了航空研究部门，现在呢，我是NASA《阿尔忒弥斯协定》的负责人。所以今天能有这个机会聊聊协定，我特别高兴。另外我还有个兼职，就是支持NASA的探索科学战略与整合办公室，商业月球载荷服务计划就归这个办公室管。一会儿咱们聊的时候你会听到更多，因为我们的协定伙伴其实有机会参与这个载荷计划。"
+        "idx": 9,
+        "speaker": "Roman Mars",
+        "en": "After all, this was our own technology.",
+        "zh": "说到底，这本来就是我们自己的技术。"
+      },
+      {
+        "idx": 10,
+        "speaker": "Bill McKibben",
+        "en": "Solar power had been invented in the U.S., the first modern solar cell, 1954, at Bell Labs in New Jersey. And there have been a fair number of hippies kind of pioneering solar power in the 70s.",
+        "zh": "太阳能技术其实最早就是在美国搞出来的，第一块现代太阳能电池，1954年在新泽西的贝尔实验室诞生。到了七十年代，还有不少嬉皮士在那边自己捣鼓太阳能，算是开路先锋。"
+      },
+      {
+        "idx": 11,
+        "speaker": "Roman Mars",
+        "en": "But Jimmy Carter's panels weren't the kind you'd be familiar with now.",
+        "zh": "可吉米·卡特当年装的那些板子，跟咱们现在熟悉的太阳能板完全不是一回事。"
+      },
+      {
+        "idx": 12,
+        "speaker": "Bill McKibben",
+        "en": "These were not photovoltaic panels.",
+        "zh": "这些并不是光伏板。"
+      },
+      {
+        "idx": 13,
+        "speaker": "Roman Mars",
+        "en": "The kind used to generate electricity. This technology was a little more rudimentary.",
+        "zh": "不是现在用来发电的那种。当时的技术还要更原始一些。"
+      },
+      {
+        "idx": 14,
+        "speaker": "Bill McKibben",
+        "en": "These are solar hot water panels. Pretty simple technology that just runs water through a window pane with a black background and heats it up.",
+        "zh": "这些是太阳能热水板。原理很简单，就是让水流过一块带黑色背板的玻璃面板，把水加热。"
+      },
+      {
+        "idx": 15,
+        "speaker": "Roman Mars",
+        "en": "But they worked.",
+        "zh": "可它们确实管用。"
+      },
+      {
+        "idx": 16,
+        "speaker": "Bill McKibben",
+        "en": "They're incredibly effective at providing hot water. They work great. This was what the future was going to look like.",
+        "zh": "它们烧热水效率高得惊人，特别好用。当时大家都觉得，未来就该是这个样子。"
+      },
+      {
+        "idx": 17,
+        "speaker": "Roman Mars",
+        "en": "And Carter says all this in a speech on the White House roof that day.",
+        "zh": "卡特当天就站在白宫屋顶上，把这些话一股脑全说了出来。"
+      },
+      {
+        "idx": 18,
+        "speaker": "Bill McKibben",
+        "en": "And he says, a generation from now, this solar heater, this solar panel can either be a curiosity, a museum piece, an example of a road not taken, or it can be just a small part of one of the greatest adventures ever undertaken by the American people.",
+        "zh": "他当时说，再过一代人，这个太阳能热水器、这块太阳能板，要么就成了一件稀罕玩意儿、一件博物馆里的展品，证明我们曾经有一条路没走下去；要么，它就能成为美国人民有史以来最伟大探索里的一小块拼图。"
+      },
+      {
+        "idx": 19,
+        "speaker": "Roman Mars",
+        "en": "But the panels didn't even last a generation.",
+        "zh": "可这些板子连一代人都没撑过去。"
+      },
+      {
+        "idx": 20,
+        "speaker": "Bill McKibben",
+        "en": "No, he was literally right that they were, within 20 years, a museum piece.",
+        "zh": "可不嘛，他这话说得一点没错，也就二十年工夫，这些板子真就进了博物馆。"
+      },
+      {
+        "idx": 21,
+        "speaker": "Roman Mars",
+        "en": "That speech would turn out to be incredibly prophetic. Those 32 solar panels would become all but one of the things he said they might. A curiosity, a museum piece, and one of our nation's most potent and enduring symbols of a road not taken. They were not, at least not yet, a part of a great adventure. Our question in this episode, and it's kind of a big one, is why?",
+        "zh": "这番话后来被证明简直像预言一样准。那32块太阳能板，几乎应验了他说的每一种可能：成了个稀罕物件，进了博物馆，也成了这个国家最有力、最持久的象征之一，代表一条没走下去的路。只不过，至少到现在为止，它们还没能成为那场伟大探索的一部分。我们这期节目想问的问题，其实挺大的，就是：为什么？"
       }
     ]
   }
