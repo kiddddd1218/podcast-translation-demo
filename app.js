@@ -10,9 +10,9 @@
   const boardBody = document.getElementById("board-body");
   const closeBoardBtn = document.getElementById("btn-close-board");
 
-  const SPK_COLORS = ["#2563eb", "#0f766e", "#9333ea", "#d97706", "#e11d48", "#0284c7"];
+  const SPK_COLORS = ["#2563eb", "#0d9488", "#7c3aed", "#d97706", "#e11d48", "#0284c7"];
   let currentId = episodes[0] ? episodes[0].id : null;
-  let zhFormat = "wav"; // default to WAV per supervisor preference
+  let zhFormat = "mp3"; // fast instant playback for live meetings; WAV toggle right beside it
   let zhMix = "music"; // music | dry
   let playbackRate = 1.0;
   let transcriptLayout = "side"; // side | stacked
@@ -22,7 +22,7 @@
   function updateProgress() {
     if (!progressEl) return;
     if (!evalMode || !Scorer) {
-      progressEl.textContent = `${episodes.length} categories ready · v1.3 (no-SeedVC)`;
+      progressEl.textContent = `${episodes.length} podcasts ready · v1.4 (VoxCPM2)`;
       return;
     }
     const { done, total } = Scorer.countScored(episodes);
@@ -49,9 +49,9 @@
       <button class="tab ${ep.id === currentId ? "active" : ""}" data-id="${esc(ep.id)}" type="button">
         <img src="${esc(ep.cover)}" alt="${esc(ep.zh_title)}" loading="lazy" />
         <div>
-          <div class="tab-title">${idx + 1}. ${esc(ep.zh_title)}</div>
+          <div class="tab-title">${idx + 1}. ${esc(ep.zh_title)}${ep.is_new ? ' <span class="badge new-tag">NEW</span>' : ""}</div>
           <div class="tab-sub">${esc(ep.badge)} &middot; ${esc(ep.en_title)}</div>
-          <div class="tab-sub">${esc(ep.speakers.length)} speakers &middot; ${fmtDur(ep.zh_mp3_dur)}</div>
+          <div class="tab-sub">${esc(ep.speakers.length)} ${ep.speakers.length === 1 ? "speaker" : "speakers"} &middot; ${ep.turns.length} turns &middot; ${fmtDur(ep.zh_mp3_dur)}</div>
         </div>
       </button>
     `).join("");
@@ -82,43 +82,62 @@
     const timed = (ep.turns || []).filter((t) => typeof t[sKey] === "number" && typeof t[eKey] === "number");
     if (!timed.length || !totalDur) return "";
     const dur = Math.max(totalDur, timed[timed.length - 1][eKey] || 1);
+    const spkTotals = {};
+    const spkCounts = {};
+    timed.forEach((t) => {
+      spkTotals[t.speaker] = (spkTotals[t.speaker] || 0) + Math.max(0, t[eKey] - t[sKey]);
+      spkCounts[t.speaker] = (spkCounts[t.speaker] || 0) + 1;
+    });
     const segs = timed.map((t) => {
       const col = spkColorMap[t.speaker] || "#2563eb";
       const sNum = spkNumMap[t.speaker] || 1;
+      const shortName = t.speaker.split(" ")[0];
       const left = Math.max(0, Math.min(100, (t[sKey] / dur) * 100));
-      const width = Math.max(0.8, Math.min(100 - left, ((t[eKey] - t[sKey]) / dur) * 100));
-      const lbl = width >= 6.5 ? `S${sNum}` : "";
-      const tip = `Turn ${t.idx} · Speaker ${sNum} (${t.speaker}) · ${fmtDur(t[sKey])}–${fmtDur(t[eKey])}`;
+      const width = Math.max(1.0, Math.min(100 - left, ((t[eKey] - t[sKey]) / dur) * 100));
+      const lbl = width >= 17 ? `S${sNum} · ${esc(shortName)}` : (width >= 6.5 ? `S${sNum}` : "");
+      const tip = `Turn ${t.idx} · S${sNum} ${t.speaker} · ${fmtDur(t[sKey])}–${fmtDur(t[eKey])}`;
       return `<div class="kp-seg" data-kp-turn="${t.idx}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%;background:${col};" title="${esc(tip)}">${lbl}</div>`;
     }).join("");
     const pins = timed.map((t) => {
       const col = spkColorMap[t.speaker] || "#2563eb";
       const sNum = spkNumMap[t.speaker] || 1;
-      const left = Math.max(0.5, Math.min(99.5, (t[sKey] / dur) * 100));
-      const tip = `Jump to Turn ${t.idx}: Speaker ${sNum} (${t.speaker}) @ ${fmtDur(t[sKey])}`;
+      const left = Math.max(0.6, Math.min(99.4, (t[sKey] / dur) * 100));
+      const tip = `Jump to Turn ${t.idx}: S${sNum} ${t.speaker} @ ${fmtDur(t[sKey])}`;
       return `<button class="kp-pin" type="button" data-seek-player="${esc(playerId)}" data-seek="${t[sKey]}" style="left:${left.toFixed(2)}%;background:${col};" title="${esc(tip)}" aria-label="${esc(tip)}"></button>`;
     }).join("");
+    const firstTurn = timed[0];
+    const initCol = spkColorMap[firstTurn.speaker] || "#2563eb";
+    const initNum = spkNumMap[firstTurn.speaker] || 1;
     const legend = ep.speakers.map((s) => {
       const col = spkColorMap[s] || "#2563eb";
       const sNum = spkNumMap[s] || 1;
-      return `<span class="kp-leg-item"><span class="dot" style="background:${col};"></span>S${sNum} ${esc(s.split(" ")[0])}</span>`;
+      const cnt = spkCounts[s] || 0;
+      const pct = Math.round(((spkTotals[s] || 0) / Math.max(0.1, dur)) * 100);
+      const firstOfSpk = timed.find((t) => t.speaker === s);
+      const seekT = firstOfSpk ? firstOfSpk[sKey] : 0;
+      return `<button class="kp-leg-btn" type="button" data-spk-cycle="${esc(s)}" data-seek-player="${esc(playerId)}" data-seek="${seekT}" style="background:${col}18;color:${col};border-color:${col}55;" title="Click to jump to ${esc(s)}"><span class="dot" style="background:${col};"></span>S${sNum} ${esc(s)} <span class="share">(${cnt}t · ${pct}%)</span></button>`;
     }).join("");
     const chips = timed.map((t) => {
       const col = spkColorMap[t.speaker] || "#2563eb";
       const sNum = spkNumMap[t.speaker] || 1;
-      return `<button class="kp-chip" type="button" data-kp-turn="${t.idx}" data-seek-player="${esc(playerId)}" data-seek="${t[sKey]}" title="${esc(`Turn ${t.idx} · ${t.speaker} @ ${fmtDur(t[sKey])}`)}"><span class="dot" style="background:${col};"></span>S${sNum} ${fmtDur(t[sKey])}</button>`;
+      return `<button class="kp-chip" type="button" data-kp-turn="${t.idx}" data-seek-player="${esc(playerId)}" data-seek="${t[sKey]}" title="${esc(`Turn ${t.idx} · ${t.speaker} @ ${fmtDur(t[sKey])}`)}"><span class="dot" style="background:${col};"></span>T${t.idx} S${sNum} ${fmtDur(t[sKey])}</button>`;
     }).join("");
     return `
       <div class="kp-wrap" data-kp-wrap="${esc(playerId)}" data-kp-kind="${esc(kind)}" data-kp-dur="${dur}">
         <div class="kp-head">
-          <span class="kp-now" data-kp-now="${esc(playerId)}">Speaker Keypoints (click to jump)</span>
-          <span class="kp-legend">${legend}</span>
+          <span class="kp-now" data-kp-now="${esc(playerId)}" style="background:${initCol}16;color:${initCol};border-color:${initCol}55;">
+            <span class="dot" style="background:${initCol};"></span>S${initNum} · ${esc(firstTurn.speaker)} (Turn 1/${timed.length})
+          </span>
+          <span class="kp-time" data-kp-time="${esc(playerId)}">0:00 / ${fmtDur(dur)}</span>
         </div>
-        <div class="kp-track" data-kp-track="${esc(playerId)}" data-kp-dur="${dur}">
+        <div class="kp-track" data-kp-track="${esc(playerId)}" data-kp-kind="${esc(kind)}" data-kp-dur="${dur}">
           <div class="kp-segs">${segs}</div>
+          <div class="kp-progress" data-kp-prog="${esc(playerId)}"></div>
           ${pins}
           <div class="kp-playhead" data-kp-head="${esc(playerId)}"></div>
+          <div class="kp-hover-tip" data-kp-tip="${esc(playerId)}"></div>
         </div>
+        <div class="kp-legend">${legend}</div>
         <div class="kp-chips">${chips}</div>
       </div>`;
   }
@@ -134,12 +153,13 @@
     const activeMix = hasMusicToggle ? zhMix : "dry";
     const curZhWav = (hasMusicToggle && activeMix === "dry") ? ep.zh_dry_wav : ep.zh_wav;
     const curZhMp3 = (hasMusicToggle && activeMix === "dry") ? ep.zh_dry_mp3 : ep.zh_mp3;
-    const zhSrc = zhFormat === "wav" ? curZhWav : curZhMp3;
-    const zhMime = zhFormat === "wav" ? "audio/wav" : "audio/mpeg";
-    const zhDur = zhFormat === "wav" ? ep.zh_wav_dur : ep.zh_mp3_dur;
+    const useWav = zhFormat === "wav" && Boolean(curZhWav);
+    const zhSrc = useWav ? curZhWav : curZhMp3;
+    const zhMime = useWav ? "audio/wav" : "audio/mpeg";
+    const zhDur = useWav ? ep.zh_wav_dur : ep.zh_mp3_dur;
     const mixLabel = hasMusicToggle
       ? (activeMix === "music" ? "With Original Music (Demucs v4 + WSOLA)" : "Clean Dry Voice (No Music)")
-      : "Pristine Studio Dry Voice (No BGM in Original)";
+      : "VoxCPM2 Hardened (CAM++ & SQUIM Gated)";
 
     const fullBlock = ep.full_mp3 ? `
       <div class="audio-card">
@@ -233,9 +253,9 @@
             ${hasMusicToggle ? `
               <button class="pill-btn ${activeMix === "music" ? "active" : ""}" data-mix="music" type="button">With Music</button>
               <button class="pill-btn ${activeMix === "dry" ? "active" : ""}" data-mix="dry" type="button">No Music (Dry)</button>
-            ` : `<span class="badge">Studio Dry</span>`}
-            <button class="pill-btn ${zhFormat === "wav" ? "active" : ""}" data-fmt="wav" type="button">WAV (${fmtDur(ep.zh_wav_dur)})</button>
+            ` : `<span class="badge teal">v1.4 VoxCPM2</span>`}
             <button class="pill-btn ${zhFormat === "mp3" ? "active" : ""}" data-fmt="mp3" type="button">MP3 (${fmtDur(ep.zh_mp3_dur)})</button>
+            ${curZhWav ? `<button class="pill-btn ${zhFormat === "wav" ? "active" : ""}" data-fmt="wav" type="button">WAV (${fmtDur(ep.zh_wav_dur)})</button>` : ""}
           </div>
         </div>
         <audio id="zh-player" controls preload="metadata">
@@ -245,7 +265,7 @@
           <span>${esc(mixLabel)} &middot; ${esc(zhFormat === "wav" ? "24 kHz WAV" : "128k MP3")}</span>
           <span class="btn-row">
             ${[1.0, 1.25, 1.5].map((r) => `<button class="pill-btn ${playbackRate === r ? "active" : ""}" data-rate="${r}" type="button">${r}&times;</button>`).join("")}
-            <a class="dl-link" href="${esc(curZhWav)}" download>WAV</a>
+            ${curZhWav ? `<a class="dl-link" href="${esc(curZhWav)}" download>WAV</a>` : ""}
             <a class="dl-link" href="${esc(curZhMp3)}" download>MP3</a>
           </span>
         </div>
@@ -253,21 +273,25 @@
         ${(evalMode && Scorer) ? Scorer.renderAudioBox(`${ep.id}::main`, "zh-player") : ""}
       </div>`;
 
+    const enSrc = ep.en_mp3 || ep.en_wav;
+    const enMime = ep.en_mp3 ? "audio/mpeg" : "audio/wav";
+    const enExt = ep.en_mp3 ? "128k MP3" : "24 kHz WAV";
+
     viewEl.innerHTML = `
       <aside class="card">
         <div class="cover-box"><img src="${esc(ep.cover)}" alt="${esc(ep.zh_title)}" /></div>
 
         <div class="audio-card">
           <div class="audio-head">
-            <span class="audio-title">1. Initial English Audio (WAV)</span>
-            <span class="badge">${fmtDur(ep.en_wav_dur)} &middot; 24 kHz WAV</span>
+            <span class="audio-title">1. Initial English Audio</span>
+            <span class="badge">${fmtDur(ep.en_wav_dur)} &middot; ${enExt}</span>
           </div>
           <audio id="en-player" controls preload="metadata">
-            <source src="${esc(ep.en_wav)}" type="audio/wav" />
+            <source src="${esc(enSrc)}" type="${enMime}" />
           </audio>
           <div class="audio-meta">
-            <span>Original English podcast speakers (A/B voice reference)</span>
-            <a class="dl-link" href="${esc(ep.en_wav)}" download>Download WAV</a>
+            <span>Original English speakers (click any speaker block to A/B)</span>
+            <a class="dl-link" href="${esc(enSrc)}" download>Download ${ep.en_mp3 ? "MP3" : "WAV"}</a>
           </div>
           ${renderKeypointBar(ep, "en", "en-player", ep.en_wav_dur, spkColorMap, spkNumMap)}
         </div>
@@ -347,38 +371,87 @@
       if (p.readyState >= 1) go();
       else { p.addEventListener("loadedmetadata", go, { once: true }); p.load(); }
     }
+    function findTurnAt(kind, sec) {
+      const sKey = `${kind}_start`, eKey = `${kind}_end`;
+      const timed = (ep.turns || []).filter((t) => typeof t[sKey] === "number" && typeof t[eKey] === "number");
+      if (!timed.length) return null;
+      let hit = timed[0];
+      for (const t of timed) {
+        if (sec >= t[sKey] - 0.12) hit = t;
+      }
+      return hit;
+    }
     viewEl.querySelectorAll("[data-seek-player]").forEach((btn) => {
       btn.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        seekAndPlay(btn.dataset.seekPlayer, parseFloat(btn.dataset.seek) || 0);
+        const pId = btn.dataset.seekPlayer;
+        const spkName = btn.dataset.spkCycle;
+        if (spkName) {
+          const wrap = btn.closest("[data-kp-wrap]");
+          const kind = wrap ? wrap.dataset.kpKind : "zh";
+          const sKey = `${kind}_start`;
+          const p = document.getElementById(pId);
+          const cur = p ? (p.currentTime || 0) : 0;
+          const spkTurns = (ep.turns || []).filter((t) => t.speaker === spkName && typeof t[sKey] === "number");
+          if (spkTurns.length) {
+            const nextT = spkTurns.find((t) => t[sKey] > cur + 0.6) || spkTurns[0];
+            seekAndPlay(pId, nextT[sKey]);
+            return;
+          }
+        }
+        seekAndPlay(pId, parseFloat(btn.dataset.seek) || 0);
       });
     });
     viewEl.querySelectorAll("[data-kp-track]").forEach((track) => {
+      const pId = track.dataset.kpTrack;
+      const kind = track.dataset.kpKind || "zh";
+      const tipEl = track.querySelector(`[data-kp-tip="${pId}"]`);
+      const getFrac = (ev) => {
+        const rect = track.getBoundingClientRect();
+        return Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
+      };
       track.addEventListener("click", (ev) => {
         if (ev.target.closest(".kp-pin")) return;
-        const rect = track.getBoundingClientRect();
-        const frac = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
-        const p = document.getElementById(track.dataset.kpTrack);
+        const frac = getFrac(ev);
+        const p = document.getElementById(pId);
         const dur = (p && isFinite(p.duration) && p.duration > 0) ? p.duration : parseFloat(track.dataset.kpDur) || 1;
-        seekAndPlay(track.dataset.kpTrack, frac * dur);
+        seekAndPlay(pId, frac * dur);
       });
+      if (tipEl) {
+        track.addEventListener("mousemove", (ev) => {
+          const frac = getFrac(ev);
+          const p = document.getElementById(pId);
+          const dur = (p && isFinite(p.duration) && p.duration > 0) ? p.duration : parseFloat(track.dataset.kpDur) || 1;
+          const sec = frac * dur;
+          const t = findTurnAt(kind, sec);
+          if (!t) return;
+          const col = spkColorMap[t.speaker] || "#2563eb";
+          const sNum = spkNumMap[t.speaker] || 1;
+          tipEl.style.left = `${Math.max(12, Math.min(88, frac * 100)).toFixed(1)}%`;
+          tipEl.innerHTML = `<span class="dot" style="background:${col};"></span>S${sNum} ${esc(t.speaker)} · T${t.idx} · ${fmtDur(sec)}`;
+          tipEl.classList.add("show");
+        });
+        track.addEventListener("mouseleave", () => tipEl.classList.remove("show"));
+      }
     });
     viewEl.querySelectorAll("[data-kp-wrap]").forEach((wrap) => {
       const pId = wrap.dataset.kpWrap;
       const kind = wrap.dataset.kpKind;
-      const sKey = `${kind}_start`, eKey = `${kind}_end`;
       const p = document.getElementById(pId);
       const head = wrap.querySelector(`[data-kp-head="${pId}"]`);
+      const prog = wrap.querySelector(`[data-kp-prog="${pId}"]`);
       const nowLbl = wrap.querySelector(`[data-kp-now="${pId}"]`);
+      const timeLbl = wrap.querySelector(`[data-kp-time="${pId}"]`);
       if (!p) return;
+      const totalTurns = (ep.turns || []).length;
       const sync = () => {
         const dur = (isFinite(p.duration) && p.duration > 0) ? p.duration : parseFloat(wrap.dataset.kpDur) || 1;
         const cur = p.currentTime || 0;
-        if (head) head.style.left = `${Math.max(0, Math.min(100, (cur / dur) * 100)).toFixed(2)}%`;
-        let active = null;
-        for (const t of ep.turns || []) {
-          if (typeof t[sKey] === "number" && cur >= t[sKey] - 0.15) active = t;
-        }
+        const pct = Math.max(0, Math.min(100, (cur / dur) * 100));
+        if (head) head.style.left = `${pct.toFixed(2)}%`;
+        if (prog) prog.style.width = `${pct.toFixed(2)}%`;
+        if (timeLbl) timeLbl.textContent = `${fmtDur(cur)} / ${fmtDur(dur)}`;
+        const active = findTurnAt(kind, cur);
         wrap.querySelectorAll("[data-kp-turn]").forEach((el) => {
           el.classList.toggle("active", Boolean(active && parseInt(el.dataset.kpTurn, 10) === active.idx));
         });
@@ -390,12 +463,16 @@
         if (nowLbl && active) {
           const col = spkColorMap[active.speaker] || "#2563eb";
           const sNum = spkNumMap[active.speaker] || 1;
-          nowLbl.innerHTML = `<span class="dot" style="background:${col};"></span>Speaker ${sNum}: ${esc(active.speaker)} &middot; ${fmtDur(cur)}`;
+          nowLbl.style.background = `${col}18`;
+          nowLbl.style.color = col;
+          nowLbl.style.borderColor = `${col}66`;
+          nowLbl.innerHTML = `<span class="dot" style="background:${col};"></span>S${sNum} · ${esc(active.speaker)} (Turn ${active.idx}/${totalTurns})`;
         }
       };
       p.addEventListener("timeupdate", sync);
       p.addEventListener("seeked", sync);
       p.addEventListener("play", sync);
+      p.addEventListener("loadedmetadata", sync);
     });
   }
 
