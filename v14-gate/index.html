@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v1.4 Final Blind Release Gate (A vs B)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">FINAL BLIND RELEASE GATE &middot; DARVIN SUBNET 326</div>
+      <h1>v1.4 Blind A/B Listening Gate (8 Stratified Podcasts &times; Candidate A vs B)</h1>
+      <p class="lead">
+        Listen to each English original, then score blind Chinese candidates <strong>A</strong> and <strong>B</strong>
+        (independently shuffled per show; model identities and 5-axis metrics stay sealed until you click <strong>Reveal &amp; Compare</strong>).
+        Ratings auto-save in your browser.
+      </p>
+      <div class="toolbar">
+        <div id="progress-pill" class="kpi">Scored: <strong>0 / 16</strong></div>
+        <div class="rate-bar">
+          <span>Speed:</span>
+          <button class="pill active" data-rate="1" type="button">1.0&times;</button>
+          <button class="pill" data-rate="1.25" type="button">1.25&times;</button>
+        </div>
+        <div class="actions">
+          <button id="btn-reveal" class="btn primary" type="button">Reveal &amp; Compare</button>
+          <button id="btn-export" class="btn" type="button">Copy / Export JSON</button>
+          <button id="btn-reset" class="btn danger" type="button">Reset Ratings</button>
+        </div>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </header>
+
+    <section class="panel rubric-bar">
+      <div><strong>1&ndash;5 Rating Guide:</strong></div>
+      <div><code>No 电音</code> 1=严重电音/金属杂音 &rarr; 5=完全无电音、自然饱满</div>
+      <div><code>Natural</code> 1=掐嗓/卡顿/音量跳变 &rarr; 5=流畅自然像真人</div>
+      <div><code>Identity</code> 1=完全不像原声 &rarr; 5=高度还原原声质感</div>
+      <div><code>Overall</code> 1=不可用 &rarr; 5=播客级成品</div>
+    </section>
+
+    <section class="panel">
+      <div id="show-tabs" class="tabs"></div>
+      <div id="show-stage"></div>
+    </section>
+
+    <section id="reveal-panel" class="panel hidden">
+      <div class="sec-head">
+        <div>
+          <h2>Reveal &amp; Calibrated 5-Axis Comparison</h2>
+          <p class="sub">Unsealed blind human scores, per-show A/B head-to-head verdict, and calibrated 5-axis automated metrics.</p>
+        </div>
+        <button id="btn-hide" class="btn" type="button">Return to Blind Mode</button>
+      </div>
+      <div id="h2h-banner" style="margin:10px 0 14px;"></div>
+      <div id="engine-summary"></div>
+      <h3 class="sec-sub">Per-Show Comparison (Your Blind Scores vs Calibrated Objective Axes)</h3>
+      <div id="clip-table"></div>
+    </section>
+
+    <footer class="footer">
+      v1.4 final blind release gate &middot;
+      <a href="../"><code>/podcast-translation-demo/</code></a> &middot;
+      <a href="../v14-blind-eval/"><code>/v14-blind-eval/</code></a> &middot;
+      <a href="../v14-dianyin-lab/"><code>/v14-dianyin-lab/</code></a>
+    </footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
