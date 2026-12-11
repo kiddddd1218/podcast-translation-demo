@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v1.5 Category Voice Bank Audition (Tiers A / B / C)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">MILESTONE 1 VOICE REPOSITORY AUDITION &middot; DARVIN SUBNET 326</div>
+      <h1>v1.5 Category Voice Bank — Tiers A1 / A2 / B / C Side-by-Side Review</h1>
+      <p class="lead">
+        Compare all <strong>10 podcast categories &times; 4 slots</strong> (<code>host_m</code>, <code>host_f</code>, <code>guest_m</code>, <code>guest_f</code>) across
+        <strong>Tier A1 (VoxCPM2 Synthetic)</strong>, <strong>Tier A2 (AISHELL-3 Apache-2.0)</strong>,
+        <strong>Tier B (MagicData-RAMC NC)</strong>, and <strong>Tier C (Real Podcasts + cos&le;0.78 Firewall)</strong>.
+        Every voice asset includes precomputed <code>CAM++ 192-d</code>, <code>Qwen3-TTS</code>, and <code>VoxCPM2</code> identity vectors.
+      </p>
+      <div class="toolbar">
+        <div class="kpi-row">
+          <div id="kpi-total" class="kpi">Assets: <strong>0</strong></div>
+          <div id="kpi-picked" class="kpi">Slot Winners Picked: <strong>0 / 40</strong></div>
+          <div id="kpi-primary" class="kpi">Primary Tier: <strong>Undecided</strong></div>
+        </div>
+        <div class="rate-bar">
+          <span>Speed:</span>
+          <button class="pill active" data-rate="1" type="button">1.0&times;</button>
+          <button class="pill" data-rate="1.25" type="button">1.25&times;</button>
+        </div>
+        <div class="actions">
+          <button id="btn-export" class="btn primary" type="button">Copy / Download Decision JSON</button>
+          <button id="btn-reset" class="btn danger" type="button">Reset Decisions</button>
+        </div>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </header>
+
+    <section class="panel">
+      <div class="sec-head">
+        <div>
+          <h2>Tier Overview &amp; Licensing Matrix</h2>
+          <p class="sub">Click a tier card to mark your preferred primary tier for Milestone 2 voice-vector mixing (or pick hybrid per-slot winners below).</p>
+        </div>
+        <div class="mode-bar">
+          <button id="mode-compare" class="pill active" type="button">Side-by-Side (A1 vs A2 vs B vs C)</button>
+          <button id="mode-matrix" class="pill" type="button">Single-Tier 40-Slot Grid</button>
+        </div>
+      </div>
+      <div id="tier-grid" class="tier-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div id="cat-tabs" class="tabs"></div>
+      <div id="filter-bar" class="filter-bar"></div>
+      <div id="stage"></div>
+    </section>
+
+    <footer class="footer">
+      voice_bank_v1.5 Milestone 1 review &middot;
+      <a href="../"><code>/podcast-translation-demo/</code></a> &middot;
+      <a href="../v14-gate/"><code>/v14-gate/</code></a>
+    </footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
