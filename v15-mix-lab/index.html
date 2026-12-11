@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v1.5 Voice Mixing Lab — 4 Tiers × 4 Alphas × Arch A/B</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">MILESTONE 2 VOICE-VECTOR MIXING ABLATION &middot; DARVIN SUBNET 326</div>
+      <h1>v1.5 SLERP Voice Mixing Lab — Tiers A1 / A2 / B / C &times; &alpha; &isin; {0.20, 0.35, 0.50, 0.65}</h1>
+      <p class="lead">
+        Compare <strong>Original English</strong>, <strong>v1.4 Direct Clone</strong>, and <strong>32 SLERP-blended configs</strong>
+        (<code>v_mix = slerp(v_zh_donor, v_en_orig, &alpha;)</code> across <strong>Arch A: Qwen3-TTS Direct SLERP</strong> and
+        <strong>Arch B: Blended Anchor &rarr; VoxCPM2 Native ZH&rarr;ZH</strong>) with automated Non-Impersonation Firewall (<code>cos_donor &le; 0.78</code>).
+      </p>
+      <div class="toolbar">
+        <div class="kpi-row">
+          <div id="kpi-configs" class="kpi">Configs: <strong>0</strong></div>
+          <div id="kpi-picked" class="kpi">Show Winners: <strong>0 / 8</strong></div>
+          <div id="kpi-choice" class="kpi">Preferred: <strong>Undecided</strong></div>
+        </div>
+        <div class="rate-bar">
+          <span>Speed:</span>
+          <button class="pill active" data-rate="1" type="button">1.0&times;</button>
+          <button class="pill" data-rate="1.25" type="button">1.25&times;</button>
+        </div>
+        <div class="actions">
+          <button id="btn-export" class="btn primary" type="button">Copy / Download Decision JSON</button>
+          <button id="btn-reset" class="btn danger" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </header>
+
+    <section class="panel">
+      <div class="sec-head">
+        <div>
+          <h2>1. Objective Metrics Matrix (All 32 Mixed Configs + v1.4 Baseline)</h2>
+          <p class="sub">Click any row to load that Arch / Tier / &alpha; into the audition stage below. Green firewall = all 16 speakers &le; 0.78 donor cosine.</p>
+        </div>
+        <div id="tbl-filters" class="mode-bar"></div>
+      </div>
+      <div class="tscroll"><table id="summary-table"></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="sec-head">
+        <div>
+          <h2>2. Side-by-Side Audio Audition (8 Stratified Shows &times; 16 Speakers)</h2>
+          <p class="sub">Compare all 4 donor tiers at a chosen &alpha;, OR sweep &alpha; = 0.20 &rarr; 0.65 for a single tier, right below EN Original &amp; v1.4 Direct Clone.</p>
+        </div>
+        <div class="mode-bar">
+          <button id="view-tiers" class="pill active" type="button">Compare 4 Tiers (at &alpha;)</button>
+          <button id="view-alphas" class="pill" type="button">Sweep 4 Alphas (for 1 Tier)</button>
+        </div>
+      </div>
+      <div id="show-tabs" class="tabs" style="margin-top:12px;"></div>
+      <div id="ctrl-bar" class="filter-bar"></div>
+      <div id="ref-strip"></div>
+      <div id="stage"></div>
+    </section>
+
+    <footer class="footer">
+      v1.5 Milestone 2 SLERP Mixing Lab &middot;
+      <a href="../"><code>/podcast-translation-demo/</code></a> &middot;
+      <a href="../v15-voice-bank/"><code>/v15-voice-bank/</code></a> &middot;
+      <a href="../v14-gate/"><code>/v14-gate/</code></a>
+    </footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
