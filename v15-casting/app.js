@@ -75,8 +75,8 @@
 
     $("stage").innerHTML = `
       <div class="ref-box">
-        <div><div class="vtitle">${esc(sh.code)} · ${esc(sh.series)} — ${esc(sh.ep_title)}</div>
-        <div class="vsub">Genre: <code>${esc(sh.genre_zh)} (${esc(sh.genre_id)})</code> &middot; Speakers: ${spkLine}</div></div>
+        <div><div class="vtitle">${esc(sh.code)} · ${esc(sh.series)} — ${esc(sh.cn_title || sh.ep_title)}</div>
+        <div class="vsub">${sh.cn_title ? `${esc(sh.ep_title)} &middot; ` : ""}Genre: <code>${esc(sh.genre_zh)} (${esc(sh.genre_id)})</code> &middot; MT: <code>${esc(sh.mt_engine || "api")}</code> &middot; Speakers: ${spkLine}</div></div>
         <audio controls preload="none" src="${esc(sh.en_audio)}"></audio>
         <details><summary>Show Dialogue Script (${sh.turns.length} turns, ${fmt(sh.excerpt_dur_s, 1)}s)</summary><div class="turns">${turnsHtml}</div></details>
       </div>
