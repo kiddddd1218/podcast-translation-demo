@@ -8,7 +8,8 @@
     if (saved) state = { ...state, ...saved };
   } catch (_) {}
 
-  let ui = { code: DATA.shows[0].code, rate: 1.0 };
+  const hashCode = (location.hash || "").replace(/^#/, "").trim().toUpperCase();
+  let ui = { code: (DATA.shows.find((s) => s.code === hashCode) || DATA.shows[0]).code, rate: 1.0 };
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -66,6 +67,7 @@
             <span class="badge ${(m.sisdr ?? 0) >= 25 ? "good" : "warn"}">SDR ${fmt(m.sisdr, 1)}</span>
             <span class="badge purple">cos(EN) ${fmt(m.cos_en, 3)}</span>
             <span class="badge ${fwOk ? "good" : "bad"}">maxDon ${fmt(m.max_cos_donor, 3)}</span>
+            ${m.bgm_laughs_preserved != null ? `<span class="badge good">BGM+Laugh (${m.bgm_laughs_preserved})</span>` : ""}
           </div>
           <details><summary>Assigned Donors</summary><div style="margin-top:4px;line-height:1.45">${dLines}</div></details>
           <button class="pick-btn ${isP ? "on" : ""}" data-pick="${esc(c.opt_id)}" type="button">${isP ? "&#9733; Selected for Tonight" : "&#9734; Pick This Voice Identity"}</button>

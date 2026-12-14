@@ -1420,66 +1420,76 @@ window.CASTING_DATA = {
       ]
     },
     {
-      "code": "C7",
-      "slug": "c7_fish_statue_liberty",
+      "code": "C6",
+      "slug": "c6_basement_yard_interview",
       "genre_id": "comedy_ent",
       "genre_zh": "搞笑",
-      "series": "No Such Thing As A Fish",
-      "ep_title": "No Such Thing As A 3000km Tall Statue Of Liberty",
-      "cn_title": "自由女神像若高3000公里，会戳到哪儿？",
+      "series": "The Basement Yard",
+      "ep_title": "#256 - The Worst Job Interview Of All Time",
+      "cn_title": "史上最糟面试：从小学跑腿到职场翻车",
       "mt_engine": "api:deepseek-chat",
       "default_tier": "tier_c_podcast",
       "default_alpha": 0.65,
-      "en_audio": "assets/c7_fish_statue_liberty/en_excerpt.mp3",
-      "excerpt_dur_s": 23.4,
+      "en_audio": "assets/c6_basement_yard_interview/en_excerpt.mp3",
+      "excerpt_dur_s": 26.9,
       "speakers": {
         "SPEAKER_00": {
           "gender": "M",
-          "f0_hz": 147.2
+          "f0_hz": 198.2
         },
         "SPEAKER_01": {
           "gender": "M",
-          "f0_hz": 155.1
-        },
-        "SPEAKER_02": {
-          "gender": "F",
-          "f0_hz": 222.5
-        },
-        "SPEAKER_03": {
-          "gender": "F",
-          "f0_hz": 312.8
+          "f0_hz": 182.0
         }
       },
       "turns": [
         {
           "idx": 1,
-          "speaker": "SPEAKER_03",
-          "en": "And I just keep thinking,",
-          "zh": "我就一直在想，"
+          "speaker": "SPEAKER_01",
+          "start": 0.0,
+          "end": 4.6,
+          "en": "Frequently held and lost responsibility of bringing attendance sheet to main office. I did.",
+          "zh": "这活儿我干过，就是经常把考勤表送到总办公室，然后又把这份责任给弄丢了。"
         },
         {
           "idx": 2,
-          "speaker": "SPEAKER_02",
-          "en": "is this interview going to mention at any point the fact that perhaps a bit of rebranding might work?",
-          "zh": "这场采访到底会不会提一句，说也许搞个品牌重塑能管用？"
+          "speaker": "SPEAKER_00",
+          "start": 4.66,
+          "end": 6.46,
+          "en": "I was a wanderer, as they called them in the elementary school.",
+          "zh": "我那时候就是个游荡者，小学里都这么叫。"
         },
         {
           "idx": 3,
           "speaker": "SPEAKER_01",
-          "en": "Another one that's a favourite of mine,",
-          "zh": "还有一个我特别喜欢的。"
+          "start": 6.46,
+          "end": 8.32,
+          "en": "This was in public school, too.",
+          "zh": "而且这还是公立学校呢。"
         },
         {
           "idx": 4,
           "speaker": "SPEAKER_00",
-          "en": "there was a sushi bar in Montreal that got forced to change its name by a judge, a high court judge, because, so the name that they gave it was Fakyo Sushi.",
-          "zh": "蒙特利尔有家寿司店，被一位高等法院法官逼着改了名。他们当初起的名字叫Fakyo寿司。"
+          "start": 8.36,
+          "end": 10.3,
+          "en": "Yes, all in public school, too. Right.",
+          "zh": "对，全都是在公立学校，没错。"
         },
         {
           "idx": 5,
           "speaker": "SPEAKER_01",
-          "en": "F-U-K-Y-O Sushi.",
-          "zh": "F-U-K-Y-O，Fakyo寿司。"
+          "start": 10.5,
+          "end": 13.32,
+          "en": "Oh, because, all right, you had to bring the attendance sheet down.",
+          "zh": "哦，对，因为啊，你得把考勤表送到楼下去。"
+        },
+        {
+          "idx": 6,
+          "speaker": "SPEAKER_00",
+          "start": 13.32,
+          "end": 26.94,
+          "en": "So, you know, the kids would bring the attendance sheet down, and I was found to be, and also found to not be, very responsible with that sheet. Right. On numerous occasions, which shows a persistence on my end to really take responsibility on the chin. Yeah.",
+          "zh": "你想啊，那些小孩儿把考勤表送下来，结果呢，大家发现我有时候特别靠谱，有时候又特别不靠谱，就这张表。对。而且还不止一次，好多次都这样。这说明什么？说明我这人特别有坚持，就是那种，责任砸脸上也坦然接着。对。"
         }
       ],
       "casts": [
@@ -1488,22 +1498,23 @@ window.CASTING_DATA = {
           "label": "Cast A · Tier A1 (VoxCPM2 Synth, α=0.60)",
           "tier_id": "tier_a_voxcpm2",
           "alpha": 0.6,
-          "audio_rel": "assets/c7_fish_statue_liberty/a1_a60.mp3",
+          "audio_rel": "assets/c6_basement_yard_interview/a1_a60.mp3",
           "metrics": {
-            "slug": "c7_fish_statue_liberty",
-            "code": "C7",
+            "slug": "c6_basement_yard_interview",
+            "code": "C6",
             "opt_id": "a1_a60",
             "tier_id": "tier_a_voxcpm2",
             "alpha": 0.6,
-            "dur_s": 18.1,
-            "gen_s": 45.2,
-            "pesq": 3.883,
-            "sisdr": 26.3,
-            "cos_en": 0.273,
-            "cos_donor": 0.429,
-            "max_cos_donor": 0.551,
+            "dur_s": 31.48,
+            "gen_s": 103.5,
+            "pesq": 3.94,
+            "sisdr": 25.6,
+            "cos_en": 0.187,
+            "cos_donor": 0.531,
+            "max_cos_donor": 0.607,
             "fw_ok": true,
-            "nudges": 0
+            "nudges": 0,
+            "bgm_laughs_preserved": 0
           },
           "donors": {
             "SPEAKER_00": {
@@ -1512,16 +1523,202 @@ window.CASTING_DATA = {
               "source": "松弛幽默喜剧男主播"
             },
             "SPEAKER_01": {
-              "donor_id": "sports_lifestyle__guest_m",
-              "f0_hz": 160.97,
-              "source": "资深体能教练男嘉宾"
+              "donor_id": "news_affairs__host_m",
+              "f0_hz": 163.49,
+              "source": "早间新闻男主播"
+            }
+          }
+        },
+        {
+          "opt_id": "a2_a60",
+          "label": "Cast B · Tier A2 (AISHELL-3 Studio, α=0.60)",
+          "tier_id": "tier_a_aishell3",
+          "alpha": 0.6,
+          "audio_rel": "assets/c6_basement_yard_interview/a2_a60.mp3",
+          "metrics": {
+            "slug": "c6_basement_yard_interview",
+            "code": "C6",
+            "opt_id": "a2_a60",
+            "tier_id": "tier_a_aishell3",
+            "alpha": 0.6,
+            "dur_s": 31.42,
+            "gen_s": 80.1,
+            "pesq": 4.009,
+            "sisdr": 28.0,
+            "cos_en": 0.421,
+            "cos_donor": 0.347,
+            "max_cos_donor": 0.412,
+            "fw_ok": true,
+            "nudges": 0,
+            "bgm_laughs_preserved": 0
+          },
+          "donors": {
+            "SPEAKER_00": {
+              "donor_id": "comedy_ent__guest_m",
+              "f0_hz": 152.26,
+              "source": "AISHELL-3 SSB1365 (north, age B)"
             },
-            "SPEAKER_02": {
+            "SPEAKER_01": {
+              "donor_id": "comedy_ent__host_m",
+              "f0_hz": 142.86,
+              "source": "AISHELL-3 SSB1239 (north, age B)"
+            }
+          }
+        },
+        {
+          "opt_id": "c_a50",
+          "label": "Cast C · Tier C (Real Podcast, α=0.50)",
+          "tier_id": "tier_c_podcast",
+          "alpha": 0.5,
+          "audio_rel": "assets/c6_basement_yard_interview/c_a50.mp3",
+          "metrics": {
+            "slug": "c6_basement_yard_interview",
+            "code": "C6",
+            "opt_id": "c_a50",
+            "tier_id": "tier_c_podcast",
+            "alpha": 0.5,
+            "dur_s": 33.3,
+            "gen_s": 84.8,
+            "pesq": 4.01,
+            "sisdr": 26.6,
+            "cos_en": 0.274,
+            "cos_donor": 0.538,
+            "max_cos_donor": 0.626,
+            "fw_ok": true,
+            "nudges": 1,
+            "bgm_laughs_preserved": 0
+          },
+          "donors": {
+            "SPEAKER_00": {
+              "donor_id": "comedy_ent__guest_m",
+              "f0_hz": 131.86,
+              "source": "篮球经理 (solo @78.0s)"
+            },
+            "SPEAKER_01": {
+              "donor_id": "comedy_ent__host_m",
+              "f0_hz": 130.41,
+              "source": "信号早报 · 每日双人 AI 财经科技播客 (solo @48.0s)"
+            }
+          }
+        },
+        {
+          "opt_id": "c_a65",
+          "label": "Cast D · Tier C (Real Podcast, α=0.65)",
+          "tier_id": "tier_c_podcast",
+          "alpha": 0.65,
+          "audio_rel": "assets/c6_basement_yard_interview/c_a65.mp3",
+          "metrics": {
+            "slug": "c6_basement_yard_interview",
+            "code": "C6",
+            "opt_id": "c_a65",
+            "tier_id": "tier_c_podcast",
+            "alpha": 0.65,
+            "dur_s": 30.3,
+            "gen_s": 83.0,
+            "pesq": 4.013,
+            "sisdr": 25.0,
+            "cos_en": 0.358,
+            "cos_donor": 0.361,
+            "max_cos_donor": 0.448,
+            "fw_ok": true,
+            "nudges": 0,
+            "bgm_laughs_preserved": 0
+          },
+          "donors": {
+            "SPEAKER_00": {
+              "donor_id": "comedy_ent__guest_m",
+              "f0_hz": 131.86,
+              "source": "篮球经理 (solo @78.0s)"
+            },
+            "SPEAKER_01": {
+              "donor_id": "comedy_ent__host_m",
+              "f0_hz": 130.41,
+              "source": "信号早报 · 每日双人 AI 财经科技播客 (solo @48.0s)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "C8",
+      "slug": "c8_normal_gossip_renovation",
+      "genre_id": "comedy_ent",
+      "genre_zh": "搞笑",
+      "series": "Normal Gossip",
+      "ep_title": "Vigilante Renovation with Jasmine Guillory",
+      "cn_title": "义警式装修：一场匿名八卦的狂欢",
+      "mt_engine": "api:deepseek-chat",
+      "default_tier": "tier_c_podcast",
+      "default_alpha": 0.65,
+      "en_audio": "assets/c8_normal_gossip_renovation/en_excerpt.mp3",
+      "excerpt_dur_s": 23.5,
+      "speakers": {
+        "SPEAKER_00": {
+          "gender": "F",
+          "f0_hz": 246.7
+        },
+        "SPEAKER_01": {
+          "gender": "F",
+          "f0_hz": 217.9
+        }
+      },
+      "turns": [
+        {
+          "idx": 1,
+          "speaker": "SPEAKER_01",
+          "start": 0.0,
+          "end": 12.42,
+          "en": "It is. There's kind of a like sacredness to that crush that you're like, I don't want to know your name. I don't want to know anything about you. I just want to wave. Yes, exactly. Right. I want to tip you for my coffee and say, thank you. And yeah,",
+          "zh": "对，就是那种暗恋对象身上有种神圣感，你会觉得，我不想知道你叫什么，我什么都不想知道，我就想跟你挥个手。对对对，就是这样。我就想买咖啡的时候给你点小费，说声谢谢。然后呢，"
+        },
+        {
+          "idx": 2,
+          "speaker": "SPEAKER_00",
+          "start": 12.46,
+          "end": 17.28,
+          "en": "I don't want to ruin it by knowing anything about you. I just want this to be a special little like",
+          "zh": "我可不想知道太多，把这份感觉给破坏了。我就想让这事儿一直是个特别的小秘密。"
+        },
+        {
+          "idx": 3,
+          "speaker": "SPEAKER_01",
+          "start": 17.28,
+          "end": 23.46,
+          "en": "tiny relationship that we have. Because you can like create the fantasy in your head. Exactly. Right.",
+          "zh": "就是那种特别微小的关系，对吧？因为你想啊，你可以在脑子里自己编一个幻想出来。没错，就是这样。"
+        }
+      ],
+      "casts": [
+        {
+          "opt_id": "a1_a60",
+          "label": "Cast A · Tier A1 (VoxCPM2 Synth, α=0.60)",
+          "tier_id": "tier_a_voxcpm2",
+          "alpha": 0.6,
+          "audio_rel": "assets/c8_normal_gossip_renovation/a1_a60.mp3",
+          "metrics": {
+            "slug": "c8_normal_gossip_renovation",
+            "code": "C8",
+            "opt_id": "a1_a60",
+            "tier_id": "tier_a_voxcpm2",
+            "alpha": 0.6,
+            "dur_s": 26.82,
+            "gen_s": 97.8,
+            "pesq": 3.635,
+            "sisdr": 25.8,
+            "cos_en": 0.298,
+            "cos_donor": 0.345,
+            "max_cos_donor": 0.396,
+            "fw_ok": true,
+            "nudges": 0,
+            "bgm_laughs_preserved": 0
+          },
+          "donors": {
+            "SPEAKER_00": {
               "donor_id": "comedy_ent__host_f",
               "f0_hz": 240.64,
               "source": "机智犀利娱乐女主播"
             },
-            "SPEAKER_03": {
+            "SPEAKER_01": {
               "donor_id": "comedy_ent__guest_f",
               "f0_hz": 262.54,
               "source": "ACG与影视吐槽女嘉宾"
@@ -1533,40 +1730,31 @@ window.CASTING_DATA = {
           "label": "Cast B · Tier A2 (AISHELL-3 Studio, α=0.60)",
           "tier_id": "tier_a_aishell3",
           "alpha": 0.6,
-          "audio_rel": "assets/c7_fish_statue_liberty/a2_a60.mp3",
+          "audio_rel": "assets/c8_normal_gossip_renovation/a2_a60.mp3",
           "metrics": {
-            "slug": "c7_fish_statue_liberty",
-            "code": "C7",
+            "slug": "c8_normal_gossip_renovation",
+            "code": "C8",
             "opt_id": "a2_a60",
             "tier_id": "tier_a_aishell3",
             "alpha": 0.6,
-            "dur_s": 19.2,
-            "gen_s": 49.4,
-            "pesq": 3.123,
-            "sisdr": 20.8,
-            "cos_en": 0.346,
-            "cos_donor": 0.256,
-            "max_cos_donor": 0.383,
+            "dur_s": 27.3,
+            "gen_s": 74.6,
+            "pesq": 3.512,
+            "sisdr": 23.3,
+            "cos_en": 0.355,
+            "cos_donor": 0.293,
+            "max_cos_donor": 0.405,
             "fw_ok": true,
-            "nudges": 0
+            "nudges": 0,
+            "bgm_laughs_preserved": 0
           },
           "donors": {
             "SPEAKER_00": {
-              "donor_id": "comedy_ent__host_m",
-              "f0_hz": 142.86,
-              "source": "AISHELL-3 SSB1239 (north, age B)"
-            },
-            "SPEAKER_01": {
-              "donor_id": "comedy_ent__guest_m",
-              "f0_hz": 152.26,
-              "source": "AISHELL-3 SSB1365 (north, age B)"
-            },
-            "SPEAKER_02": {
               "donor_id": "comedy_ent__host_f",
               "f0_hz": 226.8,
               "source": "AISHELL-3 SSB0758 (north, age B)"
             },
-            "SPEAKER_03": {
+            "SPEAKER_01": {
               "donor_id": "comedy_ent__guest_f",
               "f0_hz": 214.34,
               "source": "AISHELL-3 SSB0482 (north, age B)"
@@ -1578,40 +1766,31 @@ window.CASTING_DATA = {
           "label": "Cast C · Tier C (Real Podcast, α=0.50)",
           "tier_id": "tier_c_podcast",
           "alpha": 0.5,
-          "audio_rel": "assets/c7_fish_statue_liberty/c_a50.mp3",
+          "audio_rel": "assets/c8_normal_gossip_renovation/c_a50.mp3",
           "metrics": {
-            "slug": "c7_fish_statue_liberty",
-            "code": "C7",
+            "slug": "c8_normal_gossip_renovation",
+            "code": "C8",
             "opt_id": "c_a50",
             "tier_id": "tier_c_podcast",
             "alpha": 0.5,
-            "dur_s": 17.3,
-            "gen_s": 38.7,
-            "pesq": 3.775,
-            "sisdr": 25.2,
-            "cos_en": 0.3,
-            "cos_donor": 0.502,
-            "max_cos_donor": 0.712,
+            "dur_s": 27.3,
+            "gen_s": 65.4,
+            "pesq": 3.886,
+            "sisdr": 25.1,
+            "cos_en": 0.231,
+            "cos_donor": 0.419,
+            "max_cos_donor": 0.437,
             "fw_ok": true,
-            "nudges": 1
+            "nudges": 0,
+            "bgm_laughs_preserved": 0
           },
           "donors": {
             "SPEAKER_00": {
-              "donor_id": "comedy_ent__guest_m",
-              "f0_hz": 131.86,
-              "source": "篮球经理 (solo @78.0s)"
-            },
-            "SPEAKER_01": {
-              "donor_id": "comedy_ent__host_m",
-              "f0_hz": 130.41,
-              "source": "信号早报 · 每日双人 AI 财经科技播客 (solo @48.0s)"
-            },
-            "SPEAKER_02": {
               "donor_id": "comedy_ent__host_f",
               "f0_hz": 200.19,
               "source": "新闻酸菜馆 (solo @6.0s)"
             },
-            "SPEAKER_03": {
+            "SPEAKER_01": {
               "donor_id": "comedy_ent__guest_f",
               "f0_hz": 186.68,
               "source": "有声读物 - Chinese Audiobooks (solo @66.0s)"
@@ -1623,40 +1802,31 @@ window.CASTING_DATA = {
           "label": "Cast D · Tier C (Real Podcast, α=0.65)",
           "tier_id": "tier_c_podcast",
           "alpha": 0.65,
-          "audio_rel": "assets/c7_fish_statue_liberty/c_a65.mp3",
+          "audio_rel": "assets/c8_normal_gossip_renovation/c_a65.mp3",
           "metrics": {
-            "slug": "c7_fish_statue_liberty",
-            "code": "C7",
+            "slug": "c8_normal_gossip_renovation",
+            "code": "C8",
             "opt_id": "c_a65",
             "tier_id": "tier_c_podcast",
             "alpha": 0.65,
-            "dur_s": 19.1,
-            "gen_s": 49.6,
-            "pesq": 3.895,
-            "sisdr": 27.0,
-            "cos_en": 0.402,
-            "cos_donor": 0.358,
-            "max_cos_donor": 0.456,
+            "dur_s": 25.91,
+            "gen_s": 65.6,
+            "pesq": 3.953,
+            "sisdr": 25.8,
+            "cos_en": 0.329,
+            "cos_donor": 0.321,
+            "max_cos_donor": 0.365,
             "fw_ok": true,
-            "nudges": 0
+            "nudges": 0,
+            "bgm_laughs_preserved": 0
           },
           "donors": {
             "SPEAKER_00": {
-              "donor_id": "comedy_ent__guest_m",
-              "f0_hz": 131.86,
-              "source": "篮球经理 (solo @78.0s)"
-            },
-            "SPEAKER_01": {
-              "donor_id": "comedy_ent__host_m",
-              "f0_hz": 130.41,
-              "source": "信号早报 · 每日双人 AI 财经科技播客 (solo @48.0s)"
-            },
-            "SPEAKER_02": {
               "donor_id": "comedy_ent__host_f",
               "f0_hz": 200.19,
               "source": "新闻酸菜馆 (solo @6.0s)"
             },
-            "SPEAKER_03": {
+            "SPEAKER_01": {
               "donor_id": "comedy_ent__guest_f",
               "f0_hz": 186.68,
               "source": "有声读物 - Chinese Audiobooks (solo @66.0s)"
