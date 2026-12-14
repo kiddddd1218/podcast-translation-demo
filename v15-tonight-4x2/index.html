@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v1.5 Full-Episode 4×2 Podcast Showcase — Full-Gate Arch B</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">V1.5 FULL-EPISODE SHOWCASE &middot; 4 GENRES &times; 2 SERIES &middot; FULL-GATE ARCH B + DEEPSEEK API + HTDEMUCS BGM/LAUGHTER</div>
+      <h1>Tonight 4&times;2 Full-Length Chinese Podcast Demo</h1>
+      <p class="lead">
+        Complete end-to-end English&rarr;Mandarin episodes rendered with approved SLERP voice identities (<code>cos_donor &le; 0.78</code>),
+        anti-calque DeepSeek API translation, <strong>VoxCPM2 Full-Gate Arch B</strong> (<code>steps=10</code>, 2-seed SQUIM/CAM++ dual gate),
+        and <strong>HTDemucs BGM + zero-word-gap studio laughter preservation</strong>.
+        Web streams are 48 kb/s mono 24 kHz MP3 (128 kb/s CBR masters stored on cluster).
+      </p>
+      <div class="toolbar">
+        <div id="kpi-bar" class="kpi-row"></div>
+        <div class="rate-bar">
+          <span>Speed:</span>
+          <button class="pill active" data-rate="1" type="button">1.0&times;</button>
+          <button class="pill" data-rate="1.25" type="button">1.25&times;</button>
+          <button class="pill" data-rate="1.5" type="button">1.5&times;</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="genre-tabs" class="tabs"></div>
+    <section id="grid" class="grid"></section>
+
+    <footer class="footer">
+      v1.5 Tonight 4&times;2 Showcase &middot;
+      <a href="../v15-casting/"><code>/v15-casting/</code></a> &middot;
+      <a href="../v15-candidates/"><code>/v15-candidates/</code></a> &middot;
+      <a href="../v15-mix-lab/"><code>/v15-mix-lab/</code></a> &middot;
+      <a href="../v15-voice-bank/"><code>/v15-voice-bank/</code></a>
+    </footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
