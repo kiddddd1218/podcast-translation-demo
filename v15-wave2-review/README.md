@@ -1,5 +1,11 @@
 # Wave 2 · 中文播客试听
 
+## [打开 Voice Room 选声页面](https://raw.githack.com/kiddddd1218/podcast-translation-demo/wave2-review-20261215/v15-wave2-review/voice-picker/index.html)
+
+全部 28 期，共 74 个说话人位置。打开后先听 S7，每个位置有三种备选声线。已有声线标为 **Current**，尚待核对的位置标为 **Provisional**。这里只播放已有的合成声线样本。
+
+选择后，点击 **Review picks**，再点 **Download JSON**，把文件发回对话即可。进度保存在当前浏览器，可以分批提交。页面不自动提交，也不会触发合成。
+
 这四期共 **3 小时 11 分钟**，均已通过自动质检。录音使用合成中文声线。点击节目名播放或下载完整 MP3，点击对照稿查看逐轮中英文。
 
 | 节目与音频 | 主题 | 中文时长 | 声线 | 中英对照 |

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Voice Room · Mandarin podcast casting</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235344cc' rx='9'/%3E%3Cpath d='M7 13v6m6-11v16m6-13v10m6-8v6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#202232;--soft:#606477;--line:#e4e5eb;--brand:#5845d6;--tint:#f1efff;--green:#137056;--orange:#f4522c;font-family:Inter,"Helvetica Neue",Arial,"PingFang SC",sans-serif;color:var(--ink);background:white;font-size:100%;-webkit-font-smoothing:antialiased}
+body,h1,h2,p{margin:0}
+body{line-height:1.45}
+button,input{font:inherit;color:inherit}button{cursor:pointer;appearance:none;border:0;background:none;padding:0;transition:background .14s,color .14s,box-shadow .14s}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #a89df8;outline-offset:3px}
+svg{display:block;flex-shrink:0} [hidden]{display:none!important}
+header,.inline,.brand,.btn,.plain,.line,.foot,.dialogHead,#dialogFoot,.subtle,.progress,.search,.ep,.speaker,.identity,.player,.meta,.checkline{display:flex;align-items:center}
+header{height:76px;border-bottom:1px solid var(--line);padding:0 3.15%;gap:24px}
+.brand{font-size:1.33rem;letter-spacing:-.045em;font-weight:800;gap:10px;white-space:nowrap}
+.brand>span{background:var(--brand);border-radius:11px;color:white;display:grid;width:37px;height:37px;place-items:center}
+.subbrand{padding-left:24px;border-left:1px solid #dadbe4;font-size:.93rem;color:var(--soft)}
+.progress{margin-left:auto;gap:15px;font-size:.875rem;color:var(--soft)}
+.progress strong{color:var(--ink)}
+.meter{background:#eae9f1;height:6px;border-radius:10px;width:112px;overflow:hidden}
+.meter i{display:block;background:var(--brand);height:100%;border-radius:10px;transition:width .2s}
+.btn,.plain{justify-content:center;gap:8px;font-weight:600;font-size:.9rem;white-space:nowrap}
+.btn{padding:10px 17px;border-radius:10px;min-height:42px;border:1px solid transparent}
+.btn.primary{background:var(--brand);color:white}.btn.primary:hover,.btn.pick:hover:not(:disabled){background:#4433b7;color:white;border-color:#4433b7}
+.btn.quiet,.btn.pick{border-color:#dcdde6;background:white}.btn.quiet:hover{background:#f6f6fc}
+.plain{min-height:34px}.link{color:var(--brand)}.link:hover{text-decoration:underline}
+#app{height:calc(100vh - 76px);height:calc(100dvh - 76px);display:grid;grid-template-columns:clamp(300px,25.5vw,368px) 1fr}
+aside{background:#f8f9fc;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.navtop{padding:29px 23px 12px}.inline{gap:10px}
+h2{font-size:1.12rem;letter-spacing:-.026em;font-weight:700}.badge{color:#525668;border-radius:7px;background:#e9eaf1;font-size:.8125rem;line-height:1.6;padding:0 7px;font-weight:600}
+.search{margin:19px 0 14px;gap:9px;border:1px solid #dcdee9;background:white;border-radius:10px;padding:0 12px;height:43px;color:var(--soft)}
+.search input{min-width:0;width:100%;border:none;background:none;font-size:.9rem;outline:0;color:var(--ink)}.search:focus-within{border-color:var(--brand)}
+.seg{display:flex;gap:2px;padding:3px;background:#edeef4;border-radius:9px}
+.seg button{flex:1;border-radius:7px;color:#5c6172;font-size:.875rem;min-height:32px;padding:4px 12px;font-weight:500}
+.seg button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #2a33521c;font-weight:600}
+nav,main,#dialogBody{overflow:auto;scrollbar-width:thin;scrollbar-color:#d9d9e6 transparent;overscroll-behavior:contain}
+nav{padding:0 12px 28px;flex:1}
+.group{display:flex;justify-content:space-between;padding:14px 12px 9px;font-size:.79rem;font-weight:700;color:#666a7b;letter-spacing:.065em;text-transform:uppercase}
+.group span+span{font-weight:500;text-transform:none;letter-spacing:0}
+.ep{gap:12px;text-align:left;width:100%;padding:12px;border-radius:12px;min-height:69px;margin-bottom:3px;border:1px solid transparent}
+.ep:hover{background:#eff0f7}.ep[aria-current=true]{background:#ece9ff;color:#4636ba;border-color:#e1dcfd}
+.cover{overflow:hidden;flex:none;border-radius:9px;width:44px;height:44px;position:relative}.cover svg{width:100%;height:100%}
+.epText{display:block;min-width:0;flex:1}
+.epText b,.epText small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.epText b{font-size:.94rem;letter-spacing:-.013em;font-weight:600}.epText small,.meta,.secondary,.subtle,.info,.micro,.note{color:var(--soft);font-size:.875rem}
+.epText small{font-size:.81rem;margin-top:3px}.epN{font-size:.81rem;color:var(--soft);font-variant-numeric:tabular-nums}
+main{background:#fff}#stage{max-width:1040px;margin:auto;padding:clamp(28px,3.3vw,54px) clamp(30px,5.2vw,88px) 38px}
+#hero{display:flex;align-items:center;gap:25px}
+#hero .cover{width:112px;height:112px;border-radius:19px;box-shadow:0 5px 14px #25233b0c}
+.meta{gap:9px;font-weight:500;margin-bottom:6px}.meta b{color:var(--brand)}
+.sep{color:#a6a6b8}
+h1{font-size:clamp(1.65rem,2.5vw,2.36rem);line-height:1.14;letter-spacing:-.045em}
+#hero p{margin-top:6px;color:var(--soft);font-size:1rem}
+.line,.foot,.dialogHead,#dialogFoot{justify-content:space-between;gap:12px}
+#speakerBlock{margin:31px 0 24px}
+#speakers{display:flex;gap:10px;margin-top:13px}
+.speaker{border:1px solid #dedfe9;border-radius:12px;padding:13px 14px;flex:1;min-width:0;text-align:left;gap:11px;min-height:72px}
+.speaker:hover{background:#f9f8ff}.speaker[aria-pressed=true]{background:#f4f2ff;border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.avatar{width:38px;height:38px;flex:none;border-radius:100%;display:grid;place-items:center;font-weight:650;font-size:.93rem}
+.speaker strong,.identity b{display:block;font-size:1rem;letter-spacing:-.02em}
+.speaker strong{overflow-wrap:anywhere;line-height:1.2}.speaker small{display:block;margin-top:4px;font-size:.81rem;color:var(--soft)}
+.speaker .chosen,.selected .info,.ok{color:var(--green)}
+#caveat,.note{font-size:.875rem;color:#66542e;margin-top:12px;background:#fff8e7;border-radius:9px;padding:10px 14px}
+#auditions>.line{margin-bottom:12px}
+#options,.options{border:1px solid #e0e2ea;border-radius:16px;overflow:hidden}
+.option{display:grid;align-items:center;gap:17px;grid-template-columns:44px minmax(164px,1fr) minmax(104px,1.28fr) 43px 92px;padding:17px 21px;min-height:86px}
+.option+.option{border-top:1px solid var(--line)}.option.selected{background:#f1fbf6}.option.playing{background:#f8f7ff}
+.identity{gap:8px;flex-wrap:wrap}.identity b{white-space:nowrap}.info{margin-top:3px;font-size:.84rem}
+.tag{font-size:.75rem;font-weight:600;border-radius:6px;padding:3px 7px;background:var(--tint);color:#5441c0}
+.tag.old{background:#eeeff4;color:#595e72}
+.player{width:44px;height:44px;border-radius:50%;justify-content:center;color:var(--brand);background:var(--tint)}
+.player:hover,.playing .player{background:var(--brand);color:#fff}
+.wave{position:relative;isolation:isolate;width:100%;height:44px;cursor:pointer;overflow:hidden;display:block;background:transparent;padding:0}
+.wave svg{width:100%;height:44px}
+.wave .base{fill:#babacf}.wave .head{fill:var(--brand);clip-path:inset(0 calc(100% - var(--played,0%)) 0 0)}
+.wave:hover .base{fill:#a5a3cc}
+.duration{font-size:.85rem;color:var(--soft);font-variant-numeric:tabular-nums;text-align:right}
+.btn.pick{font-size:.875rem;min-height:38px;padding:8px 12px;border-radius:9px}
+.selected .btn.pick{background:#147558;color:white;border-color:#147558}
+.foot{margin-top:19px}.subtle{gap:7px}.micro{font-size:.82rem;line-height:1.55;max-width:700px;margin-top:22px}
+.mobile{display:none}
+dialog{padding:0;max-width:min(780px,94vw);width:100%;border:0;box-shadow:0 20px 80px #18172c25;border-radius:20px;color:var(--ink);max-height:88dvh}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#1f203966;backdrop-filter:blur(3px)}
+.dialogHead,#dialogFoot{padding:18px 24px}.dialogHead{border-bottom:1px solid var(--line)}
+#dialogBody{padding:20px 24px}#dialogBody .seg{margin:14px 0}
+#dialogFoot{border-top:1px solid var(--line);flex-wrap:wrap}#dialogFoot:empty{display:none}
+#dialogBody p{margin:0 0 12px;font-size:.94rem}
+#dialogBody h3{font-size:.96rem;margin:18px 0 6px}
+#dialogBody .option{gap:11px;padding:14px;grid-template-columns:44px minmax(154px,1fr) minmax(102px,1.25fr) 38px 88px}
+.checkline{display:flex;gap:12px;border-top:1px solid var(--line);padding:12px 0;font-size:.9rem}
+.checkline b{margin-left:auto}.checkline button:first-child{text-align:left;color:var(--brand);font-weight:600}
+#notice{position:fixed;z-index:100;bottom:24px;left:50%;transform:translateX(-50%);color:white;background:#212338;box-shadow:0 3px 16px #22156222;padding:12px 18px;border-radius:12px;max-width:94%;width:max-content;font-size:.9rem}
+dialog #notice{position:sticky;bottom:0;margin:8px auto;left:auto;transform:none}
+.empty{padding:25px 13px;font-size:.93rem;color:var(--soft)}
+@media(max-width:1160px){
+ #stage{padding:30px 32px}
+ .option{gap:12px;padding:15px 16px;grid-template-columns:44px minmax(159px,1fr) minmax(90px,1fr) 38px 84px}
+ .speaker{padding:12px 10px;gap:8px}.avatar{width:32px;height:32px;font-size:.81rem}.speaker strong{font-size:.94rem}
+ #speakers.four{display:grid;grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:980px){
+ .mobile{display:flex}.desktop,.subbrand{display:none}#menu{width:34px}
+ header{padding:0 24px;gap:14px;height:68px}
+ #app{display:block;height:auto}main{overflow:visible}
+ aside{position:fixed;top:0;bottom:0;left:0;z-index:10;display:none;width:min(385px,91vw)}
+ aside.open{display:flex}#shade{position:fixed;inset:0;z-index:9;background:#171a3270}
+ .closeNav{margin-left:auto;width:38px}
+ .switch{display:none}
+ #stage{max-width:840px}body:has(aside.open),body:has(dialog[open]){overflow:hidden}
+ .search input{font-size:1rem}
+}
+@media(max-width:665px){
+ header{padding:0 16px;gap:9px;height:64px}.brand{font-size:1.11rem;gap:7px}.brand>span{width:31px;height:31px;border-radius:9px}
+ .meter,#review [data-icon],.countword{display:none}.progress{font-size:.82rem}
+ #menu{width:26px}.btn{min-height:38px;padding:8px 12px;font-size:.875rem}#stage{padding:12px 17px 27px}
+ .switch{display:flex;color:var(--brand);font-size:.84rem;margin-bottom:10px}
+ #hero{gap:14px}#hero .cover{width:78px;height:78px;border-radius:12px}
+ h1{font-size:1.45rem}#hero p{font-size:.88rem;margin-top:4px}.meta{font-size:.8rem;gap:7px;margin-bottom:4px}
+ #speakerBlock{margin:23px 0 17px}h2{font-size:1.02rem}#speakers{gap:7px;margin-top:11px}
+ .speaker{padding:11px 4px;text-align:center;flex-direction:column;gap:7px;min-height:0;justify-content:flex-start}
+ .speaker span:last-child{display:flex;flex-direction:column;flex:1;justify-content:space-between;align-items:center}
+ .speaker strong{font-size:.855rem}.speaker small{font-size:.765rem}.speaker .avatar{height:28px;width:28px}
+ .secondary,.link,.subtle,.info{font-size:.82rem}.subtle{max-width:123px}.subtle svg{display:none}
+ #options,.options{border-radius:13px}
+ #auditions>.line{margin-bottom:8px}
+ .option,#dialogBody .option{grid-template-columns:40px minmax(0,1fr) 80px;grid-template-rows:auto 30px;gap:4px 11px;padding:12px 13px}
+ .player{width:40px;height:40px;grid-row:1;grid-column:1}
+ .description{grid-column:2;grid-row:1}.identity b{font-size:.94rem}.identity{gap:5px}.info{margin-top:2px;font-size:.78rem}
+ .btn.pick{grid-column:3;grid-row:1;font-size:.84rem;min-height:38px}.tag{font-size:.75rem;padding:2px 5px}
+ .wave{grid-column:1 / 4;grid-row:2;width:calc(100% - 49px);height:30px}.wave svg{height:30px}
+ .duration{grid-column:3;grid-row:2;justify-self:end;pointer-events:none;font-size:.8rem}
+ .foot{margin-top:14px}.micro{margin-top:14px}.dialogHead,#dialogFoot,#dialogBody{padding:14px}
+ #dialogFoot{gap:9px}.checkline{gap:9px}.checkline b{white-space:nowrap}
+}
+@media(max-width:370px){.brand>span{display:none}.identity{gap:3px}.tag{font-weight:500}.btn{padding:8px 10px}.link{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="plain mobile" id="menu" aria-label="Show episodes" data-icon="menu"></button>
+  <div class="brand"><span data-icon="logo"></span>Voice Room</div>
+  <div class="subbrand">Mandarin podcast casting</div>
+  <div class="progress"><div id="count"></div><div class="meter"><i id="filled"></i></div></div>
+  <button class="btn primary" id="review"><span data-icon="list"></span><span>Review<span class="desktop"> picks</span></span></button>
+</header>
+<div id="app">
+  <div id="shade" hidden></div>
+  <aside id="nav" aria-label="Episodes">
+    <div class="navtop"><div class="inline"><h2>Episodes</h2><span class="badge" id="total">28</span><button class="plain mobile closeNav" aria-label="Close episodes" data-icon="x"></button></div>
+    <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Find an episode or speaker" aria-label="Search episodes and speakers"></label>
+    <div class="seg" id="filters"><button data-filter="all" aria-pressed="true">All</button><button data-filter="open">To pick</button><button data-filter="done">Done</button></div></div>
+    <nav id="episodes"></nav>
+  </aside>
+  <main><div id="stage">
+    <button class="plain mobile switch" id="switch"><span data-icon="menu"></span>Browse 28 episodes</button>
+    <section id="hero" aria-label="Current episode"></section>
+    <section aria-label="Choose speaker" id="speakerBlock">
+     <div class="line"><h2>Speakers</h2><span id="episodeCount" class="secondary"></span></div>
+     <div id="speakers"></div><p id="caveat" hidden></p>
+    </section>
+    <section id="auditions">
+      <div class="line"><h2 id="optionsTitle">Voice options</h2><button class="plain link" id="library"><span data-icon="library"></span>More voices</button></div>
+      <div id="options"></div>
+      <div class="foot"><div class="subtle" id="storage"><span data-icon="saved"></span>Saved in this browser</div>
+        <button class="btn quiet" id="next">Next unpicked speaker</button></div>
+      <p class="micro">These are short Mandarin voice references. The final performance may differ. Review your picks and download the file to send back for production.</p>
+    </section>
+  </div></main>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" class="plain" aria-label="Close" data-icon="x"></button></div>
+  <div id="dialogBody"></div><div id="dialogFoot"></div>
+</dialog>
+<input id="import" type="file" accept=".json,application/json" hidden>
+<div role="status" id="notice" hidden></div>
+<script id="payload" type="application/json">{"episodes":[{"code":"S7","wave":2,"series":"P1 with Matt and Tommy","title":"Max Verstappen at Silverstone","speakers":[{"name":"Max Verstappen","sex":"M","now":"M13","options":["M01","M04","M05"],"track":0},{"name":"Tommy","sex":"M","now":"M14","options":["M02","M07","M08"],"track":1},{"name":"Matt","sex":"M","now":"M15","options":["M03","M10","M11"],"track":2}],"note":""},{"code":"B7","wave":2,"series":"Planet Money","title":"How Warren Buffett got rich","speakers":[{"name":"Nick Fountain","sex":"M","now":"M16","options":["M07","M10","M02"],"track":0},{"name":"Jeff Guo","sex":"M","now":"M17","options":["M10","M02","M11"],"track":1}],"note":"Archival quotes share the two presenter tracks."},{"code":"B6","wave":2,"series":"Odd Lots","title":"Shipping insurance during a war","speakers":[{"name":"Tracey & guest","sex":"F","now":"F06","options":["F01","F04","F05"],"track":0},{"name":"Steve","sex":"M","now":"M18","options":["M09","M10","M11"],"track":1},{"name":"Joe Weisenthal","sex":"M","now":"M19","options":["M11","M12","M07"],"track":2}],"note":"Tracey and a guest share one track. They need to be separated before they can have distinct voices."},{"code":"T6","wave":2,"series":"Latent Space","title":"Marc Andreessen on the browser","speakers":[{"name":"Marc · A","sex":"M","now":"M20","options":["M05","M06","M07"],"track":0},{"name":"Marc · B","sex":"M","now":"M21","options":["M07","M10","M11"],"track":1},{"name":"Hosts","sex":"M","now":"M22","options":["M10","M02","M11"],"track":2}],"note":"Marc appears on two tracks. You can use the same voice for both. The hosts share a track."},{"code":"T8","wave":2,"series":"BG2Pod","title":"Satya Nadella on the future of AI","speakers":[{"name":"Satya Nadella","sex":"M","now":"M08","options":["M10","M02","M11"],"track":0},{"name":"Brad Gerstner","sex":"M","now":"M04","options":["M12","M06","M07"],"track":1},{"name":"Bill Gurley","sex":"M","now":"M23","options":["M07","M09","M11"],"track":2}],"note":""},{"code":"S5","wave":2,"series":"Stick to Football","title":"David Beckham on Messi and Netflix","speakers":[{"name":"David Beckham","sex":"M","now":"M24","options":["M11","M12","M07"],"track":0},{"name":"Panel & family","sex":"M","now":"M25","options":["M05","M06","M07"],"track":1},{"name":"Gary Neville","sex":"M","now":"M26","options":["M08","M09","M10"],"track":2},{"name":"Panel B","sex":"M","now":"M27","options":["M02","M04","M06"],"track":3}],"note":"Some panelists share tracks. Names identify the main voice on each track."},{"code":"C1","wave":2,"series":"Conan O'Brien Needs A Friend","title":"Paul Rudd","speakers":[{"name":"Conan O’Brien","sex":"M","now":"M12","options":["M10","M11","M07"],"track":0},{"name":"Paul Rudd","sex":"M","now":"M28","options":["M11","M05","M07"],"track":1},{"name":"Intro & panel","sex":"M","now":"M29","options":["M06","M07","M08"],"track":2}],"note":"The opening and the panel share a track, including a short guest introduction."},{"code":"C8","wave":2,"series":"Normal Gossip","title":"Vigilante Renovation","speakers":[{"name":"Kelsey McKinney","sex":"F","now":"F03","options":["F05","F06","F08"],"track":0},{"name":"Jasmine Guillory","sex":"F","now":"F10","options":["F08","F01","F04"],"track":1}],"note":""},{"code":"B2","wave":1,"series":"All-In Podcast","title":"Jensen Huang on AI","speakers":[{"name":"Jensen Huang","sex":"M","now":"M30","options":["M11","M12","M07"],"track":0},{"name":"Hosts A","sex":"M","now":"M31","options":["M05","M06","M07"],"track":1},{"name":"Hosts & callers","sex":"M","now":"M32","options":["M08","M09","M10"],"track":2}],"note":"Several hosts and callers share two tracks. Picks apply to the whole track."},{"code":"B4","wave":1,"series":"My First Million","title":"Pieter Levels on running a solo business","speakers":[{"name":"Pieter Levels","sex":"M","now":"M09","options":["M11","M07","M08"],"track":0},{"name":"Shaan Puri","sex":"M","now":"M33","options":["M06","M07","M08"],"track":1},{"name":"Sam Parr","sex":"M","now":"M05","options":["M10","M04","M07"],"track":2}],"note":""},{"code":"T7","wave":1,"series":"No Priors","title":"Ilya Sutskever on digital life","speakers":[{"name":"Ilya Sutskever","sex":"M","now":"M34","options":["M05","M06","M07"],"track":0},{"name":"Elad","sex":"M","now":"M35","options":["M08","M09","M10"],"track":1},{"name":"Co-host","sex":"F","now":"F01","options":["F04","F05","F06"],"track":2}],"note":""},{"code":"T2","wave":1,"series":"Hard Fork","title":"The Chips at the Center of Everything","speakers":[{"name":"Panel A","sex":"M","now":"M36","options":["M10","M11","M07"],"track":0},{"name":"Panel B","sex":"M","now":"M37","options":["M12","M07","M10"],"track":1}],"note":"Several panelists share the two detected tracks."},{"code":"S1","wave":1,"series":"Mind the Game","title":"Stephen Curry, part two","speakers":[{"name":"Stephen Curry","sex":"M","now":"M38","options":["M07","M08","M09"],"track":0},{"name":"LeBron James","sex":"M","now":"M39","options":["M02","M11","M08"],"track":1},{"name":"Steve Nash","sex":"M","now":"M10","options":["M04","M05","M06"],"track":2}],"note":""},{"code":"S4","wave":1,"series":"The Rest Is Football","title":"Virgil van Dijk","speakers":[{"name":"Virgil van Dijk","sex":"M","now":"M40","options":["M02","M11","M07"],"track":0},{"name":"Lead host","sex":"M","now":"M41","options":["M04","M05","M06"],"track":1},{"name":"Second host","sex":"M","now":null,"options":["M07","M08","M09"],"track":2}],"note":"Two tracks were detected. The second host is a provisional third slot."},{"code":"C3","wave":1,"series":"Good Hang with Amy Poehler","title":"Tina Fey","speakers":[{"name":"Amy Poehler","sex":"F","now":"F08","options":["F01","F04","F05"],"track":0},{"name":"Tina Fey","sex":"F","now":"F09","options":["F04","F06","F03"],"track":1}],"note":"The opening group conversation shares the two interview tracks."},{"code":"C6","wave":1,"series":"The Basement Yard","title":"The worst job interview","speakers":[{"name":"Joe Santagato","sex":"M","now":"M42","options":["M08","M10","M02"],"track":0},{"name":"Frank Alvarez","sex":"M","now":"M43","options":["M10","M02","M11"],"track":1}],"note":""},{"code":"B8","wave":3,"series":"Invest Like the Best","title":"Patrick and John Collison","speakers":[{"name":"Host","sex":"M","now":null,"options":["M08","M09","M10"],"track":0},{"name":"Patrick Collison","sex":"M","now":null,"options":["M02","M11","M07"],"track":1},{"name":"John Collison","sex":"M","now":null,"options":["M04","M05","M06"],"track":2}],"note":""},{"code":"B5","wave":3,"series":"Founders","title":"Sam Zemurray","speakers":[{"name":"Narrator","sex":"M","now":null,"options":["M05","M06","M07"],"track":0}],"note":""},{"code":"B3","wave":3,"series":"The Diary Of A CEO","title":"Mo Gawdat on AI","speakers":[{"name":"Host","sex":"M","now":null,"options":["M12","M04","M06"],"track":0},{"name":"Mo Gawdat","sex":"M","now":null,"options":["M06","M07","M08"],"track":1}],"note":""},{"code":"T4","wave":3,"series":"Lenny's Podcast","title":"April Dunford on sales pitches","speakers":[{"name":"Host","sex":"M","now":null,"options":["M11","M12","M07"],"track":0},{"name":"April Dunford","sex":"F","now":null,"options":["F02","F05","F06"],"track":1}],"note":""},{"code":"T5","wave":3,"series":"Waveform: The MKBHD Podcast","title":"Rabbit R1","speakers":[{"name":"Host A","sex":"M","now":null,"options":["M12","M04","M06"],"track":0},{"name":"Host B","sex":"M","now":null,"options":["M06","M07","M08"],"track":1},{"name":"Host C","sex":"M","now":null,"options":["M09","M10","M11"],"track":2}],"note":""},{"code":"T1","wave":3,"series":"Dwarkesh Podcast","title":"Andrej Karpathy on AGI","speakers":[{"name":"Host","sex":"M","now":null,"options":["M09","M10","M11"],"track":0},{"name":"Andrej Karpathy","sex":"M","now":null,"options":["M11","M12","M07"],"track":1}],"note":""},{"code":"S6","wave":3,"series":"F1: Beyond The Grid","title":"Adrian Newey: legendary F1 designer","speakers":[{"name":"Host","sex":"M","now":null,"options":["M12","M04","M06"],"track":0},{"name":"Adrian Newey","sex":"M","now":null,"options":["M06","M07","M08"],"track":1}],"note":""},{"code":"S3","wave":3,"series":"The Zach Lowe Show","title":"SGA, Jokic and the playoffs","speakers":[{"name":"Host","sex":"M","now":null,"options":["M10","M02","M11"],"track":0},{"name":"Guest","sex":"M","now":null,"options":["M12","M04","M06"],"track":1}],"note":""},{"code":"S8","wave":3,"series":"New Heights","title":"The Taylor Swift Episode","speakers":[{"name":"Host A","sex":"M","now":null,"options":["M05","M06","M07"],"track":0},{"name":"Host B","sex":"M","now":null,"options":["M08","M09","M10"],"track":1},{"name":"Taylor Swift","sex":"F","now":null,"options":["F08","F01","F04"],"track":2}],"note":""},{"code":"C2","wave":3,"series":"SmartLess","title":"Bradley Cooper","speakers":[{"name":"Host A","sex":"M","now":null,"options":["M12","M04","M06"],"track":0},{"name":"Host B","sex":"M","now":null,"options":["M06","M07","M08"],"track":1},{"name":"Host C","sex":"M","now":null,"options":["M09","M10","M11"],"track":2},{"name":"Bradley Cooper","sex":"M","now":null,"options":["M11","M05","M07"],"track":3}],"note":""},{"code":"C4","wave":3,"series":"Bad Friends","title":"Bobby Cries & Rudy Becomes Jules","speakers":[{"name":"Speaker A","sex":"M","now":null,"options":["M05","M06","M07"],"track":0},{"name":"Speaker B","sex":"M","now":null,"options":["M08","M09","M10"],"track":1}],"note":""},{"code":"C7","wave":3,"series":"No Such Thing As A Fish","title":"The 3,000 km statue","speakers":[{"name":"Speaker A","sex":"M","now":null,"options":["M08","M09","M10"],"track":0},{"name":"Speaker B","sex":"M","now":null,"options":["M02","M11","M07"],"track":1},{"name":"Speaker C","sex":"F","now":null,"options":["F09","F01","F04"],"track":2},{"name":"Speaker D","sex":"F","now":null,"options":["F03","F04","F05"],"track":3}],"note":""}],"voices":{"M01":{"hz":141,"spread":73,"sec":8.99,"wave":[22,73,57,88,100,92,76,79,75,80,73,91,62,82,75,98,32,32,74,31,35,27,32,95,58,13,5,5,5,20,41,42,74,93,66,42,63,54,40,51,42,40,34,47,25,20,19,5,5,5,5,5,5,5,5,5,36,51,49,55,62,54,35,43,47,43,48,34,40,39,22,56,66,20,5,5,5,20,49,88,66,96,69,59,62,61,20,5,5,10,46,41,48,69,61,50,31,24,34,11]},"M02":{"hz":136,"spread":47,"sec":9.96,"wave":[37,93,75,95,100,89,94,70,92,77,75,80,74,82,80,72,69,72,77,55,50,81,46,34,32,62,44,17,11,5,5,5,5,5,5,18,76,65,86,82,49,80,72,77,65,42,69,51,40,20,20,16,5,5,5,5,5,5,36,82,73,93,71,45,58,71,66,45,42,36,30,51,40,23,5,5,5,16,84,74,88,65,50,48,59,41,17,5,5,5,80,64,49,80,64,45,33,32,36,14]},"M03":{"hz":150,"spread":85,"sec":10.89,"wave":[36,69,71,94,89,73,72,82,45,86,86,72,87,91,21,63,37,27,21,45,20,5,5,5,5,5,57,61,89,53,44,43,50,40,36,33,46,15,18,12,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,9,37,78,42,68,100,69,94,55,84,44,65,44,48,33,43,34,14,5,5,5,5,5,32,84,77,92,62,37,58,74,39,7,5,5,43,74,34,56,92,79,40,22,40,16]},"M04":{"hz":129,"spread":46,"sec":8.94,"wave":[18,88,88,89,75,65,72,79,54,71,77,66,87,57,64,75,85,82,23,5,5,5,17,87,91,100,61,66,89,41,72,47,6,5,5,32,91,70,68,88,71,11,5,5,5,18,69,77,84,90,68,7,5,5,44,77,42,91,69,93,78,60,55,80,60,55,46,68,44,39,36,5,5,5,7,5,5,69,86,35,92,66,88,66,81,67,58,56,43,55,65,49,65,49,43,23,51,38,32,18]},"M05":{"hz":129,"spread":46,"sec":9.4,"wave":[54,100,97,90,69,36,45,74,77,71,39,71,59,71,57,53,79,46,77,36,5,5,36,75,73,70,64,23,68,86,42,56,54,28,19,71,69,69,79,57,16,6,14,55,64,74,84,55,37,67,51,69,77,54,84,62,48,64,33,82,73,30,63,57,82,54,41,41,5,6,5,5,67,61,57,82,65,78,66,63,75,64,52,47,13,48,77,35,82,43,61,78,26,57,41,22,65,52,44,26]},"M06":{"hz":125,"spread":64,"sec":7.66,"wave":[15,98,100,64,98,92,74,59,50,63,78,73,56,27,51,46,77,46,5,5,5,5,22,72,81,82,48,56,87,52,27,40,5,5,12,32,78,80,79,76,27,5,5,5,19,60,60,73,79,22,44,60,37,88,63,66,63,40,39,54,91,44,41,18,52,27,25,17,5,5,5,5,5,5,6,5,63,72,39,90,67,90,65,61,55,48,43,41,66,70,71,57,47,36,23,28,69,35,27,13]},"M07":{"hz":146,"spread":54,"sec":8.16,"wave":[9,65,92,100,86,54,48,39,66,74,63,50,31,43,33,63,29,5,5,5,5,5,5,36,65,71,82,31,52,75,34,39,22,5,5,5,20,60,95,73,77,64,18,5,5,6,20,40,45,55,60,21,5,19,41,26,46,70,57,61,50,36,27,15,54,39,32,22,48,30,18,8,5,5,5,5,5,46,53,44,91,77,81,49,51,45,40,36,32,47,47,53,46,26,26,17,29,34,18,9]},"M08":{"hz":135,"spread":44,"sec":10.64,"wave":[14,71,84,92,88,64,56,49,16,85,76,80,59,39,50,36,81,63,34,7,5,5,19,53,74,88,35,60,100,73,32,54,33,12,16,35,82,84,79,86,60,25,7,10,24,47,55,70,88,43,26,44,37,83,66,75,67,41,36,54,84,44,49,57,78,37,26,27,9,5,5,5,5,23,46,16,92,83,88,76,57,55,43,51,60,10,42,52,55,62,52,58,41,20,27,60,64,21,36,12]},"M09":{"hz":121,"spread":58,"sec":10.62,"wave":[56,92,86,100,87,76,67,72,79,78,31,83,79,66,74,61,50,60,67,72,36,9,30,74,75,85,90,65,11,56,89,58,61,66,26,5,28,72,82,64,74,84,43,8,17,33,58,50,77,81,41,56,43,71,76,67,76,59,56,37,82,80,42,61,49,75,40,39,23,5,5,5,5,84,60,72,92,72,88,66,63,76,44,74,42,37,67,39,90,36,66,46,51,23,34,53,79,43,34,18]},"M10":{"hz":125,"spread":42,"sec":10.6,"wave":[12,79,100,91,82,68,66,54,83,81,76,58,56,52,60,34,5,5,5,27,53,59,61,51,25,70,52,30,23,5,5,6,21,62,70,73,59,23,5,5,5,5,5,5,16,27,60,61,74,68,47,43,27,65,71,48,63,52,38,32,56,71,33,48,34,41,21,19,10,5,5,5,5,5,5,23,57,29,78,77,73,56,52,51,38,43,19,42,48,59,53,47,41,30,24,15,39,32,22,11]},"M11":{"hz":126,"spread":46,"sec":7.36,"wave":[12,81,89,100,77,75,77,62,74,74,77,61,47,71,64,71,14,5,5,5,9,71,82,79,70,36,72,84,42,56,57,9,5,5,22,44,94,69,72,79,50,7,5,5,24,40,72,70,76,77,14,5,17,71,47,73,80,54,84,60,46,46,63,76,36,53,50,73,36,39,32,5,5,6,6,80,44,76,78,64,82,62,67,73,29,61,33,68,51,79,38,67,38,51,32,43,72,33,35,16]},"M12":{"hz":126,"spread":47,"sec":9.86,"wave":[49,95,69,95,96,81,72,64,76,86,72,75,52,69,57,76,65,5,5,5,54,94,88,94,57,32,81,66,32,45,14,5,5,24,82,85,63,73,64,11,5,5,17,42,67,65,66,74,63,55,29,73,64,49,79,68,64,44,47,65,77,47,52,46,60,64,19,31,17,5,5,5,59,95,19,100,72,53,87,63,69,78,44,59,27,5,30,72,30,97,28,75,46,44,25,37,55,36,22,12]},"F01":{"hz":202,"spread":76,"sec":10.31,"wave":[35,76,86,92,92,71,71,50,90,89,89,74,55,82,24,98,99,81,27,43,83,78,85,38,52,76,52,40,71,52,14,28,34,94,75,69,72,75,42,5,19,31,66,48,67,72,49,37,62,44,66,71,55,88,67,38,51,50,85,67,41,70,46,80,58,41,50,30,6,11,9,7,87,69,68,100,72,82,75,79,82,32,56,63,22,54,48,60,58,67,74,67,54,39,53,77,62,45,73,26]},"F02":{"hz":199,"spread":57,"sec":8.78,"wave":[23,72,53,100,56,17,20,11,59,62,43,86,72,87,52,46,74,51,97,99,26,6,5,6,82,98,93,87,45,60,66,49,58,37,5,5,24,56,93,51,72,90,19,5,5,5,28,43,35,58,51,5,24,42,56,67,49,67,63,37,45,58,82,64,61,16,66,50,57,50,13,5,5,5,5,48,45,74,94,63,80,54,67,42,55,21,5,32,36,50,59,60,56,45,26,47,60,37,52,13]},"F03":{"hz":186,"spread":65,"sec":10.6,"wave":[26,100,86,67,98,92,71,58,59,68,40,87,80,74,48,62,46,82,70,16,5,5,5,28,75,77,83,73,45,72,74,40,62,35,5,32,66,79,81,70,79,24,5,10,31,53,42,60,86,48,29,60,56,72,80,42,83,64,51,48,55,93,78,46,52,66,82,50,46,34,5,8,7,47,57,55,86,73,88,73,63,66,41,63,61,5,34,56,39,80,56,90,50,29,38,52,71,37,51,21]},"F04":{"hz":212,"spread":44,"sec":8.96,"wave":[13,44,39,60,71,45,54,70,50,100,70,73,65,46,46,38,94,65,23,5,5,5,5,22,86,77,97,68,17,49,44,25,56,36,10,5,11,31,98,44,34,57,49,14,5,5,12,43,31,43,53,30,8,27,37,29,53,35,64,55,44,47,34,51,37,48,25,53,46,29,38,11,5,5,5,84,56,66,68,46,62,56,62,44,29,56,31,27,29,34,43,60,42,39,20,44,49,24,35,8]},"F05":{"hz":216,"spread":89,"sec":8.48,"wave":[27,90,77,71,68,48,55,51,22,77,51,55,26,58,34,60,39,5,5,5,5,65,93,90,100,31,35,54,41,27,55,30,5,5,12,25,88,54,50,68,52,7,5,5,21,33,35,32,43,26,20,40,29,59,61,25,67,57,37,48,21,59,40,43,15,47,31,24,36,5,5,5,5,5,66,49,80,85,43,65,47,67,54,27,31,5,16,33,30,46,33,50,27,39,16,19,40,25,26,17]},"F06":{"hz":220,"spread":87,"sec":10.52,"wave":[33,100,87,92,90,94,72,67,57,69,77,73,68,54,41,62,27,86,93,65,5,5,19,79,81,94,61,26,63,74,39,38,62,35,20,28,87,81,68,62,87,44,6,23,30,29,31,71,60,25,43,30,68,77,35,79,66,46,43,22,75,68,25,52,35,64,43,22,52,35,5,8,5,39,71,28,79,83,61,77,55,67,54,25,43,24,41,39,61,42,63,48,46,26,22,64,70,20,56,21]},"F07":{"hz":215,"spread":83,"sec":8.48,"wave":[10,70,75,64,82,69,42,44,46,20,90,60,61,23,42,34,81,60,12,5,5,5,69,79,92,27,53,59,23,42,30,5,5,5,5,24,92,69,50,71,73,17,5,5,5,17,42,31,67,66,35,7,38,29,66,75,52,67,58,32,29,67,64,30,45,62,66,33,24,32,9,5,5,5,5,42,59,58,100,54,72,55,47,59,24,50,27,39,25,46,32,59,43,26,25,52,55,16,31,8]},"F08":{"hz":222,"spread":94,"sec":8.86,"wave":[17,81,77,88,87,74,80,57,57,41,100,87,77,59,49,52,56,64,26,5,5,5,39,68,70,70,27,69,64,33,38,26,7,5,5,19,67,97,87,70,55,14,5,5,5,15,44,52,53,73,46,7,24,58,42,81,82,58,64,53,33,28,82,78,34,39,44,45,26,28,15,5,6,7,5,68,57,84,93,68,81,60,71,30,49,28,38,50,60,58,46,45,43,32,23,63,64,18,31,7]},"F09":{"hz":226,"spread":81,"sec":9.18,"wave":[12,60,60,69,72,79,49,41,54,68,66,51,36,50,32,59,34,5,5,5,5,5,44,86,93,100,29,59,66,30,64,41,9,6,22,71,70,61,79,55,13,5,5,7,22,48,43,65,64,29,31,50,31,65,59,52,56,62,50,17,69,53,40,42,56,58,22,42,28,5,5,5,5,5,69,39,72,83,66,74,61,67,58,30,49,29,27,43,21,65,31,75,36,41,27,35,50,30,34,18]},"M13":{"hz":133,"spread":47,"sec":10.6,"wave":[17,73,87,100,92,68,63,53,57,70,66,58,39,52,56,74,21,5,5,5,5,25,78,77,91,39,54,62,24,32,13,5,5,14,43,91,57,60,61,27,5,5,18,35,42,51,56,28,8,32,37,35,56,38,67,53,39,37,39,57,37,40,35,62,34,22,20,5,5,5,5,5,5,5,14,82,71,42,80,55,74,50,69,57,42,57,36,24,44,42,48,56,36,37,21,30,48,36,19,15]},"M14":{"hz":122,"spread":40,"sec":10.26,"wave":[40,100,70,89,66,49,49,54,35,72,58,63,40,50,42,70,52,5,5,5,5,35,64,69,73,25,46,72,25,36,20,5,5,18,76,71,71,67,30,5,5,11,25,45,41,68,51,6,30,42,22,67,78,45,68,56,42,34,21,70,67,32,44,52,60,17,25,11,5,5,5,5,5,50,74,31,90,83,66,87,61,60,54,44,42,5,12,43,50,83,61,62,49,37,19,15,45,39,23,13]},"M15":{"hz":97,"spread":26,"sec":9.82,"wave":[14,93,75,100,96,82,58,65,35,79,72,76,54,30,45,22,68,43,5,5,16,48,61,65,71,46,47,76,34,40,38,5,7,27,70,84,76,78,66,24,5,13,23,53,51,68,67,37,21,47,43,39,72,71,41,75,55,47,38,29,55,70,38,43,16,46,36,26,21,13,5,5,6,49,40,53,88,60,71,68,48,49,36,37,43,22,42,46,53,65,43,62,37,34,20,30,38,17,21,11]},"M16":{"hz":158,"spread":98,"sec":9.86,"wave":[31,75,79,92,89,38,47,49,42,57,82,63,61,26,39,48,60,79,18,5,5,5,29,79,92,100,24,55,72,32,30,29,10,5,23,81,75,62,71,62,18,5,15,21,32,30,39,48,24,18,33,28,57,59,40,84,46,37,30,13,62,60,35,32,21,48,37,18,19,11,5,5,5,5,26,79,37,73,83,66,79,50,67,61,39,44,17,39,35,58,26,59,36,20,17,35,43,20,26,8]},"M17":{"hz":142,"spread":91,"sec":10.62,"wave":[31,100,91,74,93,81,44,21,60,61,54,77,79,75,46,46,57,78,73,12,5,5,5,20,68,78,90,75,29,80,74,38,55,19,5,15,51,91,77,78,76,16,5,5,17,46,59,65,77,65,9,47,49,51,94,73,76,80,56,45,25,89,85,38,67,51,59,30,36,12,5,5,5,5,5,5,74,75,72,92,79,90,61,80,59,63,56,6,34,80,65,69,78,44,37,23,69,63,39,29]},"M18":{"hz":108,"spread":28,"sec":10.62,"wave":[12,56,64,82,88,67,43,51,21,86,70,76,59,27,47,34,78,47,7,5,5,5,53,70,88,62,44,82,56,34,52,25,5,5,15,43,96,75,74,75,35,5,5,5,27,38,54,56,69,46,6,5,27,50,42,63,89,60,52,67,48,33,37,64,84,45,47,28,68,49,29,29,9,5,5,5,62,56,78,100,65,87,56,50,62,36,51,34,46,49,74,41,49,39,21,28,51,54,20,18]},"M19":{"hz":157,"spread":77,"sec":10.32,"wave":[44,97,100,97,89,47,38,57,59,40,47,85,52,75,54,23,36,28,59,16,5,5,21,56,65,78,49,38,57,52,25,19,5,12,25,84,53,49,56,14,5,13,27,33,31,44,47,10,19,26,25,53,41,29,51,35,23,20,15,55,42,23,27,15,30,15,11,5,5,6,7,5,28,69,40,62,89,61,53,68,50,38,41,23,39,12,22,45,19,55,20,40,17,28,14,16,43,30,13,9]},"M20":{"hz":107,"spread":27,"sec":10.63,"wave":[36,100,88,95,77,60,52,53,83,77,70,31,59,45,74,34,5,5,5,5,5,5,61,73,82,67,33,76,69,24,38,11,5,5,16,39,84,83,85,74,23,5,5,5,9,35,57,52,76,65,13,5,5,48,48,57,89,62,82,62,41,34,72,73,41,46,59,58,32,24,5,5,5,5,5,5,5,58,56,60,82,73,78,57,52,38,55,40,34,47,64,43,58,33,35,29,44,53,19,25]},"M21":{"hz":130,"spread":49,"sec":10.61,"wave":[42,100,84,91,74,35,40,47,50,63,78,80,59,46,49,77,50,11,5,5,5,5,25,73,80,79,59,42,88,74,36,44,13,5,5,5,31,70,83,93,87,37,8,5,5,5,24,61,72,87,97,42,11,6,57,77,58,98,72,91,77,42,32,91,76,64,45,91,64,32,26,9,5,5,5,25,64,41,86,84,85,67,68,63,53,55,14,36,63,68,73,64,65,39,25,28,69,64,33,21]},"M22":{"hz":112,"spread":62,"sec":10.62,"wave":[27,100,95,93,67,55,68,73,69,42,48,39,61,5,5,5,5,5,5,5,5,5,5,61,92,87,62,61,74,28,40,5,5,5,8,29,81,77,70,53,8,5,5,5,16,30,38,49,72,17,5,5,28,54,36,80,63,67,57,41,41,77,71,47,37,60,32,19,5,5,5,5,5,5,5,54,71,65,88,79,75,56,61,32,43,5,5,32,66,29,75,26,61,23,30,19,43,54,12,16]},"M23":{"hz":115,"spread":36,"sec":10.62,"wave":[51,100,94,97,88,69,71,70,66,87,83,84,66,40,66,56,92,68,14,5,5,5,77,83,85,72,60,97,68,40,68,34,11,48,84,88,95,90,57,28,9,44,60,67,86,90,39,5,47,78,58,72,92,68,80,80,59,66,62,98,79,54,55,71,62,40,43,21,5,5,5,5,5,5,72,57,82,92,76,94,64,71,78,55,78,23,21,75,62,88,65,78,51,59,36,42,74,59,31,28]},"M24":{"hz":104,"spread":37,"sec":10.64,"wave":[38,97,86,92,39,5,5,18,53,60,48,77,62,55,25,55,64,64,5,5,5,5,32,77,71,88,89,42,47,91,38,41,21,5,5,11,33,99,67,73,65,7,5,5,17,31,39,46,60,18,27,32,35,66,40,65,46,25,41,57,71,38,38,26,40,26,24,6,5,5,5,5,5,5,5,5,5,82,32,100,62,73,44,64,42,44,19,5,22,47,33,58,40,40,31,14,22,35,20,18]},"M25":{"hz":130,"spread":84,"sec":10.63,"wave":[50,90,83,100,81,72,68,74,48,36,92,48,75,47,31,60,44,79,69,21,6,5,36,87,75,89,67,43,46,67,35,53,61,39,12,37,74,53,47,76,65,20,25,30,44,42,51,62,11,35,54,41,69,82,50,77,66,43,52,24,90,67,37,47,42,64,32,34,49,16,5,5,5,63,86,52,75,74,54,82,51,64,68,33,55,23,31,67,28,67,25,67,32,44,16,27,54,40,30,16]},"M26":{"hz":109,"spread":37,"sec":8.86,"wave":[8,35,81,53,95,56,13,5,5,58,57,44,79,69,71,41,49,44,68,28,5,5,5,5,5,5,5,74,100,93,70,54,81,41,40,18,5,5,5,39,72,67,65,78,27,5,5,5,18,36,49,45,70,45,5,5,5,63,50,77,75,66,80,50,58,74,69,46,55,66,55,37,25,5,5,5,5,5,84,54,88,70,74,80,74,76,44,48,49,49,85,49,70,55,28,32,44,34,22,9]},"M27":{"hz":123,"spread":73,"sec":10.14,"wave":[42,95,74,100,60,9,41,57,46,30,33,89,65,80,63,30,41,44,73,76,9,5,5,5,23,83,90,90,63,33,70,81,33,43,11,13,28,83,72,64,74,41,6,17,26,42,51,86,67,34,38,30,70,77,47,81,72,52,45,20,74,74,26,54,31,75,47,20,25,5,6,5,45,68,20,77,80,55,84,56,60,70,29,47,16,32,67,24,67,62,41,44,34,38,16,23,48,41,19,14]},"M28":{"hz":112,"spread":63,"sec":10.62,"wave":[20,93,79,100,89,71,82,87,39,91,81,72,35,67,51,80,20,5,5,5,5,51,99,91,91,38,72,76,26,36,13,5,5,18,48,98,83,73,67,10,5,5,5,17,35,62,63,84,66,5,12,62,56,51,90,74,87,62,41,55,64,84,53,54,46,63,23,36,10,5,5,5,5,5,72,84,34,94,85,78,59,51,63,45,61,14,5,27,70,72,83,67,71,44,43,25,62,57,34,24]},"M29":{"hz":152,"spread":79,"sec":10.48,"wave":[49,86,80,97,91,56,68,18,86,59,72,37,61,60,71,53,5,5,5,5,36,85,84,100,61,41,87,72,19,37,15,5,5,20,73,75,64,69,49,5,5,5,20,47,60,59,73,52,5,5,51,59,34,87,71,42,97,65,39,46,15,79,69,28,48,32,51,32,21,19,5,5,5,5,71,53,65,93,61,89,58,46,59,26,41,7,24,56,64,68,75,52,50,46,27,16,45,49,17,18]},"F10":{"hz":200,"spread":94,"sec":10.63,"wave":[14,77,75,93,96,64,13,5,5,46,54,54,55,92,76,67,45,48,50,52,83,41,7,5,5,5,54,73,76,66,37,78,63,23,49,19,5,5,14,61,81,86,75,72,23,5,5,11,22,45,47,59,23,29,40,32,76,64,77,68,38,43,44,77,39,45,40,60,30,25,24,5,5,5,5,5,31,57,62,100,73,98,72,94,53,48,30,27,53,27,75,50,61,49,28,31,50,35,30,21]},"M30":{"hz":176,"spread":90,"sec":9.04,"wave":[16,83,59,79,64,19,38,38,64,74,73,34,55,55,62,8,5,5,5,5,5,5,5,74,86,100,44,58,61,31,31,6,5,5,5,5,23,69,77,61,72,58,8,5,5,5,25,29,33,56,48,21,35,44,88,53,59,63,36,31,57,77,36,32,40,38,27,13,5,5,5,5,5,5,5,5,5,5,55,59,93,72,97,69,83,56,53,42,20,46,33,51,52,41,42,30,60,43,29,10]},"M31":{"hz":192,"spread":53,"sec":9.06,"wave":[10,8,7,77,95,95,92,81,64,71,48,86,78,87,55,63,65,75,71,21,5,5,5,43,99,88,91,67,41,93,75,46,84,55,10,5,46,79,83,73,83,92,42,5,5,17,45,77,81,100,75,34,60,74,61,85,60,86,74,52,79,35,96,70,60,72,56,83,57,61,67,10,12,10,10,90,39,96,59,78,92,72,94,60,62,60,29,63,67,87,61,78,72,68,45,40,83,65,52,28]},"M32":{"hz":115,"spread":37,"sec":9.5,"wave":[29,99,96,100,89,73,76,43,6,5,5,72,77,72,33,45,35,69,17,5,5,5,5,75,88,91,36,54,49,26,27,5,5,5,28,79,81,48,57,49,6,5,5,29,41,37,53,61,26,5,5,23,55,63,71,54,59,68,46,42,38,52,77,50,40,21,47,32,30,13,5,5,5,5,5,85,30,91,56,78,51,49,50,36,39,7,5,5,26,64,65,63,57,39,57,29,36,37,17,17]},"M33":{"hz":159,"spread":27,"sec":10.6,"wave":[54,98,83,100,89,76,81,52,80,75,84,68,49,79,50,78,13,5,5,5,5,5,5,65,85,82,86,74,23,67,81,35,63,60,10,5,14,31,84,77,82,75,24,5,5,10,28,75,69,76,47,5,68,69,43,82,57,82,70,50,70,29,82,68,51,52,73,65,33,45,5,5,5,5,5,45,78,25,88,81,76,74,74,74,41,71,30,69,53,82,33,73,41,55,30,30,70,55,39,21]},"M34":{"hz":104,"spread":42,"sec":8.94,"wave":[18,98,85,99,69,6,5,5,60,92,73,80,93,88,55,66,76,63,13,5,5,5,48,77,94,74,51,100,57,59,38,7,5,17,58,82,84,87,82,29,5,5,5,43,65,59,99,86,26,5,5,78,62,87,78,75,81,43,51,84,77,57,49,84,45,36,14,5,5,5,5,5,5,5,5,12,74,71,89,89,76,59,64,67,66,10,5,5,88,51,96,58,87,57,36,50,89,57,37,12]},"M35":{"hz":115,"spread":45,"sec":8.94,"wave":[33,98,66,99,90,74,62,57,45,88,83,83,51,55,60,58,76,14,5,5,5,5,46,66,80,82,48,94,85,39,49,15,5,5,7,56,80,83,83,84,52,8,5,5,27,44,68,71,100,66,5,5,48,62,58,86,55,76,66,49,29,85,84,49,45,56,53,46,41,5,5,5,5,5,5,65,44,73,84,69,79,61,67,50,72,43,5,17,56,53,79,37,67,46,40,52,58,52,36,25]},"M36":{"hz":140,"spread":57,"sec":10.6,"wave":[20,97,79,89,51,7,7,49,78,69,79,80,80,47,57,55,76,44,5,5,5,5,5,35,83,79,73,36,87,65,39,36,5,5,16,49,85,81,77,49,6,5,5,31,55,67,90,73,16,46,59,39,88,80,69,73,48,40,75,78,46,47,62,35,28,12,5,5,5,5,5,5,5,5,32,61,16,97,100,82,76,66,75,51,68,16,5,27,64,84,84,54,81,47,29,27,68,65,33,23]},"M37":{"hz":116,"spread":50,"sec":10.6,"wave":[27,92,87,90,93,41,46,66,62,61,94,80,76,49,59,60,79,69,5,5,5,5,54,97,94,95,53,79,97,39,63,44,5,5,24,67,100,87,87,68,5,5,5,27,56,70,73,88,63,5,53,67,43,90,90,40,96,72,41,43,73,91,44,60,53,69,36,36,15,5,5,5,5,5,69,64,77,99,77,88,70,73,73,46,70,16,19,71,76,79,76,57,68,54,26,34,68,82,21,34]},"M38":{"hz":95,"spread":37,"sec":9.84,"wave":[60,91,100,95,65,44,94,81,78,41,69,68,77,10,6,5,5,5,5,5,5,26,87,95,94,23,77,42,42,32,5,5,5,5,5,5,13,82,86,96,80,28,5,5,5,5,17,45,48,64,41,5,5,34,41,44,83,34,72,45,39,43,60,21,33,50,41,15,14,5,5,5,5,5,5,5,69,35,79,79,60,55,44,46,30,38,5,5,5,5,48,23,54,45,27,29,13,38,21,10]},"M39":{"hz":109,"spread":42,"sec":10.6,"wave":[31,93,74,89,78,48,38,70,68,73,50,26,55,33,66,34,6,5,5,5,5,38,95,95,94,31,58,92,42,42,31,9,5,8,24,100,72,74,66,24,5,5,10,22,51,57,86,62,12,5,6,56,46,63,61,39,82,54,37,28,66,67,22,42,29,60,24,18,15,5,5,5,5,5,5,5,5,59,68,66,80,72,67,47,62,32,50,27,28,53,46,38,54,39,22,16,50,52,17,15]},"M40":{"hz":118,"spread":75,"sec":10.62,"wave":[18,83,73,94,61,5,5,5,49,58,52,39,95,66,78,44,56,51,85,77,13,5,5,25,80,76,92,62,43,84,60,37,42,5,5,8,33,74,73,70,86,54,5,5,5,23,50,50,66,50,15,48,39,70,85,57,94,68,54,55,30,96,66,51,41,63,53,28,34,9,5,5,5,5,9,78,51,100,81,95,73,75,70,40,59,11,5,44,54,65,71,65,50,49,21,37,68,49,51,27]},"M41":{"hz":139,"spread":71,"sec":10.63,"wave":[19,91,100,96,80,86,70,54,79,74,70,55,45,54,69,61,12,5,5,5,5,5,38,77,86,89,36,77,80,38,44,11,5,5,22,51,81,70,79,72,16,5,5,16,31,51,54,71,67,10,5,65,53,72,76,65,85,53,42,35,87,59,43,24,59,33,23,14,5,5,5,5,5,5,5,56,45,84,77,76,77,59,52,56,55,40,6,18,62,64,84,52,69,36,29,24,56,55,26,20]},"M42":{"hz":145,"spread":80,"sec":9.94,"wave":[14,71,97,93,94,70,59,34,100,60,74,41,45,40,70,49,5,5,5,5,23,73,68,84,25,46,67,36,30,23,5,5,5,15,34,99,67,51,60,47,9,5,5,5,21,37,38,42,44,45,14,26,24,37,78,47,45,62,42,27,29,53,66,39,33,33,39,38,13,19,10,5,5,5,27,69,19,88,67,65,66,47,44,44,32,40,16,35,22,61,25,49,30,33,15,23,38,29,19,11]},"M43":{"hz":140,"spread":89,"sec":9.56,"wave":[33,87,93,68,86,57,36,50,48,20,79,55,61,34,28,34,29,55,20,5,5,5,10,58,100,76,94,55,24,71,62,22,38,22,5,14,31,92,59,62,63,37,7,15,27,37,40,48,43,18,39,24,37,52,38,51,46,32,26,13,49,52,28,33,19,41,33,19,24,14,5,5,5,69,78,18,93,69,43,61,45,47,42,34,42,13,36,42,35,35,35,33,36,16,13,41,43,11,24,11]}},"pool":{"M":["M04","M05","M06","M07","M08","M09","M10","M02","M11","M12"],"F":["F01","F02","F03","F04","F05","F06","F07","F08","F09"]}}</script>
+<script id="ui">'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('payload').textContent);
+const {episodes:eps,voices,pool}=data;
+const icons={
+logo:'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
+list:'M9 6h12M9 12h12M9 18h12M3 5l1 1 2-2M3 11l1 1 2-2M3 17l1 1 2-2',
+search:'M20 20l-4.5-4.5M17 10A7 7 0 1 1 3 10a7 7 0 0 1 14 0',
+menu:'M3 6h18M3 12h18M3 18h18',x:'M6 6l12 12M6 18L18 6',
+library:'M4 4v16M9 4v16m5-16v16m3-15 4 14',check:'M4 12l5 5L20 6',
+saved:'M6 18H5a4 4 0 0 1-.7-7.95A7.5 7.5 0 0 1 18.9 9a4.6 4.6 0 0 1 .1 9h-1M8.5 15l2.4 2.4L16 12',
+play:'M8 5l11 7-11 7z',pause:'M8 6v12M16 6v12',download:'M12 3v12M7 10l5 5 5-5M4 16v4h16v-4',
+upload:'M12 15V3M7 8l5-5 5 5M4 16v4h16v-4',clear:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7'};
+function icon(k,size=18){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke="currentColor" fill="'+(k==='play'?'currentColor':'none')+'" stroke-width="'+({logo:2.65,pause:4}[k]||1.9)+'" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon,['logo','menu','x'].includes(e.dataset.icon)?23:17));
+const genre={B:'Business',C:'Comedy',T:'Technology',S:'Sports'};
+const colors=[['#ffe7c3','#84480f'],['#d2f1e3','#16644e'],['#dddafe','#4937ac'],['#ffdce1','#942943']];
+const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function cover(c){
+ const g=c[0],n=+c[1],pal={S:['#ff602f','#ffa635','#fe7741'],T:['#5944d5','#3767d8','#7652cd'],B:['#1d876d','#187f83','#146650'],C:['#f3bb3b','#f58cae','#f7b24f']};
+ const paper='#fff6dd',black='#202337',bg=pal[g][n%3];
+ let art='';
+ if(c==='S7'){
+  art='<g transform="rotate(-12 60 60)"><path fill="'+black+'" d="M-20 26H74L56 94H-20z"/>';
+  for(let i=0;i<6;i++)for(let k=0;k<5;k++)if((i+k)%2===0)art+='<rect x="'+(i*13-14)+'" y="'+(k*13+26)+'" width="13.3" height="13.3" fill="'+paper+'"/>';
+  art+='<path d="M-7 91h76v5H-7zm0-69h69v5H-7z" fill="'+bg+'"/><path fill="'+paper+'" stroke="'+black+'" stroke-width="4" d="M33 79C34 49 48 29 74 28q32-1 34 35l-12 5 10 16-4 9-59-2z"/><path fill="'+black+'" d="M58 56h52l-2 13-41 5-10-6z"/><circle cx="59" cy="64" r="8.5" fill="'+black+'"/><circle cx="59" cy="64" r="4" fill="'+bg+'"/><path stroke="'+bg+'" stroke-width="5" fill="none" d="M37 78l22 7 41-2M48 43l9 3 35-9"/><path stroke="white" opacity=".65" stroke-width="3" d="M83 60h16"/></g>';
+ }else if(g==='S'){
+  art='<g transform="rotate('+(n*16-30)+' 60 60)"><circle cx="60" cy="60" r="41" fill="'+paper+'"/><path d="M19 60h82M60 19v82M27 35q40 25 0 50M93 35Q53 60 93 85" stroke="'+black+'" stroke-width="5" fill="none"/></g>';
+ }else if(g==='B'){
+  art='<g transform="rotate(-13 60 60)">';
+  for(let i=0;i<4;i++)art+='<rect x="'+(19+i*22)+'" y="'+(69-i*13)+'" width="16" height="'+(24+i*13)+'" rx="3" fill="'+(i===n%4?'#ffbb55':paper)+'"/>';
+  art+='<path d="M18 51l25-19 13 2L81 15" stroke="'+black+'" fill="none" stroke-width="6"/></g>';
+ }else if(g==='T'){
+  art='<g transform="rotate('+(n*14)+' 60 60)" fill="none" stroke="'+paper+'" stroke-width="4">';
+  for(let i=0;i<5;i++)art+='<ellipse transform="rotate('+(i*36)+' 60 60)" cx="60" cy="60" rx="45" ry="18"/>';
+  art+='</g><circle cx="60" cy="60" r="10" fill="#ceff63"/>';
+ }else art='<g transform="rotate('+(n*8-39)+' 60 60)"><path fill="'+black+'" d="M16 50Q16 20 59 20T104 52Q104 85 70 88L44 107V89Q16 85 16 50"/><g stroke="'+paper+'" stroke-width="7" fill="none" stroke-linecap="round"><path d="M38 60Q56 87 83 60M44 41v5m31-5v5"/></g></g>';
+ return '<span class="cover"><svg aria-hidden="true" viewBox="0 0 120 120"><rect width="120" height="120" fill="'+bg+'"/>'+art+'</svg></span>';
+}
+const all=eps.flatMap(e=>e.speakers.map(s=>({e,s,key:e.code+'-'+s.track})));
+const byKey=new Map(all.map(row=>[row.key,row]));
+let focus=byKey.get('S7-2'),filter='all',selection={},mode='',libraryGender='M',storageOK=true;
+const storeName='voice-room.mandarin.v1';
+const keyName=(e,s)=>e.code+'-'+s.track;
+const safeSet=new Set(Object.keys(voices));
+function validate(obj){
+ const result={};
+ for(const [key,v] of Object.entries(obj)){
+   const row=byKey.get(key);
+   if(!row||!safeSet.has(v)||!allowed(row,v))throw Error('Unrecognized speaker or voice');
+   if(inUse(row,v,result))throw Error('Two different speakers share a voice in '+row.e.code);
+   result[key]=v;
+ }
+ return result;
+}
+function allowed({s},v){return s.now===v||s.options.includes(v)||pool.M.includes(v)||pool.F.includes(v)}
+function inUse({e,s},v,picks=selection){
+ return e.speakers.some(t=>t!==s&&!(e.code==='T6'&&t.track<2&&s.track<2)&&picks[keyName(e,t)]===v);
+}
+try{const saved=JSON.parse(localStorage.getItem(storeName)||'{}');selection=validate(saved.picks||{});focus=byKey.get(saved.focus)||focus}catch{storageOK=false}
+function persist(){
+ try{localStorage.setItem(storeName,JSON.stringify({picks:selection,focus:focus.key}));storageOK=true}catch{storageOK=false}
+ $('storage').innerHTML=storageOK?icon('saved')+'Saved in this browser':'Session only · export before closing';
+}
+const done=e=>e.speakers.filter(s=>selection[keyName(e,s)]).length;
+function progress(){
+ const n=Object.keys(selection).length;
+ $('count').innerHTML='<strong>'+n+'</strong> / '+all.length+'<span class="countword"> picked</span>';
+ $('filled').style.width=n/all.length*100+'%';
+ $('next').textContent=n===all.length?'Review picks':'Next unpicked speaker';
+}
+function renderNav(){
+ let html='',count=0;
+ const q=$('search').value.toLowerCase().trim();
+ for(const w of [2,1,3]){
+  const rows=eps.filter(e=>e.wave===w&&(filter==='all'||(filter==='done')===(done(e)===e.speakers.length))&&[e.code,e.series,e.title,genre[e.code[0]],...e.speakers.map(s=>s.name)].join(' ').toLowerCase().includes(q));
+  if(!rows.length)continue;
+  count+=rows.length;
+  html+='<div class="group"><span>Wave '+w+'</span><span>'+rows.length+' episode'+(rows.length===1?'':'s')+'</span></div>';
+  for(const e of rows){
+   const n=done(e),total=e.speakers.length;
+   html+='<button class="ep" data-ep="'+e.code+'" aria-current="'+(e===focus.e)+'">'+cover(e.code)+'<span class="epText"><b>'+escapeHTML(e.series)+'</b><small>'+e.code+' · '+escapeHTML(e.title)+'</small></span><span class="epN">'+(n===total?'<span class="ok">'+icon('check')+'</span>':n+'/'+total)+'</span></button>';
+  }
+ }
+ $('total').textContent=count;
+ $('episodes').innerHTML=html||'<p class="empty">No episodes match this view.</p>';
+}
+function stamp(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function option(id,library=false){
+ const v=voices[id],picked=selection[focus.key]===id,dup=inUse(focus,id),active=focus.s.now===id;
+ const tag=active?'<span class="tag old">Current</span>':focus.s.options[0]===id?'<span class="tag">'+(focus.e.code==='S7'?'New mix':'Suggested')+'</span>':'';
+ let path='';
+ v.wave.forEach((h,i)=>{let a=Math.max(3,Math.round(h*.39));path+='M'+(i*4)+' '+(22-a/2)+'h2.5v'+a+'h-2.5z'});
+ const sex=id[0]==='M'?'Male':'Female';
+ const label=dup?'In use':picked?'Picked':active?'Keep':'Choose';
+ return '<div class="option'+(picked?' selected':'')+'" data-id="'+id+'">'+
+ '<button class="player" data-play="'+id+'" aria-label="Play voice '+id+'">'+icon('play',21)+'</button>'+
+ '<div class="description"><div class="identity"><b>Voice '+id+'</b>'+tag+'</div><div class="info">'+sex+' · '+v.hz+' Hz median</div></div>'+
+ '<button class="wave" data-seek="'+id+'" aria-label="Play or seek voice '+id+'" title="Select a position to listen"><svg aria-hidden="true" viewBox="0 0 400 44" preserveAspectRatio="none"><path class="base" d="'+path+'"/><path class="head" d="'+path+'"/></svg></button>'+
+ '<span class="duration">'+stamp(Math.round(v.sec))+'</span><button class="btn pick" data-pick="'+id+'" '+(dup?'disabled title="Picked for another speaker in this episode"':'')+' aria-label="'+(picked?'Clear pick':label)+' '+id+'" aria-pressed="'+picked+'">'+(picked?icon('check',15):'')+label+'</button></div>';
+}
+function renderStage(){
+ const {e,s,key}=focus;
+ $('hero').innerHTML=cover(e.code)+'<div><div class="meta"><b>'+e.code+'</b><span class="sep">/</span>'+genre[e.code[0]]+'<span class="sep">/</span>Wave '+e.wave+'</div><h1>'+escapeHTML(e.series)+'</h1><p>'+escapeHTML(e.title)+'</p></div>';
+ $('episodeCount').textContent=done(e)+' of '+e.speakers.length+' picked';
+ $('speakers').classList.toggle('four',e.speakers.length===4);
+ $('speakers').innerHTML=e.speakers.map((t,i)=>{
+  const pick=selection[keyName(e,t)],initials=t.name.split(/\s+/).filter(w=>/[A-Z]/.test(w[0])).slice(0,2).map(w=>w[0]).join('')||t.name[0];
+  return '<button class="speaker" aria-pressed="'+(t===s)+'" data-track="'+i+'"><span class="avatar" style="background:'+colors[i][0]+';color:'+colors[i][1]+'">'+initials+'</span><span><strong>'+escapeHTML(t.name)+'</strong><small class="'+(pick?'chosen':'')+'">'+(pick?'✓ Voice '+pick:t.now?'Not picked':'Provisional')+'</small></span></button>';
+ }).join('');
+ $('caveat').textContent=e.note||(e.wave===3?'Provisional roles. We’ll confirm the speaker assignments when the dialogue is analyzed.':'');
+ $('caveat').hidden=!$('caveat').textContent;
+ $('optionsTitle').textContent='Voices for '+s.name;
+ let list=[...s.options]; if(selection[key]&&!list.includes(selection[key])&&selection[key]!==s.now)list.unshift(selection[key]);
+ if(s.now)list.push(s.now);
+ $('options').innerHTML=list.map(x=>option(x)).join('');
+}
+function render(){progress();renderNav();renderStage()}
+let toastTimer;
+function toast(msg){
+ const el=$('notice');($('dialog').open?$('dialog'):document.body).appendChild(el);
+ el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3500);
+}
+const sound=new Audio();sound.preload='none';let playing='',activeBtn=null,pendingSeek=0;
+function rowFor(btn){return btn?.closest('.option')}
+function syncPlayer(){
+ if(!activeBtn)return;
+ const row=rowFor(activeBtn),v=voices[playing],t=sound.currentTime||0,d=Number.isFinite(sound.duration)?sound.duration:v.sec;
+ row.classList.toggle('playing',!sound.paused);
+ activeBtn.innerHTML=icon(sound.paused?'play':'pause',21);
+ activeBtn.setAttribute('aria-label',(sound.paused?'Play':'Pause')+' voice '+playing);
+ row.querySelector('.wave').style.setProperty('--played',100*t/d+'%');
+ row.querySelector('.duration').textContent=stamp(t?Math.ceil(Math.max(0,d-t)):Math.round(v.sec));
+}
+function stop(){
+ sound.pause();
+ if(activeBtn){const row=rowFor(activeBtn);row.classList.remove('playing');activeBtn.innerHTML=icon('play',21);activeBtn.setAttribute('aria-label','Play voice '+playing);row.querySelector('.wave').style.setProperty('--played','0%');row.querySelector('.duration').textContent=stamp(Math.round(voices[playing].sec))}
+ playing='';activeBtn=null;pendingSeek=0;
+}
+function play(btn,fraction=null){
+ const row=rowFor(btn),id=row.dataset.id;
+ if(rowFor(activeBtn)!==row){stop();playing=id;activeBtn=row.querySelector('.player');sound.src=data.audio?.[id]||'audio/'+id+'.mp3';sound.load()}
+ else if(fraction===null&&!sound.paused){sound.pause();return}
+ if(fraction!==null){pendingSeek=fraction;if(sound.readyState>=1){sound.currentTime=sound.duration*fraction;pendingSeek=0}}
+ sound.play().catch(err=>{if(err.name!=='AbortError'&&playing===id){stop();toast('Could not play '+id+'. Try again or open the offline version.')}});
+}
+sound.onloadedmetadata=()=>{if(pendingSeek){sound.currentTime=pendingSeek*sound.duration;pendingSeek=0}syncPlayer()};
+sound.onplaying=sound.onpause=sound.ontimeupdate=syncPlayer;sound.onended=stop;
+function mobile(open){
+ $('nav').classList.toggle('open',open);$('shade').hidden=!open;
+ if(open)$('nav').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+}
+function go(row){
+ stop();if($('dialog').open)$('dialog').close();mobile(false);focus=row;persist();render();
+ $('episodes').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+ document.querySelector('main').scrollTop=0;window.scrollTo(0,0);
+}
+function togglePick(v){
+ if(!allowed(focus,v)||inUse(focus,v))return;
+ const key=focus.key;stop();
+ if(selection[key]===v)delete selection[key];else selection[key]=v;
+ if($('dialog').open)$('dialog').close();
+ persist();render();
+}
+function modal(title,body,foot=''){
+ stop();$('notice').hidden=true;$('dialogTitle').textContent=title;$('dialogBody').innerHTML=body;$('dialogFoot').innerHTML=foot;
+ if(!$('dialog').open)$('dialog').showModal();$('dialogBody').scrollTop=0;
+}
+function library(g){
+ libraryGender=g;
+ const items=[...new Set([...focus.s.options,...pool.M,...pool.F])].filter(v=>g==='all'||v[0]===g);
+ const tabs=[['M','Male'],['F','Female'],['all','All']].map(([k,name])=>'<button data-gender="'+k+'" aria-pressed="'+(g===k)+'">'+name+'</button>').join('');
+ modal('More voices for '+focus.s.name,'<p>Compare archived Mandarin references. The same voice can be used in different episodes.</p><div class="seg">'+tabs+'</div><div class="options">'+items.map(v=>option(v,true)).join('')+'</div>');
+}
+function review(){
+ let html='<p><strong>'+Object.keys(selection).length+' of '+all.length+' picked.</strong> Download your selections and send the JSON file back in chat. You can export a partial cast and import it later.</p>';
+ for(const e of eps){
+  const rows=all.filter(x=>x.e===e&&selection[x.key]);
+  if(!rows.length)continue;
+  html+='<h3>'+e.code+' · '+escapeHTML(e.series)+'</h3>';
+  for(const x of rows){
+   const v=selection[x.key];
+   html+='<div class="checkline"><button data-jump="'+x.key+'">'+escapeHTML(x.s.name)+'</button><b>Voice '+v+'</b><button class="plain" aria-label="Remove '+v+'" data-remove="'+x.key+'">'+icon('clear',18)+'</button></div>';
+  }
+ }
+ if(!Object.keys(selection).length)html+='<div class="empty">No voices picked yet. Play a sample, then choose it to add it here.</div>';
+ modal('Review picks',html,'<button class="plain link" id="loadFile">'+icon('upload')+'Import picks</button><button class="btn primary" id="download" '+(Object.keys(selection).length?'':'disabled')+'>'+icon('download')+'Download JSON</button>');
+}
+function exportPicks(){
+ const picks=all.filter(x=>selection[x.key]).map(({e,s,key})=>({episode:e.code,slot:s.track,track:s.now?'SPEAKER_'+String(s.track).padStart(2,'0'):null,role:s.name,voice:selection[key],provisional:!s.now}));
+ const blob=new Blob([JSON.stringify({format:'mandarin-cast-20261215-v1',picks},null,2)+'\n'],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mandarin-voice-picks.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+$('import').onchange=async evt=>{
+ const file=evt.target.files[0];evt.target.value='';if(!file)return;
+ try{
+  if(file.size>200000)throw Error();
+  const parsed=JSON.parse(await file.text());
+  if(parsed.format!=='mandarin-cast-20261215-v1'||!Array.isArray(parsed.picks)||!parsed.picks.length)throw Error();
+  const next={};
+  for(const p of parsed.picks){
+   const key=p.episode+'-'+p.slot;
+   if(!byKey.has(key)||key in next||p.role!==byKey.get(key).s.name)throw Error();
+   next[key]=p.voice;
+  }
+  const result=validate({...selection,...next});
+  if(Object.keys(next).some(k=>selection[k]&&selection[k]!==next[k])&&!confirm('Replace conflicting picks with the selections from this file?'))return;
+  selection=result;persist();render();review();toast('Imported '+parsed.picks.length+' picks.');
+ }catch{toast('Could not merge this file. Check the version and duplicate voices.')}
+};
+$('search').oninput=renderNav;
+$('dialog').onclose=()=>{stop();$('notice').hidden=true;document.body.appendChild($('notice'))};
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')mobile(false)});
+window.addEventListener('resize',()=>{if(innerWidth>980)mobile(false)});
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');
+ if(!b){if(ev.target===$('shade'))mobile(false);return}
+ const a=b.dataset;
+ if(a.play)return play(b);
+ if(a.seek){const r=b.getBoundingClientRect();return play(b,ev.detail?Math.max(0,Math.min(.995,(ev.clientX-r.left)/r.width)):0)}
+ if(a.pick)return togglePick(a.pick);
+ if(a.gender)return library(a.gender);
+ if(a.jump)return go(byKey.get(a.jump));
+ if(a.remove){delete selection[a.remove];persist();render();review();return}
+ if(a.ep){const matches=all.filter(x=>x.e.code===a.ep);return go(matches.find(x=>!selection[x.key])||matches[0])}
+ if(a.track!==undefined)return go(byKey.get(focus.e.code+'-'+a.track));
+ if(a.filter){filter=a.filter;document.querySelectorAll('[data-filter]').forEach(t=>t.setAttribute('aria-pressed',t===b));renderNav();return}
+ if(b.classList.contains('closeNav'))return mobile(false);
+ switch(b.id){
+  case 'menu':case 'switch':return mobile(true);
+  case 'close':return $('dialog').close();
+  case 'review':return review();
+  case 'download':return exportPicks();
+  case 'loadFile':return $('import').click();
+  case 'library':return library(focus.s.sex);
+  case 'next':{
+   const n=all.indexOf(focus),next=all.slice(n+1).concat(all.slice(0,n+1)).find(x=>!selection[x.key]);
+   if(!next)return review();go(next);if(next===focus&&!selection[next.key]&&all.length-Object.keys(selection).length===1)toast('One speaker still needs a pick.');return;
+  }
+ }
+});
+render();persist();
+</script>
+</body></html>
