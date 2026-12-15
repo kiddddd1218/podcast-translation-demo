@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; connect-src 'self' https://raw.githubusercontent.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>播客对听 · Voice A/B</title>
 <style>
@@ -224,16 +224,17 @@ function sync() {
   draw();
 }
 function warn(msg) { $('info').textContent=msg; $('info').classList.add('warn'); sync() }
-// Load complete short MP3s so switching and seeking work without HTTP ranges.
+// GitHub supports byte ranges. Other hosts and failed streams use complete, verified MP3s.
 const cache = new Map();
+const raw = 'https://raw.githubusercontent.com/kiddddd1218/podcast-translation-demo/35efcd12c4688b46f701644bdb6f648f3d399ffb/v15-wave2-review/voice-ab/';
+const mirror = location.hostname==='raw.githack.com' || location.hostname==='rawcdn.githack.com';
 async function trackURL(track) {
-  const raw = 'https://raw.githubusercontent.com/kiddddd1218/podcast-translation-demo/wave2-review-20261215/v15-wave2-review/voice-ab/';
-  const mirror = location.hostname==='raw.githack.com' || location.hostname==='rawcdn.githack.com';
-  const urls = mirror ? [raw+track.url,track.url] : [track.url];
+  const urls = mirror ? [track.url,raw+track.url] : [track.url];
   for(const url of urls) {
-    const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(),15000);
+    const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(),30000);
     try {
       const r=await fetch(url,{credentials:'omit',signal:ctl.signal});
+      clearTimeout(timer);
       if(!r.ok) continue;
       const bytes=await r.arrayBuffer();
       if(crypto.subtle) {
@@ -270,13 +271,14 @@ function start() {
   const a=audio;
   if(a.ended || ratio()>=1) seek(0);
   $('info').textContent=hint; $('info').classList.remove('warn');
+  a.wantsPlay=true;
   a.play().catch(e=>{
-    if(a===audio && e.name!=='AbortError') warn('播放失败，请再点一次播放或刷新页面。');
+    if(a===audio && !a.loading && e.name!=='AbortError') warn('播放失败，请再点一次播放或刷新页面。');
   });
 }
 function toggle() {
   if(audio.requested){audio.requested=false; $('info').textContent=hint; sync(); return}
-  if(audio.paused || audio.ended) start(); else audio.pause() }
+  if(audio.paused || audio.ended) start(); else {audio.wantsPlay=false; audio.pause()} }
 function switchTo(next, autoplay, f) {
   const old = audio;
   audio = new Audio();
@@ -300,7 +302,20 @@ function switchTo(next, autoplay, f) {
   a.ontimeupdate=()=>{if(a===audio) draw()};
   a.onplay=a.onpause=a.onended=()=>{if(a===audio) sync()};
   a.onerror=()=>{if(a===audio) warn('音频无法解码，请换用支持 MP3 的浏览器。')};
-  attach(a,asset);
+  a.onwaiting=()=>{if(a===audio && !a.paused) $('info').textContent='正在缓冲音频…'};
+  a.onplaying=()=>{if(a===audio){$('info').textContent=hint;$('info').classList.remove('warn')}};
+  if(mirror && !cache.has(asset.sha)){
+    a.onerror=()=>{
+      if(a!==audio) return;
+      a.onerror=()=>{if(a===audio) warn('音频无法解码，请刷新后重试。')};
+      pending=ratio();
+      a.requested=!!a.wantsPlay;
+      a.removeAttribute('src'); a.load();
+      $('info').textContent='正在重新加载音频…';
+      attach(a,asset);
+    };
+    a.src=raw+asset.url;
+  } else attach(a,asset);
   a.defaultPlaybackRate=speed; a.playbackRate=speed;
   sync();
   if(autoplay) start();
