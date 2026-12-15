@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; connect-src 'self' https://raw.githubusercontent.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>播客对听 · Voice A/B</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#1d2928;--muted:#62716e;--rule:#d9ddd5;--bright:#ffac74;--burnt:#a9411e;--card:#fffefa;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:transparent;padding:0;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #4695da;outline-offset:3px}
+button:disabled{cursor:default;opacity:.42}button:active:not(:disabled){transform:translateY(1px)}
+.row{display:flex;align-items:center;gap:12px}.split{justify-content:space-between}.subtle{color:var(--muted);font-size:13px}.mono{font:600 12px/1.45 var(--mono);letter-spacing:.05em}
+.wrap{width:min(1180px,92%);margin:auto}header{border-bottom:1px solid var(--rule)}header>.wrap{height:74px}
+.brand{font-weight:750;font-size:19px;letter-spacing:.045em}.logo{background:var(--ink);width:36px;height:36px;border-radius:11px;padding:6px}
+.enbrand{font-size:11px;letter-spacing:.16em;color:var(--muted);border-left:1px solid var(--rule);padding-left:13px}
+.outline{border:1px solid #c8cfc6;border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;gap:8px}.outline:hover,.clip:hover{background:#eaece5}
+.public{gap:7px;font-size:13px;color:#465d58}.intro{margin:30px 0 25px;flex-wrap:wrap;gap:9px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,2.5vw,36px);line-height:1.35;letter-spacing:-.02em}.intro p{margin-top:6px;color:var(--muted);font-size:14px}
+.switch{font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.switch input{width:16px;height:16px;accent-color:#245348;margin:0}
+main{display:grid;grid-template-columns:minmax(224px,27%) minmax(0,1fr);gap:26px;align-items:start}
+aside{position:sticky;top:18px}.listhead{padding:0 5px 13px;font-size:14px;font-weight:650}#count{font:12px var(--mono);color:var(--muted)}
+#list{display:grid;gap:7px;max-height:calc(100vh - 85px);overflow:auto;padding:4px;scrollbar-width:thin}
+.clip{text-align:left;gap:12px;padding:14px 12px;border:1px solid transparent;border-radius:14px;min-width:0;width:100%;display:flex;align-items:center}
+.clip[aria-current=true]{background:var(--card);border-color:#c8cec3;box-shadow:0 2px 4px #27342607}
+.code{font:650 14px var(--mono);border-radius:12px;display:grid;place-items:center;width:44px;height:46px;flex:none;background:#e4e9df;color:#315e49}
+.clip[aria-current=true] .code{background:var(--ink);color:var(--bright)}.details{min-width:0;flex:1}.details>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.details b{font-size:14px;line-height:1.5}.details small{margin-top:3px;font-size:12px;color:var(--muted)}.marked{font:650 13px var(--mono);color:#a9411e}
+.deck{background:#192b2a;color:#fbfbf5;border-radius:22px;padding:26px 30px 22px;box-shadow:0 7px 22px #2637320c}
+.decktop{color:var(--bright);font-size:13px;gap:9px}.decktop .mono{border:1px solid #916d53;padding:2px 7px;border-radius:6px}
+#label{overflow-wrap:anywhere}.deck h2{font-size:clamp(22px,2.25vw,30px);line-height:1.3;margin:7px 0 20px;overflow-wrap:anywhere}
+.nav{gap:6px}.nav button,.icon{display:grid;place-items:center;width:36px;height:36px;border-radius:50%}.nav button{border:1px solid #ffffff3d}.nav button:hover:not(:disabled),.icon:hover{background:#ffffff1b}
+svg{display:block;flex:none}.sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sources button{border:1px solid #526362;color:#f7fbf6;border-radius:12px;padding:12px 10px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:620}
+.sources button:hover{border-color:var(--bright)}.sources button[aria-pressed=true]{background:var(--bright);color:#242a25;border-color:var(--bright)}
+.sources b{font:700 14px/1 var(--mono);background:#ffffff20;border-radius:6px;display:grid;place-items:center;height:29px;min-width:29px;padding:0 5px}.sources [aria-pressed=true] b{color:var(--bright);background:#26332d}
+.track{height:76px;position:relative;margin:20px 0 3px;--pos:0%}.wave{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;color:#647975}
+.wave i{width:.37%;border-radius:4px;background:currentColor}.played{clip-path:inset(0 calc(100% - var(--pos)) 0 0);color:var(--bright)}
+.playhead{position:absolute;left:var(--pos);inset-block:0;width:2px;background:#ffddbf;pointer-events:none}
+#seek{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}.track:focus-within{outline:2px solid #85adc8;outline-offset:2px}
+.clock{color:#becdc8;font:12px var(--mono);font-variant-numeric:tabular-nums}.transport{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:0}
+.transport .row{gap:15px}.play{background:#f8f5e8;color:#1c2b29;width:54px;height:54px;border-radius:50%;display:grid;place-items:center}.play:hover{background:#ffd1ae}
+.speed{justify-self:end;font:600 13px var(--mono);padding:7px 10px;border:1px solid #ffffff4f;border-radius:9px}
+.footnote{font-size:12px;color:#b9c9c3;text-align:center;margin-top:13px}.warn{color:#ffbd8b}
+.card{margin-top:16px;background:var(--card);border-radius:18px;border:1px solid var(--rule);padding:21px 25px}
+.choice{flex-wrap:wrap;gap:12px}h3{font-size:17px;line-height:1.55}.choices{gap:7px;flex-wrap:wrap}
+.choices button{border:1px solid #ccd3ca;padding:9px 17px;font-size:14px;font-weight:600;border-radius:10px}
+.choices button:hover{border-color:#486b61}.choices button[aria-pressed=true]{background:#245348;border-color:#245348;color:white}
+textarea{resize:vertical;display:block;width:100%;margin:15px 0 8px;padding:10px 13px;border-radius:9px;border:1px solid var(--rule);font-size:14px;background:#f8f8f4;min-height:46px}
+textarea::placeholder{color:#67706d}#save{font-size:12px}.transcript{padding-bottom:10px}.turn{display:grid;grid-template-columns:115px minmax(0,1fr);gap:18px;padding:17px 0;border-top:1px solid #e5e8df;overflow-wrap:anywhere}
+#text{margin-top:15px}.turn b{font-size:14px}.turn .tag{display:block;color:var(--burnt);margin-top:3px}.turn p{font-size:16px;line-height:1.8}
+.turn p[lang=en]{font-size:14px;color:var(--muted);line-height:1.6;margin-top:6px}.hide-en [lang=en],.hide-method .tag{display:none}
+footer{padding:22px 0 34px;text-align:center}kbd{font:12px var(--mono);border:1px solid #ccd3ca;padding:1px 5px;border-radius:4px;background:var(--card)}
+@media(max-width:900px){
+ main{grid-template-columns:1fr;gap:14px}aside{position:static;min-width:0}.listhead{padding-bottom:3px}
+ #list{display:flex;max-height:none;overflow-x:auto;scroll-snap-type:x proximity}.clip{flex:0 0 238px;scroll-snap-align:start;padding:10px}.intro{margin:20px 0 14px}
+ .deck{padding:20px 23px}.clip .code{height:39px;width:39px}.keys{display:none}}
+@media(max-width:600px){
+ .wrap{width:93%}header>.wrap{height:61px}.brand{gap:7px;font-size:17px}.logo{width:31px;height:31px}.public,.enbrand{display:none}
+ .outline{font-size:13px;padding:8px 10px}.intro p{font-size:13px}.intro{margin-top:15px}.deck{padding:17px 14px 15px;border-radius:18px}
+ .deck h2{font-size:21px;margin:6px 0 16px}.sources{gap:6px}.sources button{font-size:13px;flex-direction:column;gap:5px;padding:8px 2px;border-radius:10px}
+ .sources b{min-width:25px;height:25px;font-size:13px}.track{height:62px;margin-top:15px}.wave i:nth-child(even){display:none}.wave i{width:.74%}
+ .transport{margin-top:6px}.transport .row{gap:4px}.play{width:49px;height:49px}.speed{padding:7px}.card{padding:17px 15px}.choices{width:100%}.choices button{flex:1;padding:9px 4px}
+ .turn{display:block;padding:14px 0}.turn .tag{margin:0 0 0 8px;display:inline-block}.hide-method .turn .tag{display:none}.turn p{font-size:15px;margin-top:4px}
+ textarea{font-size:16px}.footnote{margin-top:10px}.nav button{width:32px;height:32px}.decktop{gap:6px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="replay" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h7a11.3 11.3 0 1 1-10 6M12 3 8 7l4 4"/></g></symbol>
+<symbol id="five" viewBox="0 0 32 32"><path d="M18.5 14h-4.3l-.5 3.4c4.7-1.4 6.5 4.7 1.8 4.7-1.1 0-2-.5-2.5-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+</defs></svg>
+<header><div class="wrap row split">
+ <div class="row brand"><svg viewBox="0 0 28 28" class="logo" aria-hidden="true"><path d="M3 12v4M8.5 7v14M14 3v22M19.5 9v10M25 12v4" stroke="#ffac74" stroke-width="2.8" stroke-linecap="round"/></svg>播客对听<span class="mono enbrand">VOICE A/B</span></div>
+ <div class="row">
+  <span class="public row"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>公开试听 · PUBLIC</span>
+  <button id="export" class="outline row"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>导出偏好</button>
+ </div>
+</div></header>
+<div class="wrap">
+ <div class="intro row split">
+  <div><h1>哪一版听起来更自然？</h1><p>公开试听 · EN 为节目英文原声。A 和 B 使用相同译文，均为 AI 合成中文配音。</p></div>
+  <label class="switch"><input type="checkbox" id="blind">隐藏合成方式</label>
+ </div>
+ <main>
+  <aside><div class="row split listhead">试听片段 <span id="count"></span></div>
+   <nav id="list" aria-label="选择试听片段"></nav>
+  </aside>
+  <div>
+   <section class="deck" aria-labelledby="title">
+    <div class="row split">
+     <div class="row decktop"><span id="code" class="mono"></span><span id="label"></span></div>
+     <div class="row nav"><button id="prev" aria-label="上一片段"><svg width="18" height="18"><use href="#back"/></svg></button>
+      <button id="next" aria-label="下一片段"><svg width="18" height="18" style="transform:rotate(180deg)"><use href="#back"/></svg></button></div>
+    </div>
+    <h2 id="title"></h2>
+    <div class="sources" role="group" aria-label="切换试听版本">
+     <button id="en"><b>EN</b><span>英文原声</span></button>
+     <button id="mixed"><b>A</b><span>混合音色</span></button>
+     <button id="zero"><b>B</b><span>零样本配音</span></button>
+    </div>
+    <div class="track" id="track">
+     <div id="wave" class="wave" aria-hidden="true"></div><div id="played" class="wave played" aria-hidden="true"></div><div class="playhead"></div>
+     <input type="range" min="0" max="10000" step="1" value="0" id="seek" aria-label="播放进度">
+    </div>
+    <div class="row split clock"><span id="now">0:00</span><span id="length">0:00</span></div>
+    <div class="transport">
+     <button class="icon" id="restart" aria-label="从头播放" title="从头播放"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M5 5h2v14H5zm13 0L8.5 12 18 19z"/></svg></button>
+     <div class="row">
+      <button class="icon" id="rew" aria-label="后退 5 秒"><svg width="31" height="31"><use href="#replay"/><use href="#five"/></svg></button>
+      <button class="play" id="play" aria-label="播放"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path id="glyph" d="M6 3v18l15-9z"/></svg></button>
+      <button class="icon" id="fwd" aria-label="前进 5 秒"><svg width="31" height="31"><use href="#replay" transform="translate(31 0) scale(-1 1)"/><use href="#five"/></svg></button>
+     </div>
+     <button class="speed" id="speed" aria-label="切换播放速度" title="切换播放速度">1×</button>
+    </div>
+    <p class="footnote" id="info" role="status"></p>
+   </section>
+   <section class="card">
+    <div class="row split choice"><h3>你更喜欢哪一版？</h3>
+     <div class="row choices" role="group" aria-label="本片段偏好">
+      <button id="voteA">喜欢 A</button><button id="voteB">喜欢 B</button><button id="tie">差不多</button>
+     </div>
+    </div>
+    <textarea id="note" rows="1" maxlength="1500" aria-label="本片段听感备注" placeholder="记下听感，例如语气、停顿、音色是否稳定…"></textarea>
+    <div class="subtle" id="save" role="status"></div>
+   </section>
+   <section class="card transcript"><div class="row split"><h3>对照台词</h3><label class="switch"><input id="english" type="checkbox" checked>显示英文</label></div><div id="text"></div></section>
+   <footer class="subtle"><span class="keys"><kbd>空格</kbd> 播放 / 暂停　 <kbd>E</kbd> 英文　 <kbd>A</kbd> <kbd>B</kbd> 切换版本　 · 　</span>偏好与备注仅保存在当前浏览器，可导出为 JSON 文件。</footer>
+  </div>
+ </main>
+</div>
+<script type="application/json" id="data">{"clips":[{"code":"S7","title":"P1 with Matt and Tommy","label":"当爸爸以后，开车变了吗？","turns":[{"speaker":"Matt","en":"nice to receive something like that it really is we were actually going to ask this question a bit later but i think it's a good segue what is your favorite thing about being a dad?","zh":"收到这样的礼物确实特别暖心。正好问问你，当爸爸最让你开心的是什么？"},{"speaker":"Max Verstappen","en":"honestly just seeing her grow and her calling my name um yeah every week that i come back home she's learning new things and yeah just seeing her evolve as a human being you know like just growing and yeah in one way you don't want her to grow you want","zh":"说实话，就是看着她一天天长大，还有她喊我名字的时候。真的，每周我回到家，她都在学新东西。你就这么看着她，一点点变成一个真正的小人儿，那种感觉特别奇妙。一方面吧，你其实不想让她长大，想让她就一直这样。"},{"speaker":"Max Verstappen","en":"her to stay like that but yeah i also want to see how she how","zh":"可另一方面，你又特别想知道，她以后会变成什么样。"},{"speaker":"Tommy","en":"she grows up so yeah it's really nice has it changed anything to your driving so i've got a young daughter as well and i think she's like when you have a kid it completely changes your whole perception of life and like what's important in life has that changed anything for you in terms of your racing or not","zh":"那当了爸爸之后，有没有影响到你开车啊？我自己也有个小女儿，我觉得有了孩子之后，你对整个人生的看法都会变，什么才是最重要的，完全不一样了。那对你来说，赛车这方面有没有什么变化？"},{"speaker":"Max Verstappen","en":"once i put my helmet like once i put my helmet on and i'm i'm at the track and i'm racing like i know what is dangerous or not and sometimes it's also not in your own control right but i know what i can do or not and it's not like when i'm going","zh":"说实话，只要我把头盔一戴，人到了赛道上，开始跑起来，我心里就特别清楚，什么动作危险，什么动作没事。当然，有些情况也不是你自己能完全控制的，对吧。但我很清楚自己能做什么、不能做什么，不会说一上车就乱来。"}],"en":0,"mixed":1,"zero":2},{"code":"C8","title":"Normal Gossip","label":"双视角小说里，谁知道谁的秘密？","turns":[{"speaker":"Kelsey McKinney","en":"So how does that like play out particularly in your process? Do you have to think about, like, who knows what about other people?","zh":"那这在你写书的时候具体是怎么体现的？你是不是得琢磨，每个人物都知道别人多少事儿？"},{"speaker":"Jasmine Guillory","en":"I do actually always have to think about that because partly because, like, most of my books I'm telling from two points of view, right, from both sides. And so I kind of have to think about, like, what does each person know about each other? Yeah.","zh":"说真的，我确实得一直琢磨这个。因为我大部分书都是双视角写的，对吧，两边都写。所以我就得想清楚，每个人对对方到底了解多少。对。"}],"en":3,"mixed":4,"zero":5},{"code":"S5","title":"Stick to Football","label":"和梅西交手是什么感受？","turns":[{"speaker":"Panel B","en":"I think most of us here think he's one of the best players we've ever seen. Maybe the best. I mean, has he gone up in your estimation, you know, watching him in the flesh, seeing him day in, day out?","zh":"我觉得咱们在座的大多数人都觉得，梅西是我们见过的最强球员之一，甚至可能就是最强的那个。那我想问，你亲眼看着他训练、天天跟他待在一块儿之后，对他在你心里的评价有没有又往上提了一档？"},{"speaker":"David Beckham","en":"I mean, I played against him, obviously, for PSG and I played against him for Real Madrid at Barcelona and obviously he was unbelievable then but it's not until you physically see him and you're sat there and you're watching him and every move that he does he never gives the ball away he's unbelievable for the young kids he's great with the young kids and watching","zh":"我当年在巴黎圣日耳曼跟他交过手，更早的时候在皇马也跟巴萨的他碰过。那时候他当然已经强得离谱了。可问题是，你真到了现场，坐在那儿盯着他看，才会发现他每一个动作、每一次处理球，几乎从来不丢球权。而且他对年轻球员特别好，带着小将们练，真的没话说。"}],"en":6,"mixed":7,"zero":8},{"code":"C1","title":"Conan O'Brien Needs A Friend","label":"谁才该演漫威英雄？","turns":[{"speaker":"Conan O’Brien","en":"And I was always pushing you and shoving you a lot.","zh":"我还老对你推推搡搡的。"},{"speaker":"Paul Rudd","en":"Yeah, hard. Were you jealous?","zh":"对，下手还挺重。你是不是嫉妒我啊？"},{"speaker":"Conan O’Brien","en":"I remember thinking, I'm the one that's going to be the Marvel superhero.","zh":"我记得我当时心想：“要演漫威超级英雄的人明明是我啊！”"},{"speaker":"Conan O’Brien","en":"Remember? And I was just always, and then you'd pull it off. And I was jealous for a long time.","zh":"记得吧？我那时候老跟你较劲，结果你还真把这事儿给办成了。说真的，我嫉妒了好长一段时间。"}],"en":9,"mixed":10,"zero":11},{"code":"T6","title":"Latent Space","label":"门把手也要跑本地 AI？","turns":[{"speaker":"Marc · A","en":"You just need like a, a, a smart local model. There's also performance issues where you want to, you know, you want, you know, you're going to want your doorknob to have an AI model in it, you know, to be able to, you know, do, you know, to be able to do access control. Obviously like everything with a chip is going to have an AI model in it. And a lot of those are going to be local.","zh":"你只需要一个够聪明的本地模型就够了。还有性能上的考量，你想啊，你肯定希望门把手里头也能塞个AI模型，对吧？这样它就能做门禁控制了。说白了，以后凡是带芯片的东西，里头都会有个AI模型，而且很多都会跑在本地。"}],"en":12,"mixed":13,"zero":14},{"code":"B8","title":"Invest Like the Best","label":"公司之后，下一种组织会是什么？","turns":[{"speaker":"Host","en":"What's the next corporation? Yeah. What's the next? Seems like a ridiculous question, but the corporation was so incredibly important. It was an invention.","zh":"下一个公司形态会是什么？对，下一个会是什么？这问题听着挺不着边际的，但公司这个玩意儿，当年可是个了不得的发明，重要到不行。"},{"speaker":"Patrick Collison","en":"I think it's a really good question and maybe it seems too grandiose or something to spend too much time thinking about that, but I think it's a very question.","zh":"这问题问得真好。可能听着有点太大了，好像不值得花那么多时间去琢磨，但我觉得这恰恰是个特别关键的问题。"}],"en":15,"mixed":16,"zero":17},{"code":"B5","title":"Founders","label":"骑着骡子踏遍洪都拉斯的香蕉大王","turns":[{"speaker":"Narrator","en":"He worked like a dog and defied the most powerful people in the country. By 1905, he owned steamships that crossed the Gulf of Mexico, heading south empty and returning with bananas. He had traveled the width of Honduras on a mule because he wanted to know the terrain, get his hands in the black soil.","zh":"他干活儿是真拼命，连这个国家最有权势的人他都敢对着干。到了1905年，他已经有了自己的蒸汽船队，横穿墨西哥湾，往南去的时候是空船，回来的时候满载香蕉。他还骑着一头骡子，横穿了整个洪都拉斯，就因为他想亲自摸清地形，亲手把土抓起来看看。"}],"en":18,"mixed":19,"zero":20},{"code":"B3","title":"The Diary Of A CEO","label":"人工智能能替代人与人的联系吗？","turns":[{"speaker":"Host","en":"I'm actually genuinely curious. Do you think it could take the place of human connection?","zh":"我真的挺好奇的，你觉得，人工智能能取代人与人之间的交流吗？"},{"speaker":"Mo Gawdat","en":"For some of us, yes. For some of us, they will prefer that to human connection.","zh":"对一部分人来说，能。有些人甚至宁愿跟它聊，也不愿意跟真人聊。"},{"speaker":"Host","en":"Is that sad in any way? I mean, is it just sad because it feels sad?","zh":"这是不是有点可悲啊？还是说，只是咱们自己觉得可悲？"},{"speaker":"Mo Gawdat","en":"Look at where we are, Steven. We are in the city of London. We've replaced nature with the walls and the tubes and the undergrounds and the overgrounds and the cars and the noise of London. And we now think of this as natural.","zh":"史蒂文，你看看咱们现在在哪儿。咱们就在伦敦市中心。原本的大自然，被一堵堵墙、地下和地上的轨道交通，还有满街的车和噪音给取代了。可咱们现在却觉得，这一切再自然不过了。"}],"en":21,"mixed":22,"zero":23},{"code":"T4","title":"Lenny's Podcast","label":"功能再多，和客户有什么关系？","turns":[{"speaker":"April Dunford","en":"And then what we do is we go down that list of features and we say, so what?","zh":"接着，我们就拿着这张功能清单，一条一条地问：那又怎么样呢？"},{"speaker":"April Dunford","en":"So, you know, you got advanced AI, whatever the heck the thing is. So what? Why does anybody care?","zh":"比方说，你用了特别先进的人工智能，或者别的什么技术。那又怎么样？客户为什么要在乎呢？"},{"speaker":"April Dunford","en":"And the answer to that, so what is your value? And because it came from this differentiated feature, it's generally value that the other guys can't deliver because they don't have the capabilities that underpin it.","zh":"你要是能答上这个问题，就说清楚了你能给客户带来什么价值。而且，这个价值来自你独有的功能。别人没这两下子，自然也就给不了客户同样的东西。"}],"en":24,"mixed":25,"zero":26},{"code":"T5","title":"Waveform: The MKBHD Podcast","label":"现在买，算不算买彩票？","turns":[{"speaker":"Host A","en":"I stand by all my thoughts on the device itself.","zh":"我对这款设备本身的看法，一点儿也没变。"},{"speaker":"Host A","en":"Mostly, the promise of what it could be in three years of updates is something beautiful and crazy and super helpful.","zh":"我一直觉得，要是真能像他们说的那样，再更新个三年，这东西可能会特别棒，特别有用，"},{"speaker":"Host A","en":"And wild. If they are able to get there, awesome. But buying it today is just taking a lottery ticket towards maybe that future.","zh":"甚至超乎想象。他们要是真能做到，那当然太好了。可你现在掏钱买它，就跟买彩票一样，赌的是有一天它真能变成那样。"}],"en":27,"mixed":28,"zero":29},{"code":"T1","title":"Dwarkesh Podcast","label":"怎么衡量人工智能的进步？","turns":[{"speaker":"Host","en":"How do you think about what is the relevant y -axis here? How should we think about how AI is making progress?","zh":"那你觉得，这张图的纵轴应该放什么？咱们到底该怎么衡量人工智能的进步？"},{"speaker":"Andrej Karpathy","en":"So I guess I have two answers to that. Number one, I'm almost tempted to reject the question entirely because, again, I see this as an extension of computing.","zh":"我有两个想法。首先，我差点就想说，这个问题本身就不成立。因为在我看来，人工智能就是计算技术的延伸。"},{"speaker":"Andrej Karpathy","en":"Have we talked about how to chart progress in computing or how do you chart progress in computing since 1970s or whatever? What is the x -axis?","zh":"咱们以前讨论过，怎么把计算技术的进步画成一张图吗？比如说，从上世纪七十年代算起，你打算怎么画？横轴又该放什么呢？"}],"en":30,"mixed":31,"zero":32}],"files":[{"peaks":[88,47,58,42,44,14,73,67,85,76,68,75,60,64,69,80,83,72,78,62,63,54,10,8,13,64,60,67,79,25,6,4,70,80,63,30,4,80,44,53,69,59,32,84,82,81,88,89,51,7,58,55,63,44,7,85,81,82,87,78,77,67,57,87,87,40,68,44,85,84,80,61,66,35,44,41,8,8,34,49,48,65,30,30,43,48,41,44,36,56,21,70,63,65,70,59,64,62,77,69,69,52,66,65,36,47,7,64,80,60,56,62,45,44,50,62,38,35,52,60,45,77,65,55,45,44,49,66,58,52,75,89,90,96,88,65,87,67,56,77,62,85,52,62,63,82,87,53,48,64,52,58,49,42,51,62,58,14,10,71,88,54,68,43,38,38,65,47],"seconds":56.256,"sha":"d23b361f4b28e665e6ee78194f7ea553a224ed78757876c4e97b5d9ac1dd3906","url":"audio/S7-en.mp3"},{"peaks":[85,82,74,86,90,75,44,1,87,74,2,79,91,89,79,66,36,76,93,77,85,85,62,87,44,91,95,87,81,62,87,91,90,79,67,88,86,67,55,1,88,90,79,67,69,77,76,74,62,52,85,88,88,51,59,74,77,80,70,77,72,83,65,85,62,71,80,80,54,3,83,83,92,68,92,89,87,96,72,74,67,10,73,76,78,53,9,3,88,87,71,37,3,83,83,64,81,75,60,67,66,62,27,70,70,74,79,70,69,57,32,85,58,82,73,6,88,84,50,71,70,9,92,82,93,96,89,88,55,94,95,84,78,46,74,82,82,41,72,91,77,84,88,46,3,81,71,76,79,65,64,78,79,51,73,90,72,50,82,91,90,70,25,77,86,77,76,65],"seconds":71.592,"sha":"747c8c76d5f15dae06322971eb0502629675444daa8d179e8045f640050fdeb9","url":"audio/S7-mixed.mp3"},{"peaks":[61,61,60,60,61,56,45,71,60,68,66,72,68,68,62,59,10,86,93,84,91,92,66,90,82,90,84,59,67,10,82,86,87,90,71,50,55,81,88,90,89,65,70,77,56,78,76,53,76,81,65,61,61,79,90,90,72,84,69,68,64,81,75,67,21,81,84,66,55,89,25,88,85,74,87,63,60,64,73,76,79,74,66,77,65,73,7,74,73,77,78,64,70,81,78,76,78,75,72,73,70,66,17,71,67,84,69,77,60,71,6,66,72,71,76,78,71,58,60,13,84,87,5,94,88,86,55,95,95,95,36,80,70,52,67,81,81,48,15,80,71,54,55,61,39,8,96,55,84,85,87,83,65,79,74,41,59,78,75,78,62,81,83,67,86,89,88,62],"seconds":73.248,"sha":"a7ee82720b485962284a524b5910cb5dca684e5dda53af86f07100b18d8ddff0","url":"audio/S7-zero.mp3"},{"peaks":[60,83,80,67,74,63,56,10,2,6,63,72,84,59,17,68,55,59,51,51,64,96,87,64,35,54,66,93,68,72,67,94,72,51,27,2,2,1,15,67,66,68,67,69,74,69,82,88,82,56,46,59,35,1,58,9,6,8,16,90,88,63,61,86,85,42,84,79,87,80,53,59,82,73,56,36,61,87,55,30,7,4,2,88,81,42,23,12,2,42,75,43,92,62,80,55,81,49,47,85,73,76,50,74,21,41,48,51,46,41,36,63,39,37,53,51,86,64,82,80,64,50,3,81,73,74,53,1,87,66,76,75,63,44,84,71,60,11,5,76,78,75,82,49,55,87,71,42,34,3,1,41,84,61,47,85,81,58,53,65,53,93,87,29,52,82,72,65],"seconds":25.992,"sha":"54bdcd82ff2725f4831031d44f45a28f5d52e458c8d803b1c725c775cb83fe28","url":"audio/C8-en.mp3"},{"peaks":[33,62,61,46,59,70,49,49,50,61,52,83,75,61,55,75,52,4,9,45,59,43,52,78,58,49,50,72,71,74,34,3,4,4,3,33,41,49,46,55,68,36,66,57,66,57,28,59,61,70,54,52,51,21,74,42,55,72,43,64,47,61,59,34,61,50,0,0,43,71,65,65,81,41,52,21,70,77,46,58,60,57,35,77,73,46,46,57,36,52,43,44,24,21,3,4,26,72,78,84,84,96,95,58,64,63,50,52,55,67,52,77,67,62,45,45,44,36,38,27,37,56,66,75,64,62,51,51,74,78,40,40,18,6,4,6,5,73,70,56,51,53,58,48,43,53,55,50,40,42,59,57,62,38,65,68,56,67,47,37,55,51,46,28,53,51,56,15],"seconds":21.504,"sha":"7415107397162e8968a2dba27dc7183b4278798220fe8c74ae70adbd7e533940","url":"audio/C8-mixed.mp3"},{"peaks":[39,85,45,76,81,85,93,68,71,83,80,29,69,90,62,76,31,91,63,81,86,63,58,86,95,68,81,40,56,80,84,49,39,9,64,79,77,84,78,62,58,58,64,53,13,42,74,74,76,56,50,73,67,40,88,57,56,52,63,82,60,16,85,72,24,0,0,54,67,78,89,82,76,40,65,61,63,86,48,40,48,51,34,58,89,81,76,70,63,63,74,66,77,85,85,84,96,51,70,38,56,76,66,70,92,39,48,73,77,29,38,45,72,83,78,70,81,84,77,73,31,51,11,4,2,84,86,73,72,73,51,83,36,44,49,44,49,60,71,74,63,68,74,43,76,72,95,87,43,91,80,32,31,11,79,87,84,61,52,74,93,72,76,70,48,87,87,25],"seconds":21.792,"sha":"5d3e3bb14b6cd6c17494231650ec73b540376ed44c9b723e354a585aeebbd0f9","url":"audio/C8-zero.mp3"},{"peaks":[58,42,90,91,69,72,81,68,67,51,31,32,62,71,73,69,70,69,48,52,80,58,73,79,30,68,65,79,90,57,80,61,67,54,56,76,85,50,70,61,75,40,67,68,75,74,75,31,72,82,91,89,69,73,38,70,47,82,44,64,61,67,64,69,55,67,59,75,71,59,28,48,67,73,64,66,82,56,77,66,48,72,45,59,87,38,45,66,58,54,37,66,49,20,74,38,87,78,66,65,39,66,42,41,16,48,53,35,30,84,42,52,41,88,28,42,47,71,60,76,68,58,76,76,52,71,67,68,71,76,80,70,67,66,15,16,9,91,95,90,42,94,87,72,65,72,68,72,76,73,60,77,55,52,51,43,61,90,45,57,41,40,23,49,41,69,96,76],"seconds":28.608,"sha":"547f1abf6a824c0fe31ca60d1e1a728fb46f376ac70b6a3e35b9bcbd41af5958","url":"audio/S5-en.mp3"},{"peaks":[63,53,61,54,60,67,83,63,68,73,55,40,4,81,61,67,78,78,87,77,89,50,71,49,39,5,4,86,87,80,78,71,63,70,41,3,86,82,78,48,40,76,69,77,75,72,65,60,68,74,80,61,74,39,3,74,74,6,85,87,65,60,56,71,82,79,86,94,84,91,46,4,74,83,73,83,70,67,68,64,77,75,18,2,31,93,68,77,48,53,91,89,82,96,91,81,82,40,2,2,68,78,77,91,94,71,66,77,63,49,3,77,91,72,23,20,76,90,74,23,5,81,72,60,84,83,2,1,67,90,71,91,85,89,78,42,55,86,85,74,3,83,61,87,96,88,56,38,1,1,71,53,88,70,71,71,67,88,28,2,83,51,90,70,7,90,63,52],"seconds":44.328,"sha":"a44e9ef26ac464d7a7a427746b72951456339b8bc4fa45474a55f20d22dc2677","url":"audio/S5-mixed.mp3"},{"peaks":[78,87,84,85,86,72,76,93,73,64,64,88,54,85,71,6,50,64,46,65,47,74,61,50,75,59,64,61,55,74,80,58,72,74,64,56,70,38,3,72,90,33,9,6,52,54,75,86,78,61,63,70,70,65,94,85,93,91,37,7,80,90,59,64,45,92,73,84,78,81,81,5,60,63,54,65,74,74,63,76,73,69,63,84,81,65,11,12,80,89,73,83,79,71,82,72,94,94,77,90,58,58,8,26,81,88,89,84,54,76,65,54,40,70,95,68,78,60,83,96,64,69,14,14,87,87,68,83,85,39,80,94,66,81,73,80,84,86,14,72,64,71,66,54,89,81,86,81,68,49,71,84,86,67,69,63,71,73,63,83,73,82,66,70,84,77,96,62],"seconds":44.328,"sha":"e7d822fdcb0ecb54225bb5eceb436f141d147ee31db068114e74eed15f9dda89","url":"audio/S5-zero.mp3"},{"peaks":[1,37,73,85,81,64,57,10,69,94,61,13,73,64,56,60,59,54,13,82,77,78,61,53,53,94,90,62,49,74,63,34,43,73,96,76,79,73,50,48,75,80,54,54,49,48,45,37,3,66,74,49,66,75,37,72,49,47,47,52,59,60,70,69,77,77,73,65,11,63,60,65,65,63,69,68,49,6,59,28,70,67,64,77,80,44,9,4,14,29,45,70,66,70,68,62,52,72,75,70,67,52,48,57,57,46,31,7,18,51,58,43,59,59,63,59,8,38,12,76,71,66,40,43,58,54,59,57,75,68,67,60,51,58,55,68,29,60,77,69,83,85,54,8,43,18,72,67,78,40,54,60,92,82,65,39,59,74,63,59,46,84,78,81,56,72,74,72],"seconds":15.456,"sha":"7a9e840f8414687b226481d8a6887ef55980357d2db794e5a3f082214892d034","url":"audio/C1-en.mp3"},{"peaks":[29,36,59,68,64,65,63,50,44,61,64,64,62,51,49,47,24,20,9,0,3,92,89,7,3,2,5,96,93,69,87,44,75,85,4,2,2,1,2,75,86,85,78,66,69,71,55,44,16,0,0,48,51,47,51,54,50,49,50,43,45,55,45,27,4,3,2,49,55,55,44,52,54,46,59,24,52,54,51,51,52,49,50,53,46,42,48,48,52,59,67,51,38,31,35,8,0,4,56,60,62,42,6,3,2,2,51,55,59,66,61,68,52,50,52,50,45,38,3,3,3,3,2,6,50,50,49,46,49,61,72,67,61,59,58,63,65,47,47,48,7,3,2,2,9,7,54,61,56,47,6,3,4,53,52,69,66,63,70,71,59,59,60,64,52,41,40,30],"seconds":21.48,"sha":"87887cb68416eabe7e965169ec2fcb54566f9c9678eed10236e831653dd00439","url":"audio/C1-mixed.mp3"},{"peaks":[66,57,68,89,62,55,61,23,59,55,64,56,94,47,96,75,50,44,2,0,14,17,86,69,13,1,0,3,90,77,77,64,40,80,42,0,0,0,0,70,84,81,43,81,82,83,36,42,40,0,0,70,30,82,84,80,71,79,51,58,64,60,46,32,3,3,36,86,79,66,71,82,72,77,37,80,83,43,45,61,51,48,62,54,40,69,62,67,42,80,59,61,49,87,81,6,0,58,71,82,72,25,2,0,0,23,65,78,85,87,86,68,68,57,79,87,47,55,33,5,1,0,1,84,87,81,80,86,89,93,90,65,87,73,60,89,43,27,44,48,3,1,0,0,0,15,85,86,89,63,4,1,0,72,70,70,85,86,91,94,80,86,87,92,57,49,58,27],"seconds":21.48,"sha":"cf4e6203fca8e0c8be71d57e64520a55644459ec7a32c1b0002810725191a1e3","url":"audio/C1-zero.mp3"},{"peaks":[24,38,68,63,80,72,85,24,45,67,24,47,60,82,87,76,20,66,59,89,75,81,86,92,89,88,3,3,3,2,91,69,72,73,72,95,94,83,85,44,78,61,13,9,79,68,71,58,75,69,88,38,60,41,47,70,52,86,90,73,85,31,50,68,42,92,96,92,92,72,93,87,71,54,65,87,58,63,88,78,73,83,91,53,3,4,3,2,26,79,75,68,71,70,71,60,63,51,62,53,60,37,38,74,58,62,61,49,59,86,47,64,44,44,61,58,40,31,71,62,44,57,30,90,86,50,40,59,38,89,33,80,9,84,82,79,74,87,68,24,69,39,37,46,47,50,39,61,59,34,49,45,54,32,25,45,30,48,61,76,53,62,73,79,43,76,75,68],"seconds":16.44,"sha":"296c3ddc184a06cbebe1c04085770e0a44961450d7d772ba134ff4503c95b119","url":"audio/T6-en.mp3"},{"peaks":[65,69,55,80,82,65,84,85,74,89,83,77,77,55,54,66,54,59,59,82,24,11,3,0,0,65,94,89,92,92,80,96,88,79,31,42,23,2,0,0,0,59,92,89,70,55,9,0,1,0,0,68,64,66,73,64,66,65,64,78,56,62,63,42,41,4,52,67,83,79,60,76,84,71,69,47,50,0,0,0,91,81,8,0,0,0,0,0,72,85,77,27,75,65,57,73,79,64,77,80,86,51,28,3,3,6,21,91,64,41,41,14,3,0,1,84,83,92,93,87,82,91,76,84,81,67,55,53,31,11,3,0,0,41,71,77,93,92,91,72,71,90,93,90,47,36,26,3,0,0,1,0,0,86,92,94,74,47,89,93,93,94,62,86,65,24,72,47],"seconds":21.528,"sha":"39a77b0290a88346a0c58314a0dc20066dd53344ef9ed01b33946828f3a765c6","url":"audio/T6-mixed.mp3"},{"peaks":[11,75,49,76,15,89,89,58,77,96,88,90,81,71,70,76,76,52,65,76,71,62,50,61,65,78,49,10,6,13,13,11,7,94,82,72,62,72,70,70,87,64,55,77,64,65,63,30,70,80,75,76,73,71,68,63,67,77,87,74,71,88,80,81,75,58,85,74,57,69,83,81,73,66,66,79,70,66,42,37,25,9,11,11,9,9,84,81,56,77,74,75,86,73,77,70,70,83,56,64,72,60,72,61,49,37,5,2,3,3,22,86,82,73,77,26,35,38,85,64,75,70,75,46,74,57,61,67,73,64,73,61,73,69,50,68,75,83,80,81,74,66,64,70,75,69,71,36,36,32,87,81,89,35,77,88,88,88,94,28,72,91,85,77,42,85,71,22],"seconds":18.384,"sha":"6ec90e6a15b04f645355aac76df3b6469ec4e0a90d669fc1873e03752effc832","url":"audio/T6-zero.mp3"},{"peaks":[0,58,96,89,86,76,42,68,82,66,88,67,76,51,16,23,67,78,67,84,90,7,69,76,19,2,3,16,27,69,61,67,69,76,68,70,41,85,77,42,39,91,18,80,87,91,81,67,15,63,76,39,2,7,24,74,66,49,32,88,61,65,41,83,85,25,4,95,93,68,58,74,20,58,3,0,79,70,59,74,62,61,61,30,2,0,76,65,25,5,90,79,9,62,73,68,10,30,78,65,58,8,70,66,56,11,67,73,52,17,91,93,79,60,60,67,65,17,38,32,64,88,13,84,77,63,45,23,14,86,81,60,37,20,61,68,85,75,4,13,93,73,53,63,60,61,88,86,57,84,75,16,86,59,77,69,27,3,8,71,88,68,67,28,90,47,8,68],"seconds":14.088,"sha":"f8a3e5134cea8d5ce9a54277abcf34e743a86094c79ef43fe9fb013c26fb4842","url":"audio/B8-en.mp3"},{"peaks":[4,47,64,55,59,60,50,61,45,74,71,62,51,47,43,47,8,3,3,75,76,26,4,3,3,6,79,69,71,65,46,37,44,19,3,3,15,73,79,41,53,29,51,62,36,45,60,58,54,50,31,5,3,2,62,55,64,60,61,65,47,51,35,4,3,3,65,57,53,51,58,60,49,55,54,52,47,34,13,3,3,3,74,75,72,73,64,33,16,0,2,58,65,57,68,78,62,92,89,60,53,19,5,3,2,2,52,54,58,61,71,65,66,42,81,96,90,58,17,2,3,2,4,58,60,57,55,54,66,70,65,52,56,49,56,59,40,59,69,18,3,3,3,2,79,65,55,67,72,64,5,2,52,33,86,67,72,60,51,76,65,68,86,68,51,57,31,31],"seconds":23.568,"sha":"6159809b5208fe4138f9f91419b4ac1ba53865ea727035c25ef13f5573d2f98b","url":"audio/B8-mixed.mp3"},{"peaks":[5,87,89,58,80,74,50,63,41,14,66,94,79,71,46,48,32,0,0,0,92,78,7,0,0,0,6,89,76,64,72,47,48,27,0,0,0,0,0,81,92,70,54,69,62,39,52,80,70,65,56,48,32,0,0,0,0,1,87,83,63,71,67,80,66,73,57,0,0,11,82,70,55,65,75,72,69,62,86,88,66,27,0,0,0,90,81,88,92,68,33,1,0,15,83,87,54,67,84,71,71,66,72,26,8,1,3,3,76,85,71,78,73,84,76,73,28,84,87,73,50,33,3,13,88,81,71,77,33,81,90,96,70,65,89,36,67,81,75,57,61,84,85,1,0,88,91,69,80,92,87,56,88,56,87,66,88,52,73,89,89,74,84,73,88,50,56,44],"seconds":23.712,"sha":"3a4e62690ccd4c106fb675280262e806bebb8e810413edda1dbdbdf940cfc55c","url":"audio/B8-zero.mp3"},{"peaks":[4,3,84,86,51,71,74,62,61,69,88,85,24,50,76,60,88,78,57,63,45,89,89,66,60,40,35,61,32,44,76,58,21,13,2,2,2,5,88,49,70,52,52,57,56,86,83,56,45,60,49,8,53,52,32,41,11,55,54,86,87,28,67,88,67,75,69,40,71,57,4,3,74,74,53,74,96,45,68,70,31,32,16,2,63,71,73,61,64,46,64,62,69,60,35,4,4,4,2,2,3,2,57,64,53,39,86,87,67,68,56,79,64,56,33,81,63,71,77,79,58,9,63,70,45,54,71,18,2,2,2,3,50,85,72,54,85,63,48,67,77,71,42,64,61,42,30,3,3,69,74,38,42,47,41,40,14,13,43,64,54,91,92,14,4,6,70,58],"seconds":19.584,"sha":"f109587808ea4a3707f748b0476cb6b899913ad40a1b70b8d3570b6e8d710bd6","url":"audio/B5-en.mp3"},{"peaks":[63,78,72,73,74,53,71,56,67,58,3,0,64,70,67,60,77,75,65,60,25,81,82,81,58,36,24,90,74,86,89,49,53,0,0,0,1,96,93,62,81,59,77,45,39,36,1,95,87,92,92,66,89,91,47,95,92,77,68,75,93,0,15,94,89,94,75,63,45,64,79,24,0,0,1,88,81,75,78,67,70,76,42,5,53,46,81,58,43,0,0,2,90,92,86,74,89,85,0,89,84,89,78,83,82,89,3,3,94,65,70,60,88,63,75,85,75,89,37,1,7,27,91,90,90,93,92,41,90,69,72,76,67,50,37,0,4,7,82,90,89,87,77,74,7,84,76,73,76,72,68,67,48,22,5,8,89,75,90,90,44,63,90,61,79,95,90,38],"seconds":24.48,"sha":"fe764aab5b5b74fe48ec316769445bdd9dad5334c4238a2e9be0be9134c243ac","url":"audio/B5-mixed.mp3"},{"peaks":[26,95,87,55,78,65,35,83,57,50,54,35,12,4,67,78,82,76,63,74,90,3,60,73,52,16,72,48,74,64,38,4,91,90,75,34,72,49,61,3,2,4,6,88,79,49,70,62,45,32,40,14,7,96,77,55,80,71,38,76,50,65,77,62,54,60,77,33,5,40,80,76,83,74,60,68,81,84,4,6,81,89,71,58,54,78,49,69,65,51,58,79,81,54,4,7,81,85,83,57,73,64,23,86,22,85,80,60,82,47,3,86,88,56,48,77,47,76,64,57,3,16,79,33,81,74,77,32,80,81,59,60,88,31,35,3,6,5,72,60,81,92,82,69,8,62,38,79,79,48,41,57,40,36,4,3,7,82,77,82,89,37,49,96,44,48,92,17],"seconds":23.256,"sha":"b0c9b405d2f032ec50c6c6725f400ab353d67e72d98a4dbfc7ce805fd2b3ff3b","url":"audio/B5-zero.mp3"},{"peaks":[29,71,81,53,31,86,76,72,73,39,7,3,3,77,77,48,79,67,75,75,70,72,72,74,64,53,51,32,2,2,69,67,63,49,49,2,1,2,2,78,66,76,74,20,74,81,73,71,72,71,69,66,56,53,30,3,81,78,77,33,74,64,45,50,25,7,81,79,66,90,83,79,71,84,57,56,76,84,84,78,78,77,83,81,45,4,69,59,88,89,81,79,80,38,78,75,81,81,79,38,4,2,89,88,78,83,73,36,87,81,71,65,3,2,4,82,85,90,89,77,74,8,77,77,75,85,83,69,81,65,76,75,8,92,82,77,84,71,72,55,96,78,73,76,80,72,72,74,41,57,88,77,76,59,3,79,82,87,86,9,90,77,79,73,65,51,4,1],"seconds":29.688,"sha":"5b2e66ece2c1b8505c1dca052cc1437975f9f4ab401f9f1b3c5d84034b4a1373","url":"audio/B3-en.mp3"},{"peaks":[89,94,95,94,93,79,8,2,2,69,90,91,66,3,78,60,68,63,63,81,77,57,58,85,93,92,59,0,80,79,83,77,54,70,69,16,47,44,40,0,65,65,62,72,59,63,62,59,54,46,1,51,42,88,71,90,91,51,15,8,51,57,57,59,67,55,62,61,6,1,70,72,81,81,72,11,48,84,72,63,57,83,87,80,58,0,9,57,60,60,55,6,0,0,62,74,77,73,82,83,36,20,0,13,73,85,71,78,87,62,63,67,0,0,85,78,76,73,69,77,23,0,74,61,66,50,73,1,90,94,83,79,81,50,89,69,76,7,88,89,87,69,89,84,82,59,68,76,8,0,91,94,92,91,82,67,9,0,90,76,92,89,1,5,96,94,63,90],"seconds":35.424,"sha":"73e1f361c578ffc52eca8a73e90bdb3aa5ae8bbe8ca29bebe52482fa94a1b17e","url":"audio/B3-mixed.mp3"},{"peaks":[96,87,84,76,50,59,1,0,0,77,75,67,57,1,1,72,63,64,57,25,70,58,67,73,68,69,68,77,50,11,8,93,90,87,86,89,15,2,90,77,6,80,90,89,82,85,71,62,72,71,88,78,2,86,77,62,76,80,67,1,18,10,93,86,85,72,65,65,52,68,65,81,75,2,1,1,86,88,88,88,79,78,57,72,13,6,85,78,67,41,1,0,77,75,71,65,69,67,57,15,0,0,69,73,68,71,65,66,68,63,2,0,36,88,82,95,82,76,73,91,77,78,67,84,65,1,63,74,79,77,76,68,80,73,67,47,1,5,75,83,74,78,77,84,72,70,52,72,11,0,0,72,86,87,90,88,67,50,1,5,89,81,93,88,82,70,87,74],"seconds":35.232,"sha":"f718d4821472021e855ecf330ca163e4b822039eb85f6961af9c49a86099e3d2","url":"audio/B3-zero.mp3"},{"peaks":[1,1,70,84,77,84,79,87,49,73,85,74,63,73,68,43,44,51,49,29,2,51,47,47,54,43,2,7,67,93,69,14,8,2,2,2,2,2,3,2,3,3,96,92,67,14,71,61,8,1,1,11,73,85,6,4,9,65,72,50,10,63,66,61,41,38,9,72,62,53,51,39,48,36,30,17,96,66,30,83,52,63,63,39,45,39,17,3,2,2,47,72,57,70,87,82,87,40,75,69,39,40,82,80,76,31,52,47,59,43,90,86,79,73,45,42,67,62,37,38,52,60,56,37,13,40,78,92,90,85,70,58,51,47,1,60,94,73,85,46,64,59,90,86,66,17,56,84,75,71,59,55,61,84,50,46,33,86,88,10,45,59,67,92,85,64,49,19],"seconds":25.2,"sha":"8e8da38485d0f60cc743bffcc61349732fde6bcd4b6d099eb96a60d222f2a043","url":"audio/T4-en.mp3"},{"peaks":[53,71,79,12,70,79,80,68,65,58,83,64,60,50,49,91,29,4,55,96,78,87,92,93,11,3,58,86,63,63,74,47,23,0,49,67,89,84,9,4,48,80,73,56,78,76,63,50,54,51,67,55,58,59,30,5,88,95,82,53,70,95,58,62,63,58,56,7,66,93,70,53,86,40,5,4,88,74,93,56,85,95,83,71,58,1,46,80,92,55,63,86,78,67,67,61,64,32,32,54,69,89,55,59,67,77,60,71,81,76,85,62,83,71,42,63,81,46,29,10,6,94,92,91,62,96,90,93,54,79,51,53,40,69,84,44,62,47,33,5,5,91,92,62,77,86,53,60,61,27,5,30,77,77,60,68,76,92,95,88,81,57,55,85,63,59,41,34],"seconds":29.016,"sha":"7fad838b8194be59b3417b8d77d6b76e82f36e9b027741c4809efb4e78c3bdaf","url":"audio/T4-mixed.mp3"},{"peaks":[3,59,80,73,52,56,58,73,62,50,78,48,47,47,51,76,77,31,1,54,53,77,45,80,54,77,23,1,27,96,83,67,32,54,25,3,16,61,63,74,74,3,0,1,36,69,69,53,73,64,74,71,59,59,57,60,58,58,66,60,81,84,61,85,87,64,44,45,34,23,0,1,0,86,85,84,48,68,7,0,24,79,62,72,82,74,73,55,40,10,1,41,71,67,54,53,76,63,59,46,65,65,64,36,25,57,68,79,62,80,54,66,50,56,61,74,68,77,73,44,45,71,71,13,16,87,85,61,31,1,56,70,75,78,51,69,59,53,48,75,53,46,43,22,2,71,82,54,74,68,68,70,27,51,79,66,66,60,60,93,80,75,50,40,75,44,57,9],"seconds":28.056,"sha":"35ad9dc61e7dbc8de58342202f1bc21259b3e5838dcc7bfb0db07e90e861aebb","url":"audio/T4-zero.mp3"},{"peaks":[75,61,74,30,79,66,92,79,79,36,95,59,87,77,71,48,49,6,4,3,53,56,73,92,93,69,76,74,91,88,66,7,7,5,4,6,86,75,75,67,63,91,37,93,94,34,81,84,80,81,78,42,86,71,55,84,72,92,88,66,64,85,81,82,43,70,62,57,50,47,73,71,72,87,80,84,54,27,73,47,86,82,85,62,49,31,57,23,63,88,70,86,84,70,46,25,83,69,66,68,78,68,80,88,77,74,68,80,70,67,57,62,37,83,70,69,80,77,84,73,63,11,5,95,70,55,28,20,5,96,65,91,92,62,61,87,81,69,55,66,46,72,49,19,90,82,71,67,65,70,84,78,65,51,74,74,23,79,68,67,65,62,52,44,36,49,7,32],"seconds":21.24,"sha":"65d2e940457a573397b6b65a2084153c1ec1e3c083595116a0f2b4c98fa76a0c","url":"audio/T5-en.mp3"},{"peaks":[41,63,64,64,66,51,72,71,64,44,56,63,84,80,56,44,4,2,2,2,62,73,73,87,80,54,51,45,0,29,75,54,58,45,47,48,11,2,1,77,78,44,69,61,61,70,69,72,50,63,57,41,43,38,4,72,83,59,50,39,45,64,52,38,17,3,3,85,83,82,63,46,49,61,74,57,86,49,48,83,23,18,88,84,62,45,49,24,0,15,85,82,57,92,87,82,49,56,24,3,2,2,24,96,80,81,54,80,68,36,43,23,6,1,1,1,90,90,78,42,69,28,12,10,1,1,1,17,60,62,63,58,75,65,55,38,46,47,5,50,73,77,79,52,87,92,46,30,4,2,1,42,75,84,65,60,57,78,64,84,90,91,83,49,47,37,35,21],"seconds":24.24,"sha":"09f595b745b71f905513a2b208fe098155ef4345716e862f7b9116b775f3ea6e","url":"audio/T5-mixed.mp3"},{"peaks":[89,90,87,76,76,82,87,96,90,62,89,80,77,96,65,88,69,17,3,4,3,3,86,90,83,62,62,76,26,0,28,70,47,52,76,64,7,4,42,81,59,26,14,87,71,70,81,74,78,68,69,84,61,63,52,6,89,87,50,78,56,71,84,83,66,56,54,5,3,10,81,79,60,72,70,65,87,91,17,39,88,88,66,93,83,17,91,90,64,75,62,6,2,90,92,80,86,92,73,69,70,61,61,4,3,86,86,77,45,89,81,63,89,88,25,4,85,84,72,52,83,68,34,8,6,4,93,92,58,21,91,84,66,94,87,70,76,87,75,84,90,76,80,73,51,88,63,43,12,6,6,86,76,82,69,71,52,84,63,83,91,69,63,84,57,64,51,44],"seconds":23.304,"sha":"2917fceaaa27db3586b0c6458235579c29a9021b18b0c6a14568c6047b6594b5","url":"audio/T5-zero.mp3"},{"peaks":[1,1,81,93,59,85,71,85,88,64,82,28,18,65,83,60,44,47,46,43,17,83,86,68,70,39,14,64,71,62,37,32,39,87,84,71,49,56,68,86,81,91,26,1,12,59,83,76,79,75,92,36,33,94,87,73,60,82,82,54,46,63,74,54,11,7,6,7,8,96,82,88,85,83,77,58,31,62,91,92,93,84,51,8,6,93,90,87,89,72,95,75,85,75,85,56,53,73,64,48,82,81,70,77,89,86,85,72,76,92,80,68,77,71,78,73,71,46,15,10,33,83,73,92,86,90,88,81,86,62,93,86,86,88,68,67,58,64,35,76,83,92,77,30,93,84,74,69,73,63,70,51,50,72,73,65,67,76,67,66,62,66,61,83,76,79,61,26],"seconds":20.952,"sha":"f944515be56f377f9adbb12e55edc80325200d5a68a0a93ccf7c0ff833fb1e57","url":"audio/T1-en.mp3"},{"peaks":[64,62,46,54,59,44,4,2,62,65,56,55,65,54,53,60,63,66,56,47,35,2,2,63,67,70,55,62,53,50,48,53,54,58,62,65,53,57,50,43,0,88,95,77,60,77,67,2,0,0,14,93,91,87,16,83,93,90,78,69,75,84,1,10,90,93,88,90,95,88,91,42,67,7,0,1,1,93,95,91,65,75,55,37,0,0,86,85,71,87,70,92,65,92,89,81,69,52,96,94,0,64,85,83,80,59,87,91,43,2,8,69,94,92,67,92,87,73,60,69,89,63,91,82,67,76,50,46,59,0,4,4,62,65,80,63,5,67,83,70,54,51,63,86,80,80,89,51,25,3,93,93,92,89,34,82,25,2,4,75,85,67,77,70,72,61,54,68],"seconds":29.664,"sha":"aca3ef9f8ff03e5345957654583f217ace2f9029a47539300bc0707b2fa8f3b6","url":"audio/T1-mixed.mp3"},{"peaks":[76,80,44,64,67,9,1,16,79,74,71,78,62,78,59,73,72,50,65,36,3,9,90,92,91,44,75,67,63,65,73,64,86,69,79,81,79,68,82,1,0,85,83,81,77,75,83,75,76,75,6,7,68,61,95,73,80,63,84,88,4,2,92,91,90,89,94,84,92,91,46,66,6,3,86,92,96,69,65,58,28,44,77,89,87,84,45,93,93,81,83,92,89,81,80,70,58,93,40,1,81,63,54,71,74,66,66,76,29,5,72,76,77,46,79,75,61,64,71,63,66,70,84,66,59,74,46,55,68,1,5,6,22,76,81,83,2,71,70,85,58,60,63,68,70,85,79,42,36,3,63,84,93,81,53,84,86,2,5,25,71,76,65,75,82,55,57,60],"seconds":29.016,"sha":"58acae07186478c32896d7af293c0ad2229ea4c8bd01b2b7b165b49c4d6b7d26","url":"audio/T1-zero.mp3"}],"id":"d5ddd848981a7ad98ce7cbf0"}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+function el(tag, text, cls = '') {
+  const node = document.createElement(tag);
+  node.textContent = text; node.className = cls;
+  return node;
+}
+const {clips, files, id} = JSON.parse($('data').textContent);
+$('data').remove();
+const key = 'podcast-ab-v1-' + id, kinds = ['en','mixed','zero'];
+const votes = [['voteA','A'],['voteB','B'],['tie','tie']];
+const hint = '点选版本即可试听。切换时按时长比例定位，台词可能略有错位。';
+const saved = '偏好仅保存在此浏览器，再点一次可取消选择。';
+const volatile = '当前浏览器无法保存偏好，关闭前请先导出。';
+let store = true, previous;
+try { previous = JSON.parse(localStorage.getItem(key)) } catch { store = false }
+const picks = clips.map((_, i) => {
+  const p = previous?.[i];
+  return {choice: votes.some(v=>v[1]===p?.choice) ? p.choice : null,
+          note: typeof p?.note === 'string' ? p.note.slice(0,1500) : ''};
+});
+function save() {
+  try { localStorage.setItem(key,JSON.stringify(picks)); store=true } catch { store=false }
+  $('save').textContent = store ? saved : volatile;
+}
+const items = clips.map((clip, i)=>{
+  const b = el('button','','clip');
+  const details = el('span','','details');
+  details.append(el('b',clip.title), el('small',clip.label));
+  b.append(el('span',clip.code,'code'),details,el('span','','marked'));
+  b.title = [clip.code,clip.title,clip.label].join(' · ');
+  b.onclick = () => i === current ? toggle() : select(i,true);
+  $('list').append(b);
+  return b;
+});
+let current = 0, kind = 'en', audio, asset, pending = null, speed = 1;
+function showVotes() {
+  $('count').textContent = picks.filter(p=>p.choice).length + ' / ' + clips.length + ' 已选';
+  items.forEach((b,i)=>{
+    b.setAttribute('aria-current', String(i===current));
+    const value = picks[i].choice;
+    b.lastElementChild.textContent = value === 'tie' ? '≈' : value || '';
+  });
+  for(const [button,c] of votes) $(button).setAttribute('aria-pressed',String(picks[current].choice===c));
+}
+function select(i, start) {
+  if(i<0 || i>=clips.length) return;
+  current=i;
+  const clip=clips[i];
+  for(const field of ['code','label','title']) $(field).textContent = clip[field];
+  $('prev').disabled = i===0; $('next').disabled = i===clips.length-1;
+  $('note').value = picks[i].note;
+  $('save').textContent = store ? saved : volatile;
+  $('text').replaceChildren();
+  for(const t of clip.turns) {
+    const row = el('div','','turn'), who = el('div',''), line = el('div','');
+    who.append(el('b',t.speaker));
+    const en = el('p',t.en); en.lang = 'en';
+    line.append(el('p',t.zh),en); row.append(who,line); $('text').append(row);
+  }
+  if(!clip.turns.length) $('text').append(el('p','这段没有对照台词。','subtle'));
+  showVotes();
+  const rail=$('list'), item=items[i];
+  if (rail.scrollWidth>rail.clientWidth)
+    rail.scrollLeft += item.getBoundingClientRect().left - rail.getBoundingClientRect().left - 4;
+  else if (rail.scrollHeight>rail.clientHeight) {
+    const dy = item.getBoundingClientRect().top - rail.getBoundingClientRect().top;
+    rail.scrollTop += dy<0 ? dy : Math.max(0,dy+item.offsetHeight-rail.clientHeight);
+  }
+  switchTo(kind, start, 0);
+}
+function clock(s) {return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function lengthSec() {return Number.isFinite(audio.duration) && audio.duration>0 ? audio.duration : asset.seconds}
+function ratio() {return pending ?? Math.min(1, audio.currentTime/lengthSec())}
+function draw() {
+  const f = ratio(), len = lengthSec(), now = clock(f*len), end = clock(len);
+  $('seek').value = Math.round(10000*f);
+  $('seek').setAttribute('aria-valuetext',now+' / '+end);
+  $('track').style.setProperty('--pos', (100*f)+'%');
+  $('now').textContent=now; $('length').textContent=end;
+}
+function seek(f) {
+  pending = Math.min(1,Math.max(0,f));
+  if(audio.readyState>=1 && Number.isFinite(audio.duration) && audio.duration>0) {
+    audio.currentTime = pending * audio.duration; pending = null;
+  }
+  draw();
+}
+function sync() {
+  const playing = audio.requested || !audio.paused && !audio.ended;
+  $('glyph').setAttribute('d',playing ? 'M5 4h5v16H5zm9 0h5v16h-5z' : 'M6 3v18l15-9z');
+  $('play').setAttribute('aria-label',playing?'暂停':'播放');
+  draw();
+}
+function warn(msg) { $('info').textContent=msg; $('info').classList.add('warn'); sync() }
+// Load complete short MP3s so switching and seeking work without HTTP ranges.
+const cache = new Map();
+async function trackURL(track) {
+  const raw = 'https://raw.githubusercontent.com/kiddddd1218/podcast-translation-demo/wave2-review-20261215/v15-wave2-review/voice-ab/';
+  const mirror = location.hostname==='raw.githack.com' || location.hostname==='rawcdn.githack.com';
+  const urls = mirror ? [raw+track.url,track.url] : [track.url];
+  for(const url of urls) {
+    const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(),15000);
+    try {
+      const r=await fetch(url,{credentials:'omit',signal:ctl.signal});
+      if(!r.ok) continue;
+      const bytes=await r.arrayBuffer();
+      if(crypto.subtle) {
+        const digest=await crypto.subtle.digest('SHA-256',bytes);
+        const sha=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+        if(sha!==track.sha) continue;
+      }
+      return URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+    } catch {} finally {clearTimeout(timer)}
+  }
+  throw Error('MP3 unavailable');
+}
+function attach(a, track) {
+  if(a.loading) return;
+  a.loading=true;
+  if(!cache.has(track.sha)) cache.set(track.sha,trackURL(track));
+  cache.get(track.sha).then(src=>{
+    if(audio!==a) return;
+    a.loading=false; a.src=src;
+    if(a.requested) start();
+    else $('info').textContent=hint;
+  }).catch(()=>{
+    cache.delete(track.sha);
+    a.loading=a.requested=false;
+    if(audio===a) warn('音频加载失败，请检查网络，再点播放重试。');
+  });
+}
+function start() {
+  if(!audio.src){
+    audio.requested=true; attach(audio,asset);
+    $('info').textContent='正在加载音频…'; sync(); return;
+  }
+  audio.requested=false;
+  const a=audio;
+  if(a.ended || ratio()>=1) seek(0);
+  $('info').textContent=hint; $('info').classList.remove('warn');
+  a.play().catch(e=>{
+    if(a===audio && e.name!=='AbortError') warn('播放失败，请再点一次播放或刷新页面。');
+  });
+}
+function toggle() {
+  if(audio.requested){audio.requested=false; $('info').textContent=hint; sync(); return}
+  if(audio.paused || audio.ended) start(); else audio.pause() }
+function switchTo(next, autoplay, f) {
+  const old = audio;
+  audio = new Audio();
+  if(old) {old.pause(); old.removeAttribute('src'); old.load()}
+  kind = next;
+  asset = files[clips[current][kind]];
+  pending = f;
+  for(const k of kinds) $(k).setAttribute('aria-pressed',String(k===kind));
+  for(const name of ['wave','played']) {
+    $(name).replaceChildren(...asset.peaks.map(v=>{
+      const bar=el('i',''); bar.style.height=Math.max(4,v)+'%'; return bar;
+    }));
+  }
+  $('info').textContent=hint; $('info').classList.remove('warn');
+  const a=audio;
+  a.preload='metadata';
+  a.onloadedmetadata=a.ondurationchange=()=>{
+    if(a!==audio) return;
+    if(pending!==null) seek(pending); else draw();
+  };
+  a.ontimeupdate=()=>{if(a===audio) draw()};
+  a.onplay=a.onpause=a.onended=()=>{if(a===audio) sync()};
+  a.onerror=()=>{if(a===audio) warn('音频无法解码，请换用支持 MP3 的浏览器。')};
+  attach(a,asset);
+  a.defaultPlaybackRate=speed; a.playbackRate=speed;
+  sync();
+  if(autoplay) start();
+}
+for(const k of kinds) $(k).onclick=()=>{
+  if(kind===k) toggle();
+  else switchTo(k,true,audio.ended || ratio()>=.999 ? 0 : ratio());
+};
+$('prev').onclick=()=>select(current-1,true);
+$('next').onclick=()=>select(current+1,true);
+$('play').onclick=toggle;
+$('seek').oninput=e=>seek(Number(e.target.value)/10000);
+$('restart').onclick=()=>{seek(0);start()};
+$('rew').onclick=()=>seek(ratio()-5/lengthSec());
+$('fwd').onclick=()=>seek(ratio()+5/lengthSec());
+$('speed').onclick=()=>{
+  const rates=[1,1.1,1.25,1.5,.8,.9];
+  speed=rates[(rates.indexOf(speed)+1)%rates.length];
+  audio.playbackRate=speed; $('speed').textContent=speed+'×';
+};
+function visibility() {
+  const hide=$('blind').checked;
+  document.body.classList.toggle('hide-method',hide);
+  document.body.classList.toggle('hide-en',!$('english').checked);
+  $('mixed').lastElementChild.textContent=hide?'中文试听':'混合音色';
+  $('zero').lastElementChild.textContent=hide?'中文试听':'零样本配音';
+}
+$('blind').onchange=$('english').onchange=visibility;
+for(const [button,c] of votes) $(button).onclick=()=>{
+  const v=picks[current];
+  v.choice=v.choice===c?null:c; showVotes(); save();
+};
+$('note').oninput=e=>{picks[current].note=e.target.value; save()};
+$('export').onclick=()=>{
+  const report={format:'voice-comparison-v1',id,exported_at:new Date().toISOString(),
+    versions:{A:'mixed',B:'zero'},clips:clips.map((c,i)=>({
+      number:i+1,code:c.code,label:c.label,title:c.title,...picks[i],
+      audio_sha256:Object.fromEntries(kinds.map(k=>[k,files[c[k]].sha]))
+    }))};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'}));
+  const link=el('a','');
+  link.href=url; link.download='voice-ab-'+id.slice(0,8)+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
+};
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented || e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey ||
+     e.target.matches('textarea,input,[contenteditable]')) return;
+  const k=e.key.toLowerCase();
+  if(k===' ' && !e.target.matches('button')) {e.preventDefault();toggle()}
+  else if(['a','b','e'].includes(k)) {e.preventDefault();$(({a:'mixed',b:'zero',e:'en'})[k]).click()}
+});
+window.addEventListener('pagehide',()=>{audio.requested=false;audio.pause()});
+select(0,false);visibility();
+</script></body></html>
