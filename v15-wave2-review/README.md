@@ -1,6 +1,8 @@
 # 中文播客试听
 
-## [打开 A/B 对比试听 · 11 个片段](https://raw.githack.com/kiddddd1218/podcast-translation-demo/wave2-review-20261215/v15-wave2-review/voice-ab/index.html)
+## [打开 A/B 对比试听 · 11 个片段](https://raw.githack.com/kiddddd1218/podcast-translation-demo/c8ad2690cfd89a3198d25b6a19cb03da097404a6/v15-wave2-review/voice-ab/index.html)
+
+首次打开时，如果 GitHack 显示外部内容提示，点 **Open the page** 进入播放器。无需登录。
 
 从 **S7** 开始，听三位说话人轮流接话。点 **EN** 听英文原声，点 **A** 或 **B** 听同一份译文的两种 AI 中文配音。勾选「隐藏合成方式」可以先听再看。切换音轨时，进度按总时长比例换算，台词可能略有错位。
 
