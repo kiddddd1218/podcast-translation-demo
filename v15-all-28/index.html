@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Podcast All-Episodes Listening Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">AI PODCAST LISTENING HUB &middot; 4 GENRES (商业 &middot; 科技 &middot; 体育 &middot; 搞笑) &middot; NON-ZERO-SHOT FINAL MIXES</div>
+      <h1>All Existing Episodes — Quick Listening Page</h1>
+      <p class="lead">
+        All completed, QA-passed Chinese podcast episodes in one place (reusing Wave-1 48k streams + 24k web previews for Wave-2/3; 128k CBR masters packaged for ModelScope).
+      </p>
+      <div class="toolbar">
+        <div id="kpi-bar" class="kpi-row"></div>
+        <div class="rate-bar">
+          <span>Speed:</span>
+          <button class="pill active" data-rate="1" type="button">1.0&times;</button>
+          <button class="pill" data-rate="1.25" type="button">1.25&times;</button>
+          <button class="pill" data-rate="1.5" type="button">1.5&times;</button>
+        </div>
+      </div>
+    </header>
+    <div id="genre-tabs" class="tabs"></div>
+    <section id="grid" class="grid"></section>
+    <div id="pending-box" style="margin-top:20px;color:#94a3b8;font-size:13px"></div>
+    <footer class="footer">
+      All-Episodes Hub &middot;
+      <a href="../v15-tonight-4x2/"><code>/v15-tonight-4x2/</code></a> &middot;
+      <a href="https://www.modelscope.cn/datasets/wangxinghong/AI-Podcast1" target="_blank" rel="noopener">ModelScope Dataset &#8599;</a>
+    </footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
