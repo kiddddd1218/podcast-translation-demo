@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C1 v4 vs v5 Check — Neon XHigh Script + Anti-Drift Voice Lock</title>
+  <link rel="stylesheet" href="../v15-all-28/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">1-EPISODE VERIFICATION &middot; C1 (CONAN O'BRIEN + PAUL RUDD) &middot; V4 VS V5</div>
+      <h1>C1: Old v4 vs New v5 (Neon XHigh Script + Anti-Drift Voice Lock)</h1>
+      <p class="lead">
+        Side-by-side verification on the hardest comedy episode (<code>C1</code>). New <strong>v5</strong> uses the full <code>Gemini 4 Neon (XHigh)</code> rewritten script plus pre-Turn-1 calibration merge locks, per-chunk <code>cos_lock</code> + <code>cos_half</code> mid-shift gating with progressive CFG retries, and <code>max_chars=65</code>.
+      </p>
+      <div class="kpi-row">
+        <div class="kpi">Mid-Turn Shifts (first 140t): <strong>16 &rarr; 2 (-87.5%)</strong></div>
+        <div class="kpi">Mean PESQ: <strong>3.925 &rarr; 4.002</strong></div>
+        <div class="kpi">Mean SISDR: <strong>26.86 &rarr; 27.91 dB</strong></div>
+        <div class="kpi">Intra-Stab: <strong>0.917 &rarr; 0.933</strong></div>
+        <div class="kpi">SPEAKER_00 min_cent: <strong>0.505 &rarr; 0.821</strong></div>
+      </div>
+    </header>
+    <section class="grid">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="title">A &middot; Old v4 (DeepSeek Script + Unchecked Option C)</div>
+            <div class="sub">59.6m ZH &middot; PESQ 3.925 &middot; 26 mid-turn shifts (&lt;0.84) &middot; literal comedy puns</div>
+          </div>
+          <span class="badge warn">OLD v4</span>
+        </div>
+        <div class="player-box">
+          <audio id="aud-v4" controls preload="metadata" src="../v15-all-28/assets/c1_conan_paul_rudd/episode_zh_20k.mp3"></audio>
+          <div class="jumps">
+            <button class="jbtn" onclick="jump('v4',0)">&#9654; 00:00 Intro &amp; Refrigerator Joke</button>
+            <button class="jbtn" onclick="jump('v4',300)">&#9654; 05:00</button>
+            <button class="jbtn" onclick="jump('v4',900)">&#9654; 15:00</button>
+            <button class="jbtn" onclick="jump('v4',1800)">&#9654; 30:00</button>
+          </div>
+        </div>
+        <details><summary>Sample v4 Script (Turns #5, #7–8, #112)</summary>
+          <div class="tbox">
+            <div class="trow"><strong>#5</strong> 布谷，布谷，布谷。</div>
+            <div class="trow"><strong>#7–8</strong> 你家的冰箱还在转吗？... 要是你家有台冰箱，而且它还在跑，那我得说，赶紧去追啊。</div>
+            <div class="trow"><strong>#112 (cos12=0.705)</strong> 这地方年头可不短了。然后我就问，结果人家说，哦不，这酒吧从1200年就在这儿了。</div>
+          </div>
+        </details>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="title">B &middot; New v5 (Neon XHigh Script + Pre-Locked Anti-Drift)</div>
+            <div class="sub">54.7m ZH &middot; PESQ 4.002 &middot; 10 mid-turn shifts (&lt;0.84) &middot; transcreated comedy</div>
+          </div>
+          <span class="badge good">NEW v5</span>
+        </div>
+        <div class="player-box">
+          <audio id="aud-v5" controls preload="metadata" src="c1_v5_20k.mp3"></audio>
+          <div class="jumps">
+            <button class="jbtn" onclick="jump('v5',0)">&#9654; 00:00 Intro &amp; Refrigerator Joke</button>
+            <button class="jbtn" onclick="jump('v5',300)">&#9654; 05:00</button>
+            <button class="jbtn" onclick="jump('v5',900)">&#9654; 15:00</button>
+            <button class="jbtn" onclick="jump('v5',1800)">&#9654; 30:00</button>
+          </div>
+        </div>
+        <details open><summary>Sample v5 Script (Turns #5, #7–8, #112)</summary>
+          <div class="tbox">
+            <div class="trow"><strong>#5</strong> 嘟嘟嘟，发癫啦！</div>
+            <div class="trow"><strong>#7–8</strong> 你家冰箱里冷不冷啊？... 不好意思，要是有冰箱还挺冷，我就说赶紧给它盖床被子。</div>
+            <div class="trow"><strong>#112 (cos12=0.839)</strong> 心想这地方年头可不短了，一问，人家说公元一二零零年就有了。</div>
+          </div>
+        </details>
+      </article>
+    </section>
+    <footer class="footer">
+      <a href="../v15-all-28/">Back to All 28 Review Hub</a> &middot;
+      <a href="https://www.modelscope.cn/datasets/wangxinghong/AI-Podcast1" target="_blank" rel="noopener">ModelScope Dataset &#8599;</a>
+    </footer>
+  </div>
+  <script>
+    function jump(k, t) {
+      ['v4','v5'].forEach((x) => { const el = document.getElementById('aud-'+x); if (x !== k && el && !el.paused) el.pause(); });
+      const a = document.getElementById('aud-'+k); if (a) { a.currentTime = t; a.play().catch(() => {}); }
+    }
+    ['v4','v5'].forEach((k) => {
+      const el = document.getElementById('aud-'+k);
+      if (el) el.addEventListener('play', () => {
+        const o = document.getElementById('aud-'+(k==='v4'?'v5':'v4')); if (o && !o.paused) o.pause();
+      });
+    });
+  </script>
+</body>
+</html>
