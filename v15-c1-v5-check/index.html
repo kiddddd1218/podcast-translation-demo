@@ -65,6 +65,28 @@
           </div>
         </div>
       </article>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="title">C &middot; Pure Dry Raw Speech (Zero HTDemucs, Zero Gap Stings)</div>
+            <div class="sub">Direct raw VoxCPM2 turn WAVs + digital silence only &mdash; isolates TTS timbre from all mixing &amp; compression</div>
+          </div>
+          <span class="badge purple">PURE DRY</span>
+        </div>
+        <div class="player-box">
+          <div class="player-label"><span><strong>Lossless 24 kHz PCM WAV &middot; Turns #1–10 (~45s, 2.0 MB)</strong> &mdash; ZERO MP3, ZERO BGM</span></div>
+          <audio id="aud-dryw" controls preload="metadata" src="c1_v5_pure_dry_turns1_10.wav"></audio>
+        </div>
+        <div class="player-box">
+          <div class="player-label"><span><strong>Pure Dry 128k MP3 &middot; Turns #1–45 (~5m, 4.6 MB)</strong> &mdash; ZERO HTDemucs, ZERO stings</span></div>
+          <audio id="aud-drym" controls preload="metadata" src="c1_v5_pure_dry_128k_0_5m.mp3"></audio>
+          <div class="jumps">
+            <button class="jbtn" onclick="jump('drym',0)">&#9654; 00:00 Start</button>
+            <button class="jbtn" onclick="jump('drym',120)">&#9654; 02:00</button>
+            <button class="jbtn" onclick="jump('drym',240)">&#9654; 04:00</button>
+          </div>
+        </div>
+      </article>
     </section>
     <footer class="footer">
       <a href="../v15-all-28/">Back to All 28 Review Hub</a> &middot;
@@ -72,7 +94,7 @@
     </footer>
   </div>
   <script>
-    const IDS = ['v4', 'v5a', 'v5b'];
+    const IDS = ['v4', 'v5a', 'v5b', 'dryw', 'drym'];
     function jump(k, t) {
       IDS.forEach((x) => { const el = document.getElementById('aud-'+x); if (x !== k && el && !el.paused) el.pause(); });
       const a = document.getElementById('aud-'+k); if (a) { a.currentTime = t; a.play().catch(() => {}); }
