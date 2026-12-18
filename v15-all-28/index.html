@@ -3,39 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>All 28 Option C Episodes — Review &amp; Comments</title>
+  <title>28 Episodes — Speaker Quick-Roll &amp; Comments</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="wrap">
-    <header class="hero">
-      <div class="eyebrow">AI PODCAST REVIEW HUB &middot; ALL 28 OPTION C EPISODES &middot; AUTO-SAVED COMMENTS</div>
-      <h1>All 28 Option C Episodes — Review &amp; Comments</h1>
-      <p class="lead">
-        All 28 cleaned Option C episodes (20k mono web previews; 128k CBR masters on ModelScope). Type notes under any episode (auto-saved in browser), stamp timestamps, then click <strong>Copy All Comments</strong> to send feedback back.
-      </p>
-      <div class="toolbar">
-        <div id="kpi-bar" class="kpi-row"></div>
-        <div class="rate-bar">
-          <span>Speed:</span>
-          <button class="pill active" data-rate="1" type="button">1.0&times;</button>
-          <button class="pill" data-rate="1.25" type="button">1.25&times;</button>
-          <button class="pill" data-rate="1.5" type="button">1.5&times;</button>
-        </div>
-      </div>
-      <div class="export-bar">
-        <button id="btn-copy" class="btn primary" type="button">Copy All Comments</button>
-        <button id="btn-json" class="btn" type="button">Download JSON</button>
-        <button id="btn-clear" class="btn" type="button">Clear Notes</button>
+    <div class="topbar">
+      <div class="brand">28 Episodes &middot; Speaker Quick-Roll</div>
+      <div class="controls">
+        <button class="pill active" data-rate="1" type="button">1.0&times;</button>
+        <button class="pill" data-rate="1.25" type="button">1.25&times;</button>
+        <button class="pill" data-rate="1.5" type="button">1.5&times;</button>
+        <button id="btn-copy" class="btn primary" type="button">Copy Comments</button>
+        <button id="btn-json" class="btn" type="button">JSON</button>
+        <button id="btn-clear" class="btn" type="button">Clear</button>
         <span id="export-msg"></span>
       </div>
-    </header>
+    </div>
     <div id="genre-tabs" class="tabs"></div>
     <section id="grid" class="grid"></section>
-    <footer class="footer">
-      All 28 Option C Review Hub &middot;
-      <a href="https://www.modelscope.cn/datasets/wangxinghong/AI-Podcast1" target="_blank" rel="noopener">ModelScope Dataset &#8599;</a>
-    </footer>
   </div>
   <script src="data.js"></script>
   <script src="app.js"></script>
