@@ -1,15 +1,15 @@
 window.VB2_DATA = {
   "version": "v2.0_audition",
-  "built_at": "2026-12-19T15:03:07.833295+00:00",
+  "built_at": "2026-12-19T17:23:30.757003+00:00",
   "audit": {
     "blacklisted_in_cast": 0,
     "duplicates_in_cast": 0,
     "max_inter_spk_cos": 0.5223,
     "all_plans_locked": 28,
     "verdict": "PASS",
-    "male_count": 20,
+    "male_count": 16,
     "female_count": 8,
-    "blacklisted_count": 10
+    "blacklisted_count": 14
   },
   "voices": [
     {
@@ -614,48 +614,6 @@ window.VB2_DATA = {
       }
     },
     {
-      "voice_id": "V2_MCO_19",
-      "legacy_id": null,
-      "source_type": "mined",
-      "tier_id": "tier_a_aishell3",
-      "gender": "M",
-      "category": "comedy_ent",
-      "categories": [
-        "comedy_ent"
-      ],
-      "roles": [
-        "Comedian",
-        "Host"
-      ],
-      "persona_zh": "松弛幽默脱口秀喜剧男声",
-      "metrics": {
-        "mean_pesq": 3.909,
-        "min_pesq": 3.859,
-        "mean_sisdr": 26.76,
-        "min_sisdr": 24.52,
-        "max_cos_donor": 0.2579,
-        "max_cos_tier_c": 0.48,
-        "min_cos_half": 0.9538,
-        "cos_half_3probe": 0.9538,
-        "narrative_cos_half": 0.9182,
-        "cos_nar_exc": 0.9465,
-        "cos_nar_ban": 0.9297,
-        "narrative_cps": 5.43,
-        "f0_median_hz": 100.84,
-        "f0_iqr_hz": 34.73,
-        "f0_iqr_st": 5.84,
-        "f0_std_st": 3.65,
-        "exclamation_f0_iqr_st": 4.32,
-        "min_cpp": 0.1415,
-        "mean_cpp": 0.149
-      },
-      "audio": {
-        "showcase": "assets/V2_MCO_19/audition_10s.mp3",
-        "exclamation": "assets/V2_MCO_19/probe_exclamation.mp3",
-        "banter": "assets/V2_MCO_19/probe_banter.mp3"
-      }
-    },
-    {
       "voice_id": "V2_MFI_10",
       "legacy_id": null,
       "source_type": "mined",
@@ -824,90 +782,6 @@ window.VB2_DATA = {
       }
     },
     {
-      "voice_id": "V2_MSP_08",
-      "legacy_id": null,
-      "source_type": "mined",
-      "tier_id": "tier_c_podcast",
-      "gender": "M",
-      "category": "sports_lifestyle",
-      "categories": [
-        "sports_lifestyle"
-      ],
-      "roles": [
-        "Athlete",
-        "Host"
-      ],
-      "persona_zh": "爽朗自然体育球员/主持男声",
-      "metrics": {
-        "mean_pesq": 4.111,
-        "min_pesq": 3.927,
-        "mean_sisdr": 26.16,
-        "min_sisdr": 24.71,
-        "max_cos_donor": 0.4113,
-        "max_cos_tier_c": 0.4113,
-        "min_cos_half": 0.9547,
-        "cos_half_3probe": 0.9547,
-        "narrative_cos_half": 0.9096,
-        "cos_nar_exc": 0.931,
-        "cos_nar_ban": 0.8857,
-        "narrative_cps": 4.76,
-        "f0_median_hz": 125.0,
-        "f0_iqr_hz": 29.97,
-        "f0_iqr_st": 4.05,
-        "f0_std_st": 3.5,
-        "exclamation_f0_iqr_st": 5.71,
-        "min_cpp": 0.2153,
-        "mean_cpp": 0.223
-      },
-      "audio": {
-        "showcase": "assets/V2_MSP_08/audition_10s.mp3",
-        "exclamation": "assets/V2_MSP_08/probe_exclamation.mp3",
-        "banter": "assets/V2_MSP_08/probe_banter.mp3"
-      }
-    },
-    {
-      "voice_id": "V2_MTE_09",
-      "legacy_id": null,
-      "source_type": "mined",
-      "tier_id": "tier_c_podcast",
-      "gender": "M",
-      "category": "tech_ai",
-      "categories": [
-        "tech_ai"
-      ],
-      "roles": [
-        "Tech-Researcher",
-        "Analyst"
-      ],
-      "persona_zh": "理性清晰AI研究员男声",
-      "metrics": {
-        "mean_pesq": 4.186,
-        "min_pesq": 4.156,
-        "mean_sisdr": 29.74,
-        "min_sisdr": 28.63,
-        "max_cos_donor": 0.5648,
-        "max_cos_tier_c": 0.5648,
-        "min_cos_half": 0.9322,
-        "cos_half_3probe": 0.9322,
-        "narrative_cos_half": 0.8955,
-        "cos_nar_exc": 0.8853,
-        "cos_nar_ban": 0.8436,
-        "narrative_cps": 5.11,
-        "f0_median_hz": 114.83,
-        "f0_iqr_hz": 41.53,
-        "f0_iqr_st": 6.24,
-        "f0_std_st": 3.77,
-        "exclamation_f0_iqr_st": 6.44,
-        "min_cpp": 0.1605,
-        "mean_cpp": 0.179
-      },
-      "audio": {
-        "showcase": "assets/V2_MTE_09/audition_10s.mp3",
-        "exclamation": "assets/V2_MTE_09/probe_exclamation.mp3",
-        "banter": "assets/V2_MTE_09/probe_banter.mp3"
-      }
-    },
-    {
       "voice_id": "V2_MTE_14",
       "legacy_id": null,
       "source_type": "mined",
@@ -1031,49 +905,6 @@ window.VB2_DATA = {
         "showcase": "assets/V2_S1S0/audition_10s.mp3",
         "exclamation": "assets/V2_S1S0/probe_exclamation.mp3",
         "banter": "assets/V2_S1S0/probe_banter.mp3"
-      }
-    },
-    {
-      "voice_id": "V2_S4S0",
-      "legacy_id": "S4.S0",
-      "source_type": "keeper",
-      "tier_id": "tier_a_voxcpm2",
-      "gender": "M",
-      "category": "sports_lifestyle",
-      "categories": [
-        "sports_lifestyle",
-        "finance_biz"
-      ],
-      "roles": [
-        "Athlete",
-        "Host"
-      ],
-      "persona_zh": "磁性真实体育传奇/主理人男声 (GOAT)",
-      "metrics": {
-        "mean_pesq": 3.924,
-        "min_pesq": 3.711,
-        "mean_sisdr": 27.98,
-        "min_sisdr": 24.81,
-        "max_cos_donor": 0.5345,
-        "max_cos_tier_c": 0.3974,
-        "min_cos_half": 0.9182,
-        "cos_half_3probe": 0.9182,
-        "narrative_cos_half": 0.9102,
-        "cos_nar_exc": 0.9052,
-        "cos_nar_ban": 0.8395,
-        "narrative_cps": 4.83,
-        "f0_median_hz": 157.89,
-        "f0_iqr_hz": 64.01,
-        "f0_iqr_st": 7.37,
-        "f0_std_st": 5.21,
-        "exclamation_f0_iqr_st": 10.12,
-        "min_cpp": 0.186,
-        "mean_cpp": 0.1952
-      },
-      "audio": {
-        "showcase": "assets/V2_S4S0/audition_10s.mp3",
-        "exclamation": "assets/V2_S4S0/probe_exclamation.mp3",
-        "banter": "assets/V2_S4S0/probe_banter.mp3"
       }
     },
     {
@@ -1214,10 +1045,10 @@ window.VB2_DATA = {
       "genre_zh": "商业",
       "series": "All-In Podcast",
       "ep_title": "Jensen Huang: The Doomer Hoax, Superintelligence Is Here",
-      "max_inter_spk_cos": 0.2258,
-      "min_f0_gap_st": 1.23,
-      "max_cps_diff": 0.23,
-      "max_pesq_diff": 0.181,
+      "max_inter_spk_cos": 0.3347,
+      "min_f0_gap_st": 1.98,
+      "max_cps_diff": 0.4,
+      "max_pesq_diff": 0.07,
       "voice_plan_path": "/mnt/data/wangxinghong/podcast/voice_bank_v2/episode_plans/b2_all_in_jensen/voice-plan.json",
       "speakers": [
         {
@@ -1227,8 +1058,8 @@ window.VB2_DATA = {
           "is_host": false,
           "old_voice": "SPEAKER_00",
           "old_was_blacklisted": false,
-          "new_voice_id": "V2_M01",
-          "anchor_wav_sha256": "ebb873699afbf7214c3c95afd326023ae0e25247118d6dbbe4218914ebbfc02f"
+          "new_voice_id": "V2_M04",
+          "anchor_wav_sha256": "f32e297aab68a5d98d75126075c9b0f11bb1b584c53d25378ef430e56a66f2a5"
         },
         {
           "speaker": "SPEAKER_01",
@@ -1237,8 +1068,8 @@ window.VB2_DATA = {
           "is_host": true,
           "old_voice": "SPEAKER_01",
           "old_was_blacklisted": false,
-          "new_voice_id": "V2_MTE_14",
-          "anchor_wav_sha256": "32de90732beeb8494bcd13b8007bde4dcd50d7f162f8f5edefd13418e97fd20e"
+          "new_voice_id": "V2_MCO_17",
+          "anchor_wav_sha256": "8f640975ba469ff4799d64fd51c207104755371481cf36879847a0541195a074"
         },
         {
           "speaker": "SPEAKER_02",
@@ -1247,8 +1078,8 @@ window.VB2_DATA = {
           "is_host": false,
           "old_voice": "SPEAKER_02",
           "old_was_blacklisted": false,
-          "new_voice_id": "V2_MFI_12",
-          "anchor_wav_sha256": "4ada3730a5b75c99a5d99063b1dd1189ad04d53d2e15c62715693884d5f3597f"
+          "new_voice_id": "V2_MFI_10",
+          "anchor_wav_sha256": "f51e87f183ab868d4f37ae019686cce43a102cf375c4c5147719128f001e7222"
         }
       ]
     },
@@ -1294,10 +1125,10 @@ window.VB2_DATA = {
       "genre_zh": "商业",
       "series": "My First Million",
       "ep_title": "Pieter Levels: Making $2.7M A Year With No Employees",
-      "max_inter_spk_cos": 0.2688,
-      "min_f0_gap_st": 2.83,
-      "max_cps_diff": 0.11,
-      "max_pesq_diff": 0.194,
+      "max_inter_spk_cos": 0.3347,
+      "min_f0_gap_st": 1.98,
+      "max_cps_diff": 0.4,
+      "max_pesq_diff": 0.07,
       "voice_plan_path": "/mnt/data/wangxinghong/podcast/voice_bank_v2/episode_plans/b4_mfm_pieter_levels/voice-plan.json",
       "speakers": [
         {
@@ -1307,8 +1138,8 @@ window.VB2_DATA = {
           "is_host": false,
           "old_voice": "SPEAKER_00",
           "old_was_blacklisted": false,
-          "new_voice_id": "V2_M01",
-          "anchor_wav_sha256": "ebb873699afbf7214c3c95afd326023ae0e25247118d6dbbe4218914ebbfc02f"
+          "new_voice_id": "V2_MFI_10",
+          "anchor_wav_sha256": "f51e87f183ab868d4f37ae019686cce43a102cf375c4c5147719128f001e7222"
         },
         {
           "speaker": "SPEAKER_01",
@@ -1317,8 +1148,8 @@ window.VB2_DATA = {
           "is_host": true,
           "old_voice": "SPEAKER_01",
           "old_was_blacklisted": true,
-          "new_voice_id": "V2_MTE_14",
-          "anchor_wav_sha256": "32de90732beeb8494bcd13b8007bde4dcd50d7f162f8f5edefd13418e97fd20e"
+          "new_voice_id": "V2_M04",
+          "anchor_wav_sha256": "f32e297aab68a5d98d75126075c9b0f11bb1b584c53d25378ef430e56a66f2a5"
         },
         {
           "speaker": "SPEAKER_02",
@@ -1327,8 +1158,8 @@ window.VB2_DATA = {
           "is_host": true,
           "old_voice": "SPEAKER_02",
           "old_was_blacklisted": true,
-          "new_voice_id": "V2_MSP_08",
-          "anchor_wav_sha256": "f49653a2f3df065174b36e53ec5f29ef34f233fb3ec4709055d7265b47afea68"
+          "new_voice_id": "V2_MCO_17",
+          "anchor_wav_sha256": "8f640975ba469ff4799d64fd51c207104755371481cf36879847a0541195a074"
         }
       ]
     },
@@ -1854,10 +1685,10 @@ window.VB2_DATA = {
       "genre_zh": "体育",
       "series": "The Rest Is Football",
       "ep_title": "VIRGIL VAN DIJK",
-      "max_inter_spk_cos": 0.2035,
-      "min_f0_gap_st": 4.04,
-      "max_cps_diff": 0.07,
-      "max_pesq_diff": 0.187,
+      "max_inter_spk_cos": -0.086,
+      "min_f0_gap_st": 5.18,
+      "max_cps_diff": 0.2,
+      "max_pesq_diff": 0.085,
       "voice_plan_path": "/mnt/data/wangxinghong/podcast/voice_bank_v2/episode_plans/s4_rest_football_vvd/voice-plan.json",
       "speakers": [
         {
@@ -1866,9 +1697,9 @@ window.VB2_DATA = {
           "role": "Athlete",
           "is_host": false,
           "old_voice": "SPEAKER_00",
-          "old_was_blacklisted": false,
-          "new_voice_id": "V2_S4S0",
-          "anchor_wav_sha256": "5f3c37081816add60842bb151f4140892dcb869d7e20f30385c3ac961a4f004b"
+          "old_was_blacklisted": true,
+          "new_voice_id": "V2_S1S0",
+          "anchor_wav_sha256": "6fb18ff377d75880c78b6c4c557da4e3546955f3aa58c9bd3a373bb0d1d6ccf5"
         },
         {
           "speaker": "SPEAKER_01",
@@ -1877,8 +1708,8 @@ window.VB2_DATA = {
           "is_host": true,
           "old_voice": "SPEAKER_01",
           "old_was_blacklisted": false,
-          "new_voice_id": "V2_MSP_08",
-          "anchor_wav_sha256": "f49653a2f3df065174b36e53ec5f29ef34f233fb3ec4709055d7265b47afea68"
+          "new_voice_id": "V2_MCO_17",
+          "anchor_wav_sha256": "8f640975ba469ff4799d64fd51c207104755371481cf36879847a0541195a074"
         }
       ]
     },
@@ -3702,6 +3533,60 @@ window.VB2_DATA = {
         "legacy_id": "C6.S1",
         "asset_id": "c6_basement_yard_interview__speaker_01__tier_c_podcast__a65"
       }
+    },
+    {
+      "legacy_id": "V2_MCO_19",
+      "aliases": [],
+      "asset_id": "s4_rest_football_vvd__speaker_00__tier_a_aishell3__a60",
+      "anchor_wav": "/mnt/data/wangxinghong/podcast/voice_bank_v2/rejected_by_owner/V2_MCO_19/anchor_wav.wav",
+      "anchor_wav_sha256": "f7776b055fd5889abae093bf901af253e2cbeb79d2a8ae554a8909404622dc27",
+      "campp_path": "/mnt/data/wangxinghong/podcast/voice_bank_v2/rejected_by_owner/V2_MCO_19/lock_emb_192d.npy",
+      "tier_id": "tier_a_aishell3",
+      "gender": "M",
+      "reason": "Rejected during owner 128k audition sign-off (2026-12-19).",
+      "affected_episodes": [],
+      "calibration": {}
+    },
+    {
+      "legacy_id": "V2_MSP_08",
+      "aliases": [],
+      "asset_id": "s5_stick_football_beckham__speaker_00__tier_c_podcast__a65",
+      "anchor_wav": "/mnt/data/wangxinghong/podcast/voice_bank_v2/rejected_by_owner/V2_MSP_08/anchor_wav.wav",
+      "anchor_wav_sha256": "f49653a2f3df065174b36e53ec5f29ef34f233fb3ec4709055d7265b47afea68",
+      "campp_path": "/mnt/data/wangxinghong/podcast/voice_bank_v2/rejected_by_owner/V2_MSP_08/lock_emb_192d.npy",
+      "tier_id": "tier_c_podcast",
+      "gender": "M",
+      "reason": "Rejected during owner 128k audition sign-off (2026-12-19).",
+      "affected_episodes": [],
+      "calibration": {}
+    },
+    {
+      "legacy_id": "V2_MTE_09",
+      "aliases": [],
+      "asset_id": "t6_latent_space_marc__speaker_02__tier_c_podcast__a65",
+      "anchor_wav": "/mnt/data/wangxinghong/podcast/voice_bank_v2/rejected_by_owner/V2_MTE_09/anchor_wav.wav",
+      "anchor_wav_sha256": "5178918ce087f63aa70f3397746894dab2cb4d0e3533652571f9822ae35f8f75",
+      "campp_path": "/mnt/data/wangxinghong/podcast/voice_bank_v2/rejected_by_owner/V2_MTE_09/lock_emb_192d.npy",
+      "tier_id": "tier_c_podcast",
+      "gender": "M",
+      "reason": "Rejected during owner 128k audition sign-off (2026-12-19).",
+      "affected_episodes": [],
+      "calibration": {}
+    },
+    {
+      "legacy_id": "V2_S4S0",
+      "aliases": [
+        "S4.S0"
+      ],
+      "asset_id": "s4_rest_football_vvd__speaker_00__tier_a_voxcpm2__a60",
+      "anchor_wav": "/mnt/data/wangxinghong/podcast/voice_bank_v2/rejected_by_owner/V2_S4S0/anchor_wav.wav",
+      "anchor_wav_sha256": "5f3c37081816add60842bb151f4140892dcb869d7e20f30385c3ac961a4f004b",
+      "campp_path": "/mnt/data/wangxinghong/podcast/voice_bank_v2/rejected_by_owner/V2_S4S0/lock_emb_192d.npy",
+      "tier_id": "tier_a_voxcpm2",
+      "gender": "M",
+      "reason": "Rejected during owner 128k audition sign-off (2026-12-19).",
+      "affected_episodes": [],
+      "calibration": {}
     }
   ]
 };
