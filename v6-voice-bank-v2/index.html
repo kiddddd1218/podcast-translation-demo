@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Bank v2 — 128k Short-Clip Audition &amp; 28-Episode Cast Map</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Voice Bank v2 · 128k Audition &amp; Pair-Casting Sign-Off</h1>
+      <p id="subtitle" class="sub">Loading Voice Bank v2 data...</p>
+    </div>
+    <div class="summary-pills" id="summaryPills"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="roster">Voice Bank v2 Roster</button>
+    <button class="tab" data-tab="castmap">28-Episode Cast Map</button>
+    <button class="tab" data-tab="blacklist">Blacklist &amp; Calibration</button>
+    <button id="exportSignoffBtn" class="export-btn">Export Sign-Off JSON</button>
+  </nav>
+
+  <main>
+    <section id="tab-roster" class="panel active">
+      <div class="filters" id="rosterFilters"></div>
+      <div class="grid" id="rosterGrid"></div>
+    </section>
+
+    <section id="tab-castmap" class="panel">
+      <div class="filters" id="castFilters"></div>
+      <div id="castContainer"></div>
+    </section>
+
+    <section id="tab-blacklist" class="panel">
+      <div id="auditBanner" class="banner"></div>
+      <div id="blacklistTable"></div>
+    </section>
+  </main>
+
+  <footer class="playerbar">
+    <div id="nowPlaying" class="now-playing">Select any 128k clip to audition</div>
+    <audio id="globalAudio" controls preload="none"></audio>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
