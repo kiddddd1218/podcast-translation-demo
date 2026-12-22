@@ -1,67 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Podcast Translation v1.4 (VoxCPM2) — Interactive Showcase</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Podcast v6 — Rescued Batch-1 Demo (25 Episodes)</title>
+<style>
+  :root { color-scheme: dark light; --bg:#0f1115; --card:#171a21; --line:#262b36; --fg:#e8ecf3; --muted:#9aa4b2; --acc:#5b9dff; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f6f7f9; --card:#fff; --line:#e3e6ed; --fg:#181c24; --muted:#5c6676; --acc:#2563eb; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:1040px; margin:0 auto; padding:28px 18px 64px; }
+  h1 { margin:0 0 6px; font-size:26px; letter-spacing:-0.02em; }
+  .lead { color:var(--muted); margin:0 0 18px; }
+  .summary { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:13px; }
+  .kpi b { font-size:16px; margin-right:4px; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; }
+  .pill { border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:999px; padding:6px 14px; cursor:pointer; font-size:13px; }
+  .pill.active { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+  .card.hidden { display:none; }
+  .card-top { display:flex; justify-content:space-between; align-items:center; font-size:12px; }
+  .badge { background:var(--acc); color:#fff; border-radius:6px; padding:2px 8px; font-weight:600; }
+  .genre { color:var(--muted); font-family:ui-monospace,SFMono-Regular,monospace; }
+  h2 { margin:0; font-size:16px; line-height:1.35; }
+  .sub { margin:0; color:var(--muted); font-size:12.5px; line-height:1.35; }
+  .stats { font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  audio { width:100%; height:36px; margin-top:4px; }
+  .links { font-size:12px; }
+  .links a { color:var(--acc); text-decoration:none; }
+  footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+  footer a { color:var(--acc); margin-right:14px; text-decoration:none; }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <h1>AI Podcast Translation &amp; Zero-Shot Voice Cloning — v1.4 Showcase (VoxCPM2)</h1>
-      <p>
-        End-to-end English-to-Chinese podcast translation across 7 real-world shows and distinct domains
-        (<strong>Economics &amp; Finance</strong> &middot; <strong>Space &amp; AI</strong> &middot; <strong>Science Storytelling</strong>
-        &middot; <strong>Frontier AI</strong> &middot; <strong>Astrophysics</strong> &middot; <strong>Neuroscience</strong>
-        &middot; <strong>Design &amp; History</strong>), preserving per-speaker vocal timbre across genders and deep baritones,
-        natural spoken Mandarin prosody, strict 1-to-1 turn alignment, and bespoke 1024&times;1024 editorial covers on a single A100-80GB under an 8 GiB RAM cap.
-      </p>
-      <div class="kpis">
-        <span class="kpi">VoxCPM2 48 kHz Diffusion (5.00/5 Blind Naturalness)</span>
-        <span class="kpi">CAM++ &amp; SQUIM Dual Gate (4.63/5 Voice Identity)</span>
-        <span class="kpi">DeepSeek-V4-Pro Oral Chinese (29.06/30 Darvin Judge)</span>
-        <span class="kpi">14.7s TTFA &middot; 2.5 GiB / 8 GiB RAM &middot; Z-Image Covers</span>
-      </div>
-    </header>
-
-    <section class="toolbar" aria-label="Presentation and evaluation controls">
-      <div class="toolbar-left">
-        <span class="toolbar-title">v1.4 VoxCPM2 Hardened Showcase (7 Real-World Shows)</span>
-        <span id="score-progress" class="badge">7 podcasts ready</span>
-      </div>
-      <div class="toolbar-right">
-        <button id="btn-eval-toggle" class="tool-btn" type="button" title="Toggle interactive Darvin rubric scoring cards">Evaluation Mode: OFF</button>
-        <button id="btn-board" class="tool-btn primary" type="button">Scoreboard &amp; Export</button>
-      </div>
-    </section>
-
-    <section aria-label="Select demo episode">
-      <div id="episode-tabs" class="tabs"></div>
-    </section>
-
-    <main id="episode-view" class="grid"></main>
-
-    <div id="board-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="board-title">
-      <div class="modal-card">
-        <div class="modal-head">
-          <h2 id="board-title">Evaluation Scoreboard &amp; Agent Feedback Export</h2>
-          <button id="btn-close-board" class="pill-btn" type="button">Close</button>
-        </div>
-        <div id="board-body"></div>
-      </div>
-    </div>
-
-    <footer class="footer">
-      Short public RSS excerpts from <em>NPR Planet Money</em>, <em>NASA Houston We Have a Podcast</em>, <em>Radiolab (WNYC)</em>,
-      <em>Dwarkesh Podcast</em>, <em>NASA Cosmic Perspectives</em>, <em>Huberman Lab</em>, and <em>99% Invisible</em>
-      used strictly for non-commercial research demonstration with full source attribution. Audio outputs are generated by
-      the <code>podcast-translator v1.4</code> pipeline (hardened VoxCPM2 + CAM++/SQUIM dual gate, 24 kHz mono WAV &amp; 128 kb/s CBR MP3).
-    </footer>
+<main>
+  <h1>AI Podcast v6 — Rescued Batch-1 Demo</h1>
+  <p class="lead">25 full-length Mandarin dubbed episodes pulled from <code>vast4090</code> (48 kbps mono MP3 preview).</p>
+  <div class="summary">
+    <div class="kpi"><b>25</b> episodes</div>
+    <div class="kpi"><b>27.7h</b> total audio</div>
+    <div class="kpi"><b>3.90</b> avg PESQ</div>
+    <div class="kpi"><b>0.688</b> max donor cos</div>
+    <div class="kpi"><b>570 MB</b> preview size</div>
   </div>
-
-  <script src="data.js"></script>
-  <script src="scorer.js"></script>
-  <script src="app.js"></script>
+  <div class="filters"><button class="pill active" data-genre="all">All (25)</button><button class="pill" data-genre="comedy_ent">comedy_ent (13)</button><button class="pill" data-genre="finance_biz">finance_biz (6)</button><button class="pill" data-genre="sports_lifestyle">sports_lifestyle (6)</button></div>
+  <section class="grid"><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C106</span><span class="genre">comedy_ent</span></div><h2>利奥·赖克的梦幻菜单：喜剧、美食与热果酱挞</h2><p class="sub"></p><div class="stats">1:07:39 &middot; PESQ 3.96 &middot; cos 0.524 &middot; 23.2 MB</div><audio controls preload="none" src="batch1-rescued/audio/c106_off_menu_with_leo_reich.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c106_off_menu_with_leo_reich.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C108</span><span class="genre">comedy_ent</span></div><h2>我们遇上外星人了！</h2><p class="sub"></p><div class="stats">1:04:38 &middot; PESQ 3.63 &middot; cos 0.391 &middot; 22.2 MB</div><audio controls preload="none" src="batch1-rescued/audio/c108_the_basement_y_577_we_ve_encountered_an.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c108_the_basement_y_577_we_ve_encountered_an.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C114</span><span class="genre">comedy_ent</span></div><h2>罗布·奥顿的梦幻菜单：烤土豆与帐篷里的珍藏</h2><p class="sub"></p><div class="stats">1:02:57 &middot; PESQ 3.84 &middot; cos 0.487 &middot; 21.6 MB</div><audio controls preload="none" src="batch1-rescued/audio/c114_off_menu_with_rob_auton.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c114_off_menu_with_rob_auton.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C122</span><span class="genre">comedy_ent</span></div><h2>约翰·塞纳的梦想菜单：当硬汉走进幻想餐厅</h2><p class="sub"></p><div class="stats">1:07:36 &middot; PESQ 3.93 &middot; cos 0.547 &middot; 23.2 MB</div><audio controls preload="none" src="batch1-rescued/audio/c122_off_menu_with_john_cena.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c122_off_menu_with_john_cena.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C129</span><span class="genre">comedy_ent</span></div><h2>梅尔文·奥杜姆的梦幻菜单：炭烤桃子与蜂蜜</h2><p class="sub"></p><div class="stats">1:11:31 &middot; PESQ 3.83 &middot; cos 0.572 &middot; 24.6 MB</div><audio controls preload="none" src="batch1-rescued/audio/c129_off_menu_with_melvin_odoom.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c129_off_menu_with_melvin_odoom.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C133</span><span class="genre">comedy_ent</span></div><h2>柯柯·帕尔莫：学会发火，也学会克制</h2><p class="sub"></p><div class="stats">1:05:11 &middot; PESQ 3.97 &middot; cos 0.462 &middot; 22.4 MB</div><audio controls preload="none" src="batch1-rescued/audio/c133_good_hang_with_keke_palmer.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c133_good_hang_with_keke_palmer.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C135</span><span class="genre">comedy_ent</span></div><h2>梦想餐厅开张：杰奎琳·诺瓦克的面包、浓汤与矿泉水执念</h2><p class="sub"></p><div class="stats">1:10:35 &middot; PESQ 3.92 &middot; cos 0.533 &middot; 24.2 MB</div><audio controls preload="none" src="batch1-rescued/audio/c135_off_menu_with_jacqueline_novak.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c135_off_menu_with_jacqueline_novak.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C141</span><span class="genre">comedy_ent</span></div><h2>卡雅·斯考达里奥的梦想菜单：从《皮囊》到盖·里奇的《绅士们》</h2><p class="sub"></p><div class="stats">1:10:38 &middot; PESQ 3.70 &middot; cos 0.573 &middot; 24.2 MB</div><audio controls preload="none" src="batch1-rescued/audio/c141_off_menu_with_kaya_scodelario.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c141_off_menu_with_kaya_scodelario.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C143</span><span class="genre">comedy_ent</span></div><h2>珍妮特号远征：冰原绝境（下）</h2><p class="sub"></p><div class="stats">1:05:45 &middot; PESQ 3.73 &middot; cos 0.515 &middot; 22.6 MB</div><audio controls preload="none" src="batch1-rescued/audio/c143_the_dollop_758_the_jeannette_expedi.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c143_the_dollop_758_the_jeannette_expedi.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C147</span><span class="genre">comedy_ent</span></div><h2>马克·加蒂斯的梦幻菜单：炸鱼薯条之外的童年</h2><p class="sub"></p><div class="stats">1:03:59 &middot; PESQ 3.81 &middot; cos 0.395 &middot; 22.0 MB</div><audio controls preload="none" src="batch1-rescued/audio/c147_off_menu_with_mark_gatiss.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c147_off_menu_with_mark_gatiss.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C149</span><span class="genre">comedy_ent</span></div><h2>旧报纸里的荒唐事：与艾普莉·理查森漫谈往昔</h2><p class="sub"></p><div class="stats">1:08:59 &middot; PESQ 4.05 &middot; cos 0.688 &middot; 23.7 MB</div><audio controls preload="none" src="batch1-rescued/audio/c149_the_dollop_198_the_past_times_with.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c149_the_dollop_198_the_past_times_with.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C155</span><span class="genre">comedy_ent</span></div><h2>旧报纸里的离谱美国：和杰夫·泰斯翻翻《往昔时分》</h2><p class="sub"></p><div class="stats">1:03:41 &middot; PESQ 3.88 &middot; cos 0.471 &middot; 21.9 MB</div><audio controls preload="none" src="batch1-rescued/audio/c155_the_dollop_197_the_past_times_with.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c155_the_dollop_197_the_past_times_with.mp3" download>Download MP3</a></div></article><article class="card" data-genre="comedy_ent"><div class="card-top"><span class="badge">C159</span><span class="genre">comedy_ent</span></div><h2>劳拉·斯迈思的梦想菜单：鸡皮、美酒与劫后余生</h2><p class="sub"></p><div class="stats">1:11:33 &middot; PESQ 3.86 &middot; cos 0.560 &middot; 24.6 MB</div><audio controls preload="none" src="batch1-rescued/audio/c159_off_menu_with_laura_smyth.mp3"></audio><div class="links"><a href="batch1-rescued/audio/c159_off_menu_with_laura_smyth.mp3" download>Download MP3</a></div></article><article class="card" data-genre="finance_biz"><div class="card-top"><span class="badge">B105</span><span class="genre">finance_biz</span></div><h2>吴承霖：当AI接管编程，工程师的下一站</h2><p class="sub"></p><div class="stats">1:00:04 &middot; PESQ 4.02 &middot; cos 0.398 &middot; 20.6 MB</div><audio controls preload="none" src="batch1-rescued/audio/b105_invest_like_th_scott_wu_on_cybersecurit.mp3"></audio><div class="links"><a href="batch1-rescued/audio/b105_invest_like_th_scott_wu_on_cybersecurit.mp3" download>Download MP3</a></div></article><article class="card" data-genre="finance_biz"><div class="card-top"><span class="badge">B119</span><span class="genre">finance_biz</span></div><h2>前沿模型经济学：AI放缓了吗，Cursor为何值得下注</h2><p class="sub"></p><div class="stats">1:06:58 &middot; PESQ 4.08 &middot; cos 0.514 &middot; 23.0 MB</div><audio controls preload="none" src="batch1-rescued/audio/b119_invest_like_th_martin_casado_on_frontie.mp3"></audio><div class="links"><a href="batch1-rescued/audio/b119_invest_like_th_martin_casado_on_frontie.mp3" download>Download MP3</a></div></article><article class="card" data-genre="finance_biz"><div class="card-top"><span class="badge">B121</span><span class="genre">finance_biz</span></div><h2>Databricks CEO：AGI 已至，企业为何还在原地</h2><p class="sub"></p><div class="stats">1:04:55 &middot; PESQ 3.98 &middot; cos 0.483 &middot; 22.3 MB</div><audio controls preload="none" src="batch1-rescued/audio/b121_all_in_podcast_databricks_ceo_agi_is_al.mp3"></audio><div class="links"><a href="batch1-rescued/audio/b121_all_in_podcast_databricks_ceo_agi_is_al.mp3" download>Download MP3</a></div></article><article class="card" data-genre="finance_biz"><div class="card-top"><span class="badge">B145</span><span class="genre">finance_biz</span></div><h2>愤怒开路：阿里·伊曼纽尔的好莱坞经纪帝国</h2><p class="sub"></p><div class="stats">1:14:39 &middot; PESQ 4.15 &middot; cos 0.546 &middot; 25.6 MB</div><audio controls preload="none" src="batch1-rescued/audio/b145_founders_436_ari_emanuel_s_autobi.mp3"></audio><div class="links"><a href="batch1-rescued/audio/b145_founders_436_ari_emanuel_s_autobi.mp3" download>Download MP3</a></div></article><article class="card" data-genre="finance_biz"><div class="card-top"><span class="badge">B154</span><span class="genre">finance_biz</span></div><h2>软硬件投资十年：从沙堡到真正的护城河</h2><p class="sub"></p><div class="stats">1:04:53 &middot; PESQ 4.05 &middot; cos 0.400 &middot; 22.3 MB</div><audio controls preload="none" src="batch1-rescued/audio/b154_invest_like_th_eric_vishria_a_decade_of.mp3"></audio><div class="links"><a href="batch1-rescued/audio/b154_invest_like_th_eric_vishria_a_decade_of.mp3" download>Download MP3</a></div></article><article class="card" data-genre="finance_biz"><div class="card-top"><span class="badge">B155</span><span class="genre">finance_biz</span></div><h2>把麻将卖给有钱妈妈，她做出四千万美元生意</h2><p class="sub"></p><div class="stats">1:05:23 &middot; PESQ 4.06 &middot; cos 0.428 &middot; 22.4 MB</div><audio controls preload="none" src="batch1-rescued/audio/b155_my_first_milli_she_s_making_40m_selling.mp3"></audio><div class="links"><a href="batch1-rescued/audio/b155_my_first_milli_she_s_making_40m_selling.mp3" download>Download MP3</a></div></article><article class="card" data-genre="sports_lifestyle"><div class="card-top"><span class="badge">S109</span><span class="genre">sports_lifestyle</span></div><h2>拉菲尼亚是世界最佳前锋吗？穆里尼奥的魔力与拜仁危机</h2><p class="sub"></p><div class="stats">57:43 &middot; PESQ 3.79 &middot; cos 0.416 &middot; 19.8 MB</div><audio controls preload="none" src="batch1-rescued/audio/s109_the_rest_is_fo_is_raphinha_the_best_str.mp3"></audio><div class="links"><a href="batch1-rescued/audio/s109_the_rest_is_fo_is_raphinha_the_best_str.mp3" download>Download MP3</a></div></article><article class="card" data-genre="sports_lifestyle"><div class="card-top"><span class="badge">S113</span><span class="genre">sports_lifestyle</span></div><h2>新赛季压力最大的十位NBA球员（上）</h2><p class="sub"></p><div class="stats">58:06 &middot; PESQ 3.86 &middot; cos 0.544 &middot; 19.9 MB</div><audio controls preload="none" src="batch1-rescued/audio/s113_the_zach_lowe_part_1_the_10_players_fa.mp3"></audio><div class="links"><a href="batch1-rescued/audio/s113_the_zach_lowe_part_1_the_10_players_fa.mp3" download>Download MP3</a></div></article><article class="card" data-genre="sports_lifestyle"><div class="card-top"><span class="badge">S114</span><span class="genre">sports_lifestyle</span></div><h2>波切蒂诺执掌曼联？卡里克困局与内维尔评格雷泽</h2><p class="sub"></p><div class="stats">1:18:00 &middot; PESQ 3.86 &middot; cos 0.498 &middot; 26.8 MB</div><audio controls preload="none" src="batch1-rescued/audio/s114_stick_to_footb_pochettino_to_man_united.mp3"></audio><div class="links"><a href="batch1-rescued/audio/s114_stick_to_footb_pochettino_to_man_united.mp3" download>Download MP3</a></div></article><article class="card" data-genre="sports_lifestyle"><div class="card-top"><span class="badge">S122</span><span class="genre">sports_lifestyle</span></div><h2>《新高度》名场面大盘点：92个经典瞬间（上）</h2><p class="sub"></p><div class="stats">1:05:12 &middot; PESQ 3.72 &middot; cos 0.340 &middot; 22.4 MB</div><audio controls preload="none" src="batch1-rescued/audio/s122_new_heights_counting_down_the_best_9.mp3"></audio><div class="links"><a href="batch1-rescued/audio/s122_new_heights_counting_down_the_best_9.mp3" download>Download MP3</a></div></article><article class="card" data-genre="sports_lifestyle"><div class="card-top"><span class="badge">S143</span><span class="genre">sports_lifestyle</span></div><h2>熊队新帅赤膊上阵：凯勒布登上游戏封面，两大球星同日易主</h2><p class="sub"></p><div class="stats">1:06:34 &middot; PESQ 3.90 &middot; cos 0.356 &middot; 22.9 MB</div><audio controls preload="none" src="batch1-rescued/audio/s143_new_heights_myles_garrett_aj_brown_g.mp3"></audio><div class="links"><a href="batch1-rescued/audio/s143_new_heights_myles_garrett_aj_brown_g.mp3" download>Download MP3</a></div></article><article class="card" data-genre="sports_lifestyle"><div class="card-top"><span class="badge">S146</span><span class="genre">sports_lifestyle</span></div><h2>尼科·罗斯伯格：2016，恐惧与加冕</h2><p class="sub"></p><div class="stats">1:03:36 &middot; PESQ 3.96 &middot; cos 0.387 &middot; 21.8 MB</div><audio controls preload="none" src="batch1-rescued/audio/s146_f1_beyond_the_legends_nico_rosberg_s_t.mp3"></audio><div class="links"><a href="batch1-rescued/audio/s146_f1_beyond_the_legends_nico_rosberg_s_t.mp3" download>Download MP3</a></div></article></section>
+  <footer>
+    Recent v6 checks:
+    <a href="v6-p6-pacing-check/">P6 Pacing Check</a>
+    <a href="v6-p5-bgm-check/">P5 BGM Check</a>
+    <a href="v6-voice-bank-v2/">Voice Bank v2</a>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('.pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const g = btn.dataset.genre;
+    document.querySelectorAll('.card').forEach(c => {
+      c.classList.toggle('hidden', g !== 'all' && c.dataset.genre !== g);
+    });
+  });
+});
+</script>
 </body>
 </html>
