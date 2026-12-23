@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EN→ZH TTS A/B — Local VoxCPM2 vs MiniMax speech-2.8-hd</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:1040px;margin:2rem auto;padding:0 1rem;background:#0f1117;color:#e6edf3}
+section{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:1.25rem;margin:1.25rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem;margin:.9rem 0}
+.card{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:.85rem}
+.card.win{border-color:#3fb950}
+h4{margin:.1rem 0 .5rem;font-size:.96rem}
+audio{width:100%}
+.meta{font-size:.78rem;color:#8b949e;margin-top:.45rem}
+.note{background:#2d220a;border:1px solid #9e6a03;color:#e3b341;border-radius:8px;padding:.75rem 1rem;font-size:.88rem;line-height:1.45}
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.9rem}
+th,td{border:1px solid #30363d;padding:.45rem .65rem;text-align:right}
+th:first-child,td:first-child{text-align:left}
+.script p{font-size:.92rem;line-height:1.6;color:#c9d1d9;margin:.45rem 0}
+</style></head><body>
+<h1>EN→ZH Podcast TTS A/B: Local VoxCPM2 vs MiniMax speech-2.8-hd</h1>
+<div class="note"><b>Status:</b> Showing apples-to-apples <b>Turn 1</b> comparison for <code>02_huberman_bass</code> (Andrew Huberman, deep bass male). Clips <code>03</code>/<code>05</code>/<code>08</code> and Turn 2 were paused because MiniMax CN returned <code>1008 insufficient balance</code> on both <code>/v1/voice_clone</code> audition mode and <code>/v1/t2a_v2</code> with the already-activated voice ID.</div>
+<section>
+<h2>02_huberman_bass — Huberman Lab (Turn 1)</h2>
+<div class="grid">
+  <div class="card"><h4>Original EN (full clip reference)</h4><audio controls preload="metadata" src="audio/02_huberman_bass__en.mp3"></audio><div class="meta">Source English audio (51.0s clip; Turn 1 is the opening section)</div></div>
+  <div class="card"><h4>Local VoxCPM2 (v1.4 hardened) — Turn 1</h4><audio controls preload="metadata" src="audio/02_huberman_bass__v14_voxcpm2_t1.mp3"></audio><div class="meta">13.53s · CAM++ 0.600 · PESQ 3.584 · SI-SDR 24.24 dB</div></div>
+  <div class="card win"><h4>MiniMax speech-2.8-hd (CN API) — Turn 1</h4><audio controls preload="metadata" src="audio/02_huberman_bass__minimax_speech28_hd_t1.mp3"></audio><div class="meta">16.10s · CAM++ 0.652 · PESQ 4.160 · SI-SDR 30.50 dB · TTFA 0.89s · RTF 0.17</div></div>
+</div>
+<table>
+  <thead><tr><th>Engine</th><th>CAM++ Cosine</th><th>SQUIM PESQ</th><th>SI-SDR (dB)</th><th>CPS</th><th>F0 std</th><th>TTFA</th><th>RTF</th></tr></thead>
+  <tbody>
+    <tr><td>Local VoxCPM2 (v1.4 hardened)</td><td>0.600</td><td>3.584</td><td>24.24</td><td>5.47</td><td>6.33</td><td>32.33s <i>(Darvin mean)</i></td><td>3.11 <i>(Darvin)</i></td></tr>
+    <tr><td><b>MiniMax speech-2.8-hd (CN API)</b></td><td><b>0.652</b></td><td><b>4.160</b></td><td><b>30.50</b></td><td>4.60</td><td>5.30</td><td><b>0.89s</b> (+6.73s clone)</td><td><b>0.17</b></td></tr>
+  </tbody>
+</table>
+<div class="script">
+  <p><b>ZH (synthesized text):</b> 我是安德鲁·胡伯曼，斯坦福大学医学院的神经生物学和眼科学教授。今天的嘉宾是维诺德·梅农博士，他是认知与系统神经科学家，也是斯坦福大学医学院精神病学与行为科学教授。</p>
+  <p><b>EN (source text):</b> I&#x27;m Andrew Huberman, and I&#x27;m a professor of neurobiology and ophthalmology at Stanford School of Medicine. My guest today is Dr. Vinod Menon. Dr. Vinod Menon is a cognitive and systems neuroscientist and professor of psychiatry and behavioral sciences at Stanford University School of Medicine.</p>
+</div>
+</section>
+</body></html>
