@@ -32,16 +32,16 @@
 </head>
 <body>
 <header>
-  <h1>Darvin Subnet 326 · v1.6 Live E2E Preview</h1>
-  <div style="color:var(--mut)">Bespoke <code>gemini-3.1-flash-image</code> covers + <code>moonshotai/kimi-k3.1-pro</code> decoupled SSE + voice-matching ref alignment + category-aware <code>VoxCPM2</code> (control) delivery + <code>Mel-RoFormer Deux</code></div>
+  <h1>Darvin Subnet 326 · v1.6 Unified Bank Preview</h1>
+  <div style="color:var(--mut)">Unified 35-voice bank (<code>VOICE_MODE=bank</code>: 24 V2 + 11 deduped R3 + topic/明暗档/dead-air QA rules) + <code>gemini-3.1-flash-image</code> VLM-verified covers + <code>moonshotai/kimi-k3.1-pro</code> decoupled SSE + <code>Mel-RoFormer Deux</code></div>
   <div style="margin-top:8px"><a href="../covers-250-sample/" style="color:var(--acc);text-decoration:none;font-size:13px">View 250-Episode Covers Sample →</a></div>
   <div class="stats">
-    <span>Boot <b>50s</b> (vs 47m)</span>
-    <span>RAM <b>2.78 / 8 GiB</b></span>
-    <span>Mean TTFA <b>9.11s</b> (vs 32.33s)</span>
-    <span>Mean RTF <b>2.80</b></span>
-    <span>Mean CAM++ <b>0.574</b></span>
-    <span>Mean PESQ <b>3.52</b></span>
+    <span>Boot <b>52s</b></span>
+    <span>RAM <b>2.71 / 8 GiB</b></span>
+    <span>Mean TTFA <b>9.55s</b></span>
+    <span>Mean RTF <b>2.19</b></span>
+    <span>Mean PESQ <b>3.65</b></span>
+    <span>Max Dead-Air <b>0.70s</b> (≤2.5s)</span>
     <span>Covers <b>4/4 VLM-verified</b></span>
     <span>Hygiene <b>0 issues</b></span>
   </div>
@@ -49,116 +49,116 @@
 <main class="grid">
     <article class="card">
       <a href="assets/01_cover.png" target="_blank" rel="noopener">
-        <img class="cover" src="assets/01_cover.png" alt="专注、学习与创造力：大脑默认模式网络的秘密" loading="lazy">
+        <img class="cover" src="assets/01_cover.png" alt="掌控专注、学习与创造力：解码大脑的默认模式网络" loading="lazy">
       </a>
       <div class="meta">
         <div class="slug">#01 · 02_huberman_bass</div>
-        <h2>专注、学习与创造力：大脑默认模式网络的秘密</h2>
+        <h2>掌控专注、学习与创造力：解码大脑的默认模式网络</h2>
         <div class="pills">
-          <span>TTFA <b>8.57s</b></span>
-          <span>RTF <b>1.86</b></span>
-          <span>CAM++ <b>0.592</b></span>
-          <span>PESQ <b>3.71</b></span>
-          <span>SI-SDR <b>26.0 dB</b></span>
-          <span>CPS <b>5.32</b></span>
+          <span>TTFA <b>9.17s</b></span>
+          <span>RTF <b>3.12</b></span>
+          <span>PESQ <b>3.40</b></span>
+          <span>SI-SDR <b>23.4 dB</b></span>
+          <span>CPS <b>5.70</b></span>
+          <span>Dead-air <b>0.40s</b></span>
           <span>Turns <b>2/2</b></span>
         </div>
         <div class="players">
-          <label>v1.6 中文译制 (47.6s)<audio controls preload="none" src="assets/01_zh.mp3"></audio></label>
+          <label>v1.6 中文译制 (45.5s)<audio controls preload="none" src="assets/01_zh.mp3"></audio></label>
           <label>English Original<audio controls preload="none" src="assets/01_en.mp3"></audio></label>
         </div>
         <details open>
           <summary>中文 SSE 译稿 (2 turns, hygiene=0)</summary>
-          <div class="turns"><div class="turn"><span class="spk">Andrew Huberman</span><p>我是 Andrew Huberman，在斯坦福医学院当教授，教神经生物学和眼科学。今天请来的嘉宾是维诺德·梅农博士。他是研究认知与系统神经科学的专家，也是斯坦福大学医学院的教授，主攻精神病学与行为科学。</p></div>
-<div class="turn"><span class="spk">Andrew Huberman</span><p>他是注意力方面的专家，研究人为什么容易分心，也从最靠谱的神经科学实验里，找到了一些方法，帮我们提升专注力，学东西也更有效率。他还专门研究默认模式网络，简称 DMN。这个网络由好几个脑区组成，有个挺反常的特点：我们没特意关注什么，也没在做事的时候，它反而很活跃。它似乎还能激发创造力。可要是活跃过头，就可能让负面情绪更严重，甚至加重抑郁。所以，这个网络特别有意思，是好是坏，得看具体情况。</p></div></div>
+          <div class="turns"><div class="turn"><span class="spk">Andrew Huberman</span><p>我是 Andrew Huberman，是斯坦福大学医学院神经生物学和眼科的教授。今天的嘉宾是维诺德·梅农博士。他是认知与系统神经科学家，也是斯坦福大学医学院精神病学与行为科学教授。</p></div>
+<div class="turn"><span class="spk">Andrew Huberman</span><p>他专门研究注意力，包括注意力为什么会出问题，以及目前最扎实的神经科学实验，能给我们哪些提升专注力、让学习更高效的方法。他也是默认模式网络，也就是 DMN 方面的专家。默认模式网络由一组脑区组成，它有个很反常的特点：当我们没有专注于某件事，甚至什么都没做的时候，它反而很活跃。它似乎还能推动创造力，可一旦过度活跃，又可能加重负面情绪和抑郁。所以这是一个特别有意思的网络，具体产生积极还是消极的影响，要看当时的情境。</p></div></div>
         </details>
       </div>
     </article>
     <article class="card">
       <a href="assets/02_cover.png" target="_blank" rel="noopener">
-        <img class="cover" src="assets/02_cover.png" alt="小龙虾的隐秘江湖：溪流里的盔甲、螯与生存智慧" loading="lazy">
+        <img class="cover" src="assets/02_cover.png" alt="小龙虾的隐秘江湖：标本实验室里的螯虾奇谈" loading="lazy">
       </a>
       <div class="meta">
         <div class="slug">#02 · 03_ologies_female</div>
-        <h2>小龙虾的隐秘江湖：溪流里的盔甲、螯与生存智慧</h2>
+        <h2>小龙虾的隐秘江湖：标本实验室里的螯虾奇谈</h2>
         <div class="pills">
-          <span>TTFA <b>10.65s</b></span>
-          <span>RTF <b>3.44</b></span>
-          <span>CAM++ <b>0.588</b></span>
-          <span>PESQ <b>3.67</b></span>
-          <span>SI-SDR <b>26.3 dB</b></span>
-          <span>CPS <b>4.79</b></span>
+          <span>TTFA <b>9.50s</b></span>
+          <span>RTF <b>1.69</b></span>
+          <span>PESQ <b>3.65</b></span>
+          <span>SI-SDR <b>21.3 dB</b></span>
+          <span>CPS <b>4.90</b></span>
+          <span>Dead-air <b>0.44s</b></span>
           <span>Turns <b>2/2</b></span>
         </div>
         <div class="players">
-          <label>v1.6 中文译制 (46.4s)<audio controls preload="none" src="assets/02_zh.mp3"></audio></label>
+          <label>v1.6 中文译制 (54.9s)<audio controls preload="none" src="assets/02_zh.mp3"></audio></label>
           <label>English Original<audio controls preload="none" src="assets/02_en.mp3"></audio></label>
         </div>
         <details open>
           <summary>中文 SSE 译稿 (2 turns, hygiene=0)</summary>
-          <div class="turns"><div class="turn"><span class="spk">Alie Ward</span><p>咱们这期节目，一出来就是经典，绝对是你喜欢的那一款。这个话题，你现在可能还不感兴趣，但听完这期，保准你会爱上。我原本觉得自己挺喜欢螯虾的，结果这次坐下来一聊，我才发现，我那是爱，搞不好已经上瘾了。我们是在一间实验室里聊的，屋里摆满了标本，学校就藏在西弗吉尼亚州西利伯蒂的小溪和山丘之间。</p></div>
-<div class="turn"><span class="spk">Alie Ward</span><p>我先给你们描绘一下当时的场景。那天是初秋，雨一阵一阵的，说下就下，说停就停。午后的路面还带着热气，蒸腾起一股泥土味，空气里全是湿漉漉的水汽。我比约定时间早到了一会儿，等着带我参观的，可不是一位，而是两位螯虾学家。</p></div></div>
+          <div class="turns"><div class="turn"><span class="spk">Alie Ward</span><p>咱们这期节目，绝对是一听就上瘾的经典，保证就是你喜欢的那一款。这个话题，你可能现在还不太关心，但听完这期，保准你就上心了。我原来觉得，自己挺喜欢螯虾的。结果这次聊完，我才明白，我那哪是喜欢，我简直是爱死它们了，说不定都有点走火入魔了。我们这场对谈，就在一间摆满标本的实验室里。实验室在西利伯蒂大学的校园里，学校就在西弗吉尼亚州的西利伯蒂，四周有小溪，也有山丘，地方特别幽静。</p></div>
+<div class="turn"><span class="spk">Alie Ward</span><p>我先给你描述一下当时的情景。那天刚入秋，雨一阵一阵的，说下就下，说停就停。下午天热，路面被晒得滚烫，雨一浇，热气就往上冒，空气里全是泥土味，还裹着一层湿漉漉的水雾。我比约定时间早到了一会儿，接下来带我参观的螯虾学家，不是一位，而是两位。</p></div></div>
         </details>
       </div>
     </article>
     <article class="card">
       <a href="assets/03_cover.png" target="_blank" rel="noopener">
-        <img class="cover" src="assets/03_cover.png" alt="近乎完美的匹配：新搭档，新开场" loading="lazy">
+        <img class="cover" src="assets/03_cover.png" alt="近乎完美的搭档：新主持坐上主播席" loading="lazy">
       </a>
       <div class="meta">
         <div class="slug">#03 · 05_radiolab_banter</div>
-        <h2>近乎完美的匹配：新搭档，新开场</h2>
+        <h2>近乎完美的搭档：新主持坐上主播席</h2>
         <div class="pills">
-          <span>TTFA <b>11.77s</b></span>
-          <span>RTF <b>3.17</b></span>
-          <span>CAM++ <b>0.548</b></span>
-          <span>PESQ <b>3.72</b></span>
-          <span>SI-SDR <b>22.5 dB</b></span>
-          <span>CPS <b>4.94</b></span>
+          <span>TTFA <b>6.35s</b></span>
+          <span>RTF <b>1.89</b></span>
+          <span>PESQ <b>3.78</b></span>
+          <span>SI-SDR <b>22.4 dB</b></span>
+          <span>CPS <b>5.07</b></span>
+          <span>Dead-air <b>0.66s</b></span>
           <span>Turns <b>7/7</b></span>
         </div>
         <div class="players">
-          <label>v1.6 中文译制 (60.4s)<audio controls preload="none" src="assets/03_zh.mp3"></audio></label>
+          <label>v1.6 中文译制 (61.8s)<audio controls preload="none" src="assets/03_zh.mp3"></audio></label>
           <label>English Original<audio controls preload="none" src="assets/03_en.mp3"></audio></label>
         </div>
         <details open>
           <summary>中文 SSE 译稿 (7 turns, hygiene=0)</summary>
-          <div class="turns"><div class="turn"><span class="spk">Molly Webster</span><p>你好，Latif Nasser，你休完声带假回来了。</p></div>
-<div class="turn"><span class="spk">Latif Nasser</span><p>你好，莫莉·韦伯斯特。是啊，现在你坐上了联合主持的位置。我不在的这段时间，发生了不少事。好，我先给可能知道、也可能不知道的朋友们补个前情。因为我们之前都是在节目快结束的时候宣布这些消息，谁知道大家有没有听到最后呢。</p></div>
-<div class="turn"><span class="spk">Molly Webster</span><p>能坚持听到片尾的，那可都是我们最铁、最爱的听众了。</p></div>
-<div class="turn"><span class="spk">Latif Nasser</span><p>对，没错。我的声带受了伤，得请一阵子病假休养，现在我回来了。露露则转去了我们的儿童节目《万物星球》，做全职了。她现在一门心思扑在那边，这挺让人兴奋的，尤其是对《万物星球》的听众来说。对《Radiolab》的听众也是好事，因为莫莉终于从自己的小角落里被拉出来了。</p></div>
+          <div class="turns"><div class="turn"><span class="spk">Molly Webster</span><p>你好呀，Latif Nasser。你声带休假回来啦。</p></div>
+<div class="turn"><span class="spk">Latif Nasser</span><p>你好呀，莫莉·韦伯斯特。对，而且你现在坐上联合主持席了。我不在的这段时间，发生了好多事。好，那我先给可能知道、也可能不知道的朋友们补补课。因为我们之前都是在节目快结束的时候宣布这些消息，谁知道大家会不会听到最后呢。</p></div>
+<div class="turn"><span class="spk">Molly Webster</span><p>还愿意听到片尾名单的，那可都是我们最爱的听众了。</p></div>
+<div class="turn"><span class="spk">Latif Nasser</span><p>没错。我的声带受了伤，只好请了一段时间的医疗休假，现在我回来了。露露则转去了我们的儿童节目《Terrestrials》，全职投入那边的工作。所以她现在一直都在做这档节目。这挺让人兴奋的，尤其对《Terrestrials》的听众来说。对《Radiolab》的听众也是个好消息，因为莫莉终于从她的小角落里被请出来了。</p></div>
 <div class="turn"><span class="spk">Molly Webster</span><p>我才不叫那是小角落呢。</p></div>
-<div class="turn"><span class="spk">Latif Nasser</span><p>我会说，你之前是机动记者，满世界跑。现在呢，我们要把你请进主持阵容了。</p></div>
-<div class="turn"><span class="spk">Molly Webster</span><p>我可太兴奋了，肯定会特别棒，咱们大干一场吧！</p></div></div>
+<div class="turn"><span class="spk">Latif Nasser</span><p>要我说，你之前可是满世界跑的流动外派记者。现在呢，我们要把你请进主持阵容了。</p></div>
+<div class="turn"><span class="spk">Molly Webster</span><p>我可太兴奋了，肯定会特别棒。咱们一起把它干漂亮！</p></div></div>
         </details>
       </div>
     </article>
     <article class="card">
       <a href="assets/04_cover.png" target="_blank" rel="noopener">
-        <img class="cover" src="assets/04_cover.png" alt="尼尔·德格拉斯·泰森：把宇宙讲回人间" loading="lazy">
+        <img class="cover" src="assets/04_cover.png" alt="把宇宙讲回人间：尼尔·德格拉斯·泰森的宇宙视角" loading="lazy">
       </a>
       <div class="meta">
         <div class="slug">#04 · 08_tyson_cosmic_panel</div>
-        <h2>尼尔·德格拉斯·泰森：把宇宙讲回人间</h2>
+        <h2>把宇宙讲回人间：尼尔·德格拉斯·泰森的宇宙视角</h2>
         <div class="pills">
-          <span>TTFA <b>5.46s</b></span>
-          <span>RTF <b>2.73</b></span>
-          <span>CAM++ <b>0.568</b></span>
-          <span>PESQ <b>3.00</b></span>
-          <span>SI-SDR <b>17.6 dB</b></span>
-          <span>CPS <b>5.84</b></span>
+          <span>TTFA <b>13.16s</b></span>
+          <span>RTF <b>2.08</b></span>
+          <span>PESQ <b>3.78</b></span>
+          <span>SI-SDR <b>23.5 dB</b></span>
+          <span>CPS <b>4.52</b></span>
+          <span>Dead-air <b>0.70s</b></span>
           <span>Turns <b>4/4</b></span>
         </div>
         <div class="players">
-          <label>v1.6 中文译制 (33.2s)<audio controls preload="none" src="assets/04_zh.mp3"></audio></label>
+          <label>v1.6 中文译制 (38.7s)<audio controls preload="none" src="assets/04_zh.mp3"></audio></label>
           <label>English Original<audio controls preload="none" src="assets/04_en.mp3"></audio></label>
         </div>
         <details open>
           <summary>中文 SSE 译稿 (4 turns, hygiene=0)</summary>
-          <div class="turns"><div class="turn"><span class="spk">Neil deGrasse Tyson</span><p>叫我 Neil 就好，对，叫我 Neil。</p></div>
-<div class="turn"><span class="spk">Gary Jordan</span><p>尼尔，我一直是你的老粉丝，你做的一切我都特别佩服。克里斯有天体物理学的背景，你也有天体物理学的背景，而我呢，就是角落里那个默默围观的人，特别欣赏你能把那么复杂的科学，讲得让人一听就懂。</p></div>
-<div class="turn"><span class="spk">Neil deGrasse Tyson</span><p>可你们已经有克里斯了呀，还要我干嘛？我又没上过太空，没什么可聊的。真没什么可聊的。</p></div>
-<div class="turn"><span class="spk">Gary Jordan</span><p>也许你没有亲身经历，但你对宇宙的观察，还有你看待宇宙的方式，那种宇宙视角，才是我真正想聊的。而且你总能用各种方式，把这些高深的东西讲得特别接地气。</p></div></div>
+          <div class="turns"><div class="turn"><span class="spk">Neil deGrasse Tyson</span><p>Neil，请叫我 Neil。对。</p></div>
+<div class="turn"><span class="spk">Gary Jordan</span><p>Neil，我一直是你的粉丝，你做的一切我都特别喜欢。Chris 是学天体物理出身的，你也是天体物理出身，而我呢，就是角落里那个安静的旁观者，特别佩服你能把复杂的科学讲得简明易懂。</p></div>
+<div class="turn"><span class="spk">Neil deGrasse Tyson</span><p>可你们已经有 Chris 了，还要我干嘛？我又没进过轨道，啥也没有。真的，我啥也没有。</p></div>
+<div class="turn"><span class="spk">Gary Jordan</span><p>可能你确实没有亲身经历，但你对宇宙的观察、你看宇宙的方式，这种宇宙视角才是我真正想聊的。而且你总能用各种方式，把这些高深的内容讲得特别接地气。</p></div></div>
         </details>
       </div>
     </article></main>
