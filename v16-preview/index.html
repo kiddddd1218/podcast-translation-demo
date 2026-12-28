@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darvin v1.6 Preview — 4-Clip E2E</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --bd:#30363d; --fg:#e6edf3; --mut:#8b949e; --acc:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--fg); font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",sans-serif; }
+  header { max-width:1280px; margin:0 auto 24px; }
+  h1 { margin:0 0 8px; font-size:24px; }
+  .stats { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .stats span, .pills span { background:#1f2937; border:1px solid var(--bd); border-radius:999px; padding:4px 11px; font-size:12px; color:#d0d7de; }
+  .stats b, .pills b { color:#fff; }
+  .grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .cover { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:#000; }
+  .meta { padding:16px; }
+  .slug { font-size:12px; color:var(--mut); }
+  h2 { margin:4px 0 10px; font-size:18px; }
+  .pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .players { display:grid; gap:8px; margin-bottom:12px; }
+  label { font-size:12px; color:var(--mut); display:flex; flex-direction:column; gap:4px; }
+  audio { width:100%; height:36px; }
+  details summary { cursor:pointer; color:var(--acc); font-size:13px; margin-bottom:8px; }
+  .turn { border-left:2px solid var(--acc); padding:4px 0 4px 10px; margin:8px 0; }
+  .spk { font-size:11px; font-weight:600; color:var(--acc); text-transform:uppercase; }
+  .turn p { margin:2px 0 0; font-size:13px; color:#d8dee4; }
+  @media (max-width:600px) { body { padding:12px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Darvin Subnet 326 · v1.6 Live E2E Preview</h1>
+  <div style="color:var(--mut)">Bespoke <code>gemini-3.1-flash-image</code> covers + <code>moonshotai/kimi-k3.1-pro</code> decoupled SSE + local optimized <code>VoxCPM2</code> + <code>Mel-RoFormer Deux</code></div>
+  <div class="stats">
+    <span>Boot <b>49s</b> (vs 47m)</span>
+    <span>RAM <b>2.69 / 8 GiB</b></span>
+    <span>Mean TTFA <b>9.77s</b> (vs 32.33s)</span>
+    <span>Mean RTF <b>2.75</b></span>
+    <span>Mean CAM++ <b>0.568</b></span>
+    <span>Mean PESQ <b>3.50</b></span>
+    <span>Covers <b>4/4 API</b></span>
+    <span>Hygiene <b>0 issues</b></span>
+  </div>
+</header>
+<main class="grid">
+    <article class="card">
+      <a href="assets/01_cover.png" target="_blank" rel="noopener">
+        <img class="cover" src="assets/01_cover.png" alt="专注、学习与创造力：大脑如何切换最佳状态" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="slug">#01 · 02_huberman_bass</div>
+        <h2>专注、学习与创造力：大脑如何切换最佳状态</h2>
+        <div class="pills">
+          <span>TTFA <b>10.34s</b></span>
+          <span>RTF <b>1.99</b></span>
+          <span>CAM++ <b>0.599</b></span>
+          <span>PESQ <b>3.63</b></span>
+          <span>SI-SDR <b>23.4 dB</b></span>
+          <span>CPS <b>5.23</b></span>
+          <span>Turns <b>2/2</b></span>
+        </div>
+        <div class="players">
+          <label>v1.6 中文译制 (52.0s)<audio controls preload="none" src="assets/01_zh.mp3"></audio></label>
+          <label>English Original<audio controls preload="none" src="assets/01_en.mp3"></audio></label>
+        </div>
+        <details open>
+          <summary>中文 SSE 译稿 (2 turns, hygiene=0)</summary>
+          <div class="turns"><div class="turn"><span class="spk">Andrew Huberman</span><p>我是安德鲁·休伯曼，在斯坦福大学医学院当教授，教的是神经生物学和眼科学。今天请来的嘉宾是维诺德·梅农博士。他是认知神经科学和系统神经科学领域的专家，也是斯坦福大学医学院精神病学与行为科学系的教授。</p></div>
+<div class="turn"><span class="spk">Andrew Huberman</span><p>他专门研究注意力，包括注意力为什么会出问题，以及那些最扎实的神经科学实验，能告诉我们哪些方法可以提升专注力，让学习更高效。他也是默认模式网络，也就是 DMN 方面的专家。默认模式网络由多个脑区组成，它有个很反常的特点：我们没有刻意关注什么，也没在做事的时候，这些脑区反而很活跃。它们似乎还能推动创造力，可一旦活跃过头，就可能加重负面情绪和抑郁。所以，这个网络特别有意思，具体是好事还是坏事，得看当时的情况。</p></div></div>
+        </details>
+      </div>
+    </article>
+    <article class="card">
+      <a href="assets/02_cover.png" target="_blank" rel="noopener">
+        <img class="cover" src="assets/02_cover.png" alt="小龙虾的隐秘江湖：溪流里的装甲生存家" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="slug">#02 · 03_ologies_female</div>
+        <h2>小龙虾的隐秘江湖：溪流里的装甲生存家</h2>
+        <div class="pills">
+          <span>TTFA <b>9.65s</b></span>
+          <span>RTF <b>2.99</b></span>
+          <span>CAM++ <b>0.607</b></span>
+          <span>PESQ <b>3.55</b></span>
+          <span>SI-SDR <b>24.9 dB</b></span>
+          <span>CPS <b>4.48</b></span>
+          <span>Turns <b>2/2</b></span>
+        </div>
+        <div class="players">
+          <label>v1.6 中文译制 (54.0s)<audio controls preload="none" src="assets/02_zh.mp3"></audio></label>
+          <label>English Original<audio controls preload="none" src="assets/02_en.mp3"></audio></label>
+        </div>
+        <details open>
+          <summary>中文 SSE 译稿 (2 turns, hygiene=0)</summary>
+          <div class="turns"><div class="turn"><span class="spk">Alie Ward</span><p>咱们这期节目，绝对是一听就成经典，完全就是你们最爱的那一款。这期聊的东西，你可能现在还不感兴趣，但听完保准上头。我原本以为，自己已经挺喜欢螯虾了。结果这回坐下来一聊，地点就在西弗吉尼亚州西利伯蒂的一间实验室里，校园夹在溪流和山丘之间，屋里摆满了标本。聊完我才发现，我哪是挺喜欢，我是爱死螯虾了，说不定已经着迷了。</p></div>
+<div class="turn"><span class="spk">Alie Ward</span><p>我来给你们还原一下当天的场景。那是初秋，雨一会儿下一会儿停，跟按开关似的。下午天气还热，雨打在路面上，蒸起一股泥土味，空气里全是湿漉漉的水汽。我约了螯虾学家带我参观，到得稍微早了点。而且这回可不是一位，是两位螯虾学家一起带我逛。</p></div></div>
+        </details>
+      </div>
+    </article>
+    <article class="card">
+      <a href="assets/03_cover.png" target="_blank" rel="noopener">
+        <img class="cover" src="assets/03_cover.png" alt="近乎完美的搭档：新主持就位" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="slug">#03 · 05_radiolab_banter</div>
+        <h2>近乎完美的搭档：新主持就位</h2>
+        <div class="pills">
+          <span>TTFA <b>11.80s</b></span>
+          <span>RTF <b>2.72</b></span>
+          <span>CAM++ <b>0.504</b></span>
+          <span>PESQ <b>3.46</b></span>
+          <span>SI-SDR <b>21.0 dB</b></span>
+          <span>CPS <b>5.10</b></span>
+          <span>Turns <b>7/7</b></span>
+        </div>
+        <div class="players">
+          <label>v1.6 中文译制 (60.4s)<audio controls preload="none" src="assets/03_zh.mp3"></audio></label>
+          <label>English Original<audio controls preload="none" src="assets/03_en.mp3"></audio></label>
+        </div>
+        <details open>
+          <summary>中文 SSE 译稿 (7 turns, hygiene=0)</summary>
+          <div class="turns"><div class="turn"><span class="spk">Molly Webster</span><p>你好啊，Latif Nasser，你终于休完声带假回来啦！</p></div>
+<div class="turn"><span class="spk">Latif Nasser</span><p>你好啊，莫莉·韦伯斯特。是啊，而且你现在已经坐上联合主持的位置了。我不在的这段时间，真是发生了不少事。好，那我先给听众同步一下近况，不管大家知不知道，都听我说两句。因为我们之前是在节目快结束的时候宣布这些消息的，可谁说得准呢，大家会不会一直听到最后。</p></div>
+<div class="turn"><span class="spk">Molly Webster</span><p>能一直听到片尾的，那可都是我们最铁、最爱的听众了。</p></div>
+<div class="turn"><span class="spk">Latif Nasser</span><p>对。我声带受伤了，得请一段时间病假，现在我回来了。露露转到我们的儿童节目《Terrestrials》做全职了。她现在一直在那边，这挺让人兴奋的，尤其是对《Terrestrials》的听众来说。对《Radiolab》的听众也是个好消息，因为莫莉终于从她那个小角落里被请出来了。</p></div>
+<div class="turn"><span class="spk">Molly Webster</span><p>我才不觉得那是什么小角落呢。</p></div>
+<div class="turn"><span class="spk">Latif Nasser</span><p>你之前是机动记者，满世界跑。现在呢，我们是把你请进主持阵容了。</p></div>
+<div class="turn"><span class="spk">Molly Webster</span><p>我可太兴奋了，肯定会特别棒，咱们好好干一场！</p></div></div>
+        </details>
+      </div>
+    </article>
+    <article class="card">
+      <a href="assets/04_cover.png" target="_blank" rel="noopener">
+        <img class="cover" src="assets/04_cover.png" alt="尼尔·德格拉斯·泰森：把宇宙视角带回地球" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="slug">#04 · 08_tyson_cosmic_panel</div>
+        <h2>尼尔·德格拉斯·泰森：把宇宙视角带回地球</h2>
+        <div class="pills">
+          <span>TTFA <b>7.28s</b></span>
+          <span>RTF <b>3.29</b></span>
+          <span>CAM++ <b>0.563</b></span>
+          <span>PESQ <b>3.37</b></span>
+          <span>SI-SDR <b>20.8 dB</b></span>
+          <span>CPS <b>5.35</b></span>
+          <span>Turns <b>4/4</b></span>
+        </div>
+        <div class="players">
+          <label>v1.6 中文译制 (34.6s)<audio controls preload="none" src="assets/04_zh.mp3"></audio></label>
+          <label>English Original<audio controls preload="none" src="assets/04_en.mp3"></audio></label>
+        </div>
+        <details open>
+          <summary>中文 SSE 译稿 (4 turns, hygiene=0)</summary>
+          <div class="turns"><div class="turn"><span class="spk">Neil deGrasse Tyson</span><p>Neil，叫我 Neil 就行。对。</p></div>
+<div class="turn"><span class="spk">Gary Jordan</span><p>尼尔，我一直是你的粉丝，你做的一切我都特别喜欢。克里斯是学天体物理出身的，你也是天体物理学背景，我呢，就安安静静坐在角落里当个旁观者，特别佩服你能把那些复杂的科学讲得这么明白易懂。</p></div>
+<div class="turn"><span class="spk">Neil deGrasse Tyson</span><p>可你已经有克里斯了，还要我干嘛？我又没上过太空，啥都没有。真的，我啥都没有。</p></div>
+<div class="turn"><span class="spk">Gary Jordan</span><p>对，你确实没有亲身经历，但你对宇宙的观察和理解，那种宇宙视角，才是我真正想聊的。而且你总能用各种方式，把这些高深的科学讲回现实，讲得特别接地气。</p></div></div>
+        </details>
+      </div>
+    </article></main>
+</body>
+</html>
