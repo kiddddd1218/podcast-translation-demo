@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darvin Subnet 326 · v1.7 Review (E2E &amp; Stability A/B)</title>
+<style>
+:root { --bg:#0d1117; --card:#161b22; --bd:#30363d; --fg:#e6edf3; --mut:#8b949e; --acc:#58a6ff; --ok:#3fb950; --row:#1c2128; }
+* { box-sizing:border-box; }
+body { margin:0; padding:24px; background:var(--bg); color:var(--fg); font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",sans-serif; }
+header, section { max-width:1280px; margin:0 auto 28px; }
+h1 { margin:0 0 8px; font-size:24px; }
+h2.sec { margin:0 0 8px; font-size:20px; border-bottom:1px solid var(--bd); padding-bottom:6px; }
+.nav { margin:8px 0 10px; display:flex; gap:14px; flex-wrap:wrap; }
+.nav a { color:var(--acc); text-decoration:none; font-size:13px; }
+.stats { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.stats span, .pills span { background:#1f2937; border:1px solid var(--bd); border-radius:999px; padding:4px 11px; font-size:12px; color:#d0d7de; }
+.stats b, .pills b { color:#fff; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:20px; }
+.ab-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:16px; margin-top:16px; }
+.card { background:var(--card); border:1px solid var(--bd); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+.cover { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:#000; }
+.meta { padding:16px; }
+.slug { font-size:12px; color:var(--mut); }
+h3 { margin:4px 0 10px; font-size:17px; }
+.pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.players { display:grid; gap:8px; margin-bottom:12px; }
+label { font-size:12px; color:var(--mut); display:flex; flex-direction:column; gap:4px; }
+audio { width:100%; height:36px; }
+details summary { cursor:pointer; color:var(--acc); font-size:13px; margin-bottom:8px; }
+.turn { border-left:2px solid var(--acc); padding:4px 0 4px 10px; margin:8px 0; }
+.spk { font-size:11px; font-weight:600; color:var(--acc); text-transform:uppercase; }
+.turn p { margin:2px 0 0; font-size:13px; color:#d8dee4; }
+.turn p.en { color:var(--mut); font-size:12px; margin-top:3px; }
+.tbl-wrap { overflow-x:auto; border:1px solid var(--bd); border-radius:12px; background:var(--card); }
+table { width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }
+th, td { padding:8px 10px; border-bottom:1px solid var(--bd); text-align:right; white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; font-weight:600; }
+th { background:var(--row); color:#d0d7de; }
+tr.hl td { background:rgba(63,185,80,0.09); }
+tr:last-child td { border-bottom:none; }
+.note { color:var(--mut); font-size:12.5px; margin:8px 0 0; }
+@media (max-width:600px) { body { padding:12px; } .grid, .ab-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Darvin Subnet 326 · v1.7 Review (100% Local VoxCPM2)</h1>
+  <div style="color:var(--mut)">Chunk-0 self-lock (<code>VOXCPM_WARMUP_MODE=self</code>) + <code>torch.compile</code> (<code>VOXCPM_OPTIMIZE=1</code>, 10 steps) + adaptive exclamation retry + lazy <code>HY-MT2-7B</code> fallback with <code>_infer_lock</code> + <code>Mel-RoFormer Deux</code></div>
+  <div class="nav">
+    <a href="#e2e">1. Docker E2E (4 Episodes)</a>
+    <a href="#ab">2. Stability A/B (5 Clips)</a>
+    <a href="https://github.com/kiddddd1218/podcast-translation-demo/tree/main/mcp-test-cases" target="_blank" rel="noopener">PM MCP Test Cases (v0.2) →</a>
+  </div>
+  <div class="stats">
+    <span>Cold /ready <b>242.31s</b> (vs 29.7m v1.6)</span>
+    <span>Steady RSS <b>4.71 / 8 GiB</b> (oom=false)</span>
+    <span>E2E Mean TTFA <b>8.69s</b> (TTS <b>5.04s</b>)</span>
+    <span>E2E Mean RTF <b>1.30</b> (TTS <b>0.934</b>)</span>
+    <span>Self-Lock <b>94.4%</b> (0s overhead)</span>
+    <span>Arousal Spikes <b>7/66 (10.6%)</b></span>
+    <span>Turns &amp; Covers <b>4/4 PASS</b></span>
+  </div>
+</header>
+<section id="e2e">
+  <h2 class="sec">1. Full 8 GiB / 4 CPU Docker E2E Review (4 Episodes)</h2>
+  <p class="note" style="margin:0 0 14px">Verified in local container (non-root UID 2002, 0 API fallbacks, 0 errors, alternating audio-first &amp; content-first). Primary cover model <code>gemini-3.1-flash-image</code> returned HTTP 503 during the test window and automatically fell back to <code>gpt-image-2</code> for all 4 covers.</p>
+  <div class="grid">
+    <article class="card">
+      <a href="assets/e2e_01_cover.png" target="_blank" rel="noopener">
+        <img class="cover" src="assets/e2e_01_cover.png" alt="掌控专注、学习与创造力：解码大脑的注意力网络" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="slug">#01 · 02_huberman_bass · audio_first · mp3/24k/ch=1</div>
+        <h3>掌控专注、学习与创造力：解码大脑的注意力网络</h3>
+        <div class="pills">
+          <span>TTFA <b>9.59s</b></span>
+          <span>RTF <b>1.149</b></span>
+          <span>Dur <b>47.54s</b></span>
+          <span>Turns <b>2/2</b></span>
+          <span>Cover <b>1024×1024</b></span>
+        </div>
+        <div class="players">
+          <label>v1.7 中文译制 (47.54s)<audio controls preload="none" src="assets/e2e_01_zh.mp3"></audio></label>
+          <label>English Original<audio controls preload="none" src="assets/e2e_01_en.mp3"></audio></label>
+        </div>
+        <details open>
+          <summary>Side-by-side EN ↔ ZH Transcript (2 turns)</summary>
+          <div class="turns"><div class="turn"><span class="spk">Andrew Huberman</span><p>我是 Andrew Huberman，在斯坦福大学医学院当教授，教的是神经生物学和眼科学。今天请来的嘉宾是维诺德·梅农博士。维诺德·梅农博士是一位认知与系统神经科学家，也是斯坦福大学医学院精神病学与行为科学教授。</p><p class="en">I&#x27;m Andrew Huberman, and I&#x27;m a professor of neurobiology and ophthalmology at Stanford School of Medicine. My guest today is Dr. Vinod Menon. Dr. Vinod Menon is a cognitive and systems neuroscientist and professor of psychiatry and behavioral sciences at Stanford University School of Medicine.</p></div><div class="turn"><span class="spk">Andrew Huberman</span><p>他专门研究注意力，包括注意力为什么会出问题，以及最顶尖的神经科学实验告诉我们，怎么做才能提升专注力，让学习更高效。他也是默认模式网络，也就是 DMN 方面的专家。默认模式网络由好几个脑区组成，它有个很反常的特点：我们不去关注任何事情，也不做什么的时候，它反而很活跃。这个网络似乎还能推动创造力，可要是活跃过了头，就可能加重负面情绪和抑郁。所以，这是个特别有意思的网络，是好是坏，得看具体情况。</p><p class="en">He&#x27;s an expert in attention, what causes challenges in attention, and what the best neuroscience experiments tell us we can do to increase our ability to focus and learn more effectively. He is also an expert on the default mode network or DMN. The default mode network is a collection of brain areas that have the unusual property of being active when we are not attending to something or doing anything. They also seem to drive creativity and when they are overactive can exacerbate negative mood and depression. So it&#x27;s a very interesting network. It has both positive and negative effects depending on the context.</p></div></div>
+        </details>
+      </div>
+    </article>
+
+    <article class="card">
+      <a href="assets/e2e_02_cover.png" target="_blank" rel="noopener">
+        <img class="cover" src="assets/e2e_02_cover.png" alt="小龙虾的秘密江湖：两位专家带你潜入溪流" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="slug">#02 · 03_ologies_female · content_first · mp3/24k/ch=1</div>
+        <h3>小龙虾的秘密江湖：两位专家带你潜入溪流</h3>
+        <div class="pills">
+          <span>TTFA <b>10.01s</b></span>
+          <span>RTF <b>1.485</b></span>
+          <span>Dur <b>54.38s</b></span>
+          <span>Turns <b>2/2</b></span>
+          <span>Cover <b>1024×1024</b></span>
+        </div>
+        <div class="players">
+          <label>v1.7 中文译制 (54.38s)<audio controls preload="none" src="assets/e2e_02_zh.mp3"></audio></label>
+          <label>English Original<audio controls preload="none" src="assets/e2e_02_en.mp3"></audio></label>
+        </div>
+        <details open>
+          <summary>Side-by-side EN ↔ ZH Transcript (2 turns)</summary>
+          <div class="turns"><div class="turn"><span class="spk">Alie Ward</span><p>咱们这期绝对是一听就上瘾的经典，完全就是你们喜欢的那一口。这期聊的东西，你可能暂时还没什么兴趣，不过听完就不一定了。我原本以为自己挺喜欢螯虾的，结果跟专家坐下来深聊了一场，地点就在西弗吉尼亚州西利伯蒂，一所藏在溪流和山丘之间的大学校园里，实验室里摆满了标本。聊完我才发现，我哪是喜欢啊，我是爱死螯虾了，说不定已经彻底迷上了。</p><p class="en">We have an instant classic on our hands. It&#x27;s just like you like them. It&#x27;s on a topic that you don&#x27;t care about, perhaps, yet, but you&#x27;re about to. I thought I really liked crayfish. And then after this sit-down chat, which was set in a specimen-filled lab on a campus tucked between the creeks and the hills of West Liberty, West Virginia, I have come to realize I love crayfish. I might be obsessed with them.</p></div><div class="turn"><span class="spk">Alie Ward</span><p>我先给你们描一描当时那个画面。那天是初秋，雨就跟开关灯似的，一会儿下一会儿停。下午路面还热着呢，雨水一浇，蒸起一股泥土味儿，空气里全是湿漉漉的雾气。我约了参观，到得稍微早了点。带我逛的螯虾学家，可不是一位，是两位。</p><p class="en">So let me set the scene. Early autumn rains went on and off like a light switch this day. The hot afternoon pavement steamed with the smell of earth and mud and this humid mist. I was a little early for my tour with not one, but two astacologists.</p></div></div>
+        </details>
+      </div>
+    </article>
+
+    <article class="card">
+      <a href="assets/e2e_03_cover.png" target="_blank" rel="noopener">
+        <img class="cover" src="assets/e2e_03_cover.png" alt="新搭档就位：Radiolab 的幕后接力" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="slug">#03 · 05_radiolab_banter · audio_first · mp3/24k/ch=1</div>
+        <h3>新搭档就位：Radiolab 的幕后接力</h3>
+        <div class="pills">
+          <span>TTFA <b>8.42s</b></span>
+          <span>RTF <b>1.167</b></span>
+          <span>Dur <b>63.34s</b></span>
+          <span>Turns <b>7/7</b></span>
+          <span>Cover <b>1024×1024</b></span>
+        </div>
+        <div class="players">
+          <label>v1.7 中文译制 (63.34s)<audio controls preload="none" src="assets/e2e_03_zh.mp3"></audio></label>
+          <label>English Original<audio controls preload="none" src="assets/e2e_03_en.mp3"></audio></label>
+        </div>
+        <details open>
+          <summary>Side-by-side EN ↔ ZH Transcript (7 turns)</summary>
+          <div class="turns"><div class="turn"><span class="spk">Molly Webster</span><p>你好，拉蒂夫·纳赛尔。你声带休假回来了。</p><p class="en">Hello, Latif Nasser. You are back from vocal cord leave.</p></div><div class="turn"><span class="spk">Latif Nasser</span><p>你好，莫莉·韦伯斯特。对，你现在坐上联合主持的位置了。我不在的这段时间，发生了不少事。好，那我先给大家补补近况，不管你是知道还是不知道。因为我们之前都是在节目快结束的时候宣布这些事，谁知道大家会不会继续听到最后啊。</p><p class="en">Hello, Molly Webster. Yeah, and you are now in the co-host chair. A lot happened while I was gone. Okay, so let me just catch up people who may or may not know, because I feel like we announced stuff at the end of episodes, and who knows if people stick around.</p></div><div class="turn"><span class="spk">Molly Webster</span><p>只有我们最喜欢的听众，才会一直听到片尾名单那儿。</p><p class="en">It&#x27;s only our most favorite listeners that are still listening at the credits.</p></div><div class="turn"><span class="spk">Latif Nasser</span><p>对，就是这样。我之前声带受了伤，得请一阵子病假，现在总算回来了。露露呢，已经转到我们的儿童节目《Terrestrials》，全职去做那档节目了。她现在会一直待在那边，这挺让人兴奋的，尤其是对《Terrestrials》的听众来说。对《Radiolab》的听众也是个好消息，因为莫莉终于从她那个小角落里被拉出来了。</p><p class="en">That&#x27;s right. So I injured my vocal cords. I had to go on medical leave for a little while, and now I&#x27;m back. Lulu has moved to Terrestrials, our kids&#x27; show, to go full-time. So Lulu is now on that all the time, which is exciting, especially for Terrestrials listeners, and exciting for Radiolab listeners, because Molly&#x27;s been pulled out of her corner.</p></div><div class="turn"><span class="spk">Molly Webster</span><p>我可不会说那是个角落。</p><p class="en">I wouldn&#x27;t call it a corner.</p></div><div class="turn"><span class="spk">Latif Nasser</span><p>要我说，你之前是满世界跑的机动记者，现在呢，我们要把你请进主持阵容了。</p><p class="en">I would call it—you had the world as a roving correspondent. And now we&#x27;re bringing you onto the host stage.</p></div><div class="turn"><span class="spk">Molly Webster</span><p>我可太期待了，肯定会特别棒，咱们好好干一场！</p><p class="en">I&#x27;m stoked. It&#x27;s going to be great. Let&#x27;s kill it.</p></div></div>
+        </details>
+      </div>
+    </article>
+
+    <article class="card">
+      <a href="assets/e2e_04_cover.png" target="_blank" rel="noopener">
+        <img class="cover" src="assets/e2e_04_cover.png" alt="尼尔·泰森：把宇宙讲回人间" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="slug">#04 · 08_tyson_cosmic_panel · content_first · mp3/24k/ch=1</div>
+        <h3>尼尔·泰森：把宇宙讲回人间</h3>
+        <div class="pills">
+          <span>TTFA <b>6.74s</b></span>
+          <span>RTF <b>1.409</b></span>
+          <span>Dur <b>36.91s</b></span>
+          <span>Turns <b>4/4</b></span>
+          <span>Cover <b>1024×1024</b></span>
+        </div>
+        <div class="players">
+          <label>v1.7 中文译制 (36.91s)<audio controls preload="none" src="assets/e2e_04_zh.mp3"></audio></label>
+          <label>English Original<audio controls preload="none" src="assets/e2e_04_en.mp3"></audio></label>
+        </div>
+        <details open>
+          <summary>Side-by-side EN ↔ ZH Transcript (4 turns)</summary>
+          <div class="turns"><div class="turn"><span class="spk">Neil deGrasse Tyson</span><p>叫我尼尔就行，对。</p><p class="en">Neil, please call me Neil. Yes.</p></div><div class="turn"><span class="spk">Gary Jordan</span><p>尼尔，我当然是你多年的粉丝，你做的一切我都一直关注。克里斯有天体物理学的背景，你也是天体物理学出身，而我呢，就是角落里一个安静的观察者，特别佩服你能把复杂的科学讲得简明易懂。</p><p class="en">Neil, of course, longtime fan of all you&#x27;re doing. Chris has a background in astrophysics, you have a background in astrophysics, and I am a silent observer in the corner appreciating how you condense complicated science into something understandable.</p></div><div class="turn"><span class="spk">Neil deGrasse Tyson</span><p>可你身边已经有克里斯了，还要我干嘛？我又没进入过轨道，啥也没有。真的，我这儿没什么能拿出来说的。</p><p class="en">But you got Chris, so what do you need me for? I haven&#x27;t been in orbit. I got nothing. You know, I got nothing.</p></div><div class="turn"><span class="spk">Gary Jordan</span><p>也许你没有亲身经历，但你的观察，还有你看待宇宙的方式，这种宇宙视角，才是我真正想聊的。而且你总能用各种办法，把这些高深的道理讲得特别接地气。</p><p class="en">Maybe not firsthand experience, but your observation and how you view the universe—that cosmic perspective is really what I want to get into, and you bring it back down to earth in so many ways.</p></div></div>
+        </details>
+      </div>
+    </article></div>
+</section>
+<section id="ab">
+  <h2 class="sec">2. PM Feedback A/B Audition — Timbre Stability &amp; Arousal Control</h2>
+  <p class="note" style="margin:0 0 12px">Controlled 66-chunk benchmark (8 podcast clips + 10-turn exclamation/short-reaction stress block). Natural single <code>！</code> is kept on attempt 0; adaptive softening triggers on retry only after arousal/timbre drift.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Config</th><th>Load+Warm</th><th>Lock (pre/self)</th><th>Lock Time</th><th>Mean TTFA</th><th>eff_rtf (incl. lock)</th><th>cos_ref (p10)</th><th>cos_anchor</th><th>adj_cos</th><th>min_half (mean)</th><th>Arousal Spikes</th><th>PESQ (min)</th><th>&gt;6.3 cps</th></tr></thead>
+      <tbody><tr><td>v16_baseline</td><td>12.1s</td><td>—</td><td>0.0s</td><td>10.5s</td><td><b>1.922</b> (1.922)</td><td>0.6194 (0.5511)</td><td>0.8998</td><td>0.7308</td><td>0.5209 (0.8621)</td><td>10/66</td><td>3.762 (1.769)</td><td>1.5%</td></tr>
+<tr><td>v17_lock_s10</td><td>12.2s</td><td>88.9% (8/8)</td><td>291.39s</td><td>9.63s</td><td><b>1.837</b> (2.369)</td><td>0.5889 (0.4804)</td><td>0.941</td><td>0.8498</td><td>0.764 (0.8897)</td><td>10/66</td><td>3.691 (2.201)</td><td>17.2%</td></tr>
+<tr><td>v17_lock_s12</td><td>12.6s</td><td>77.8% (8/6)</td><td>319.21s</td><td>11.61s</td><td><b>2.437</b> (3.015)</td><td>0.5802 (0.4809)</td><td>0.9365</td><td>0.8305</td><td>0.7167 (0.8837)</td><td>14/66</td><td>3.718 (2.219)</td><td>4.7%</td></tr>
+<tr><td>v17_selflock_s10</td><td>13.3s</td><td>94.4% (0/17)</td><td>0.0s</td><td>9.46s</td><td><b>1.797</b> (1.797)</td><td>0.6057 (0.5049)</td><td>0.9326</td><td>0.8284</td><td>0.7103 (0.8789)</td><td>8/66</td><td>3.661 (2.201)</td><td>12.3%</td></tr>
+<tr class="hl"><td>v17_selflock_s10_compile ★</td><td>240.9s</td><td>94.4% (0/17)</td><td>0.0s</td><td>5.04s</td><td><b>0.934</b> (0.934)</td><td>0.6023 (0.5183)</td><td>0.9312</td><td>0.8279</td><td>0.7033 (0.8834)</td><td>7/66</td><td>3.698 (2.119)</td><td>7.7%</td></tr></tbody>
+    </table>
+  </div>
+  <p class="note">Honest caveats: <code>v17_selflock_*</code> runs also include the <code>estimate_f0_stats</code> 381 Hz boundary-lag fix and <code>cond24</code> trimmed pace fix (CAM++/SQUIM/RTF/TTFA are apples-to-apples). In <code>v17_selflock_s10_compile</code>, 3/5 chunks &gt;6.3 cps are lively Molly Webster banter (6.49–7.01 cps, lock=0.88, PESQ=3.84–4.00); <code>min_cos_half=0.7033</code> is a single chunk (Jeff Guo t2c2, lock=0.91, PESQ=3.97).</p>
+  <div class="ab-grid">
+    <article class="card">
+      <div class="meta">
+        <div class="slug">02_huberman_bass</div>
+        <h3>Andrew Huberman — Low Bass Solo</h3>
+        <p class="note" style="margin:0 0 12px">Tests self-locking on a deep male voice that failed synthetic warmup (7/10 arousal spikes in v17_lock_s10 before self-lock fix).</p>
+        <div class="players"><label>English Original<audio controls preload="none" src="assets/e2e_01_en.mp3"></audio></label><label>v16_baseline (no lock, style ctrl on, 15 steps)<audio controls preload="none" src="assets/ab/v16_baseline/02_huberman_bass.mp3"></audio></label><label>v17_lock_s10 (synthetic warmup + self-lock, 10 steps)<audio controls preload="none" src="assets/ab/v17_lock_s10/02_huberman_bass.mp3"></audio></label><label>v17_selflock_s10 (pure self-lock, uncompiled, 10 steps)<audio controls preload="none" src="assets/ab/v17_selflock_s10/02_huberman_bass.mp3"></audio></label><label>v17_selflock_s10_compile (pure self-lock + torch.compile, 10 steps)<audio controls preload="none" src="assets/ab/v17_selflock_s10_compile/02_huberman_bass.mp3"></audio></label></div>
+        
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta">
+        <div class="slug">03_ologies_female</div>
+        <h3>Alie Ward — Expressive Female Host</h3>
+        <p class="note" style="margin:0 0 12px">Tests natural expressive tone without sudden pitch jumps or shrill excitement.</p>
+        <div class="players"><label>English Original<audio controls preload="none" src="assets/e2e_02_en.mp3"></audio></label><label>v16_baseline (no lock, style ctrl on, 15 steps)<audio controls preload="none" src="assets/ab/v16_baseline/03_ologies_female.mp3"></audio></label><label>v17_lock_s10 (synthetic warmup + self-lock, 10 steps)<audio controls preload="none" src="assets/ab/v17_lock_s10/03_ologies_female.mp3"></audio></label><label>v17_selflock_s10 (pure self-lock, uncompiled, 10 steps)<audio controls preload="none" src="assets/ab/v17_selflock_s10/03_ologies_female.mp3"></audio></label><label>v17_selflock_s10_compile (pure self-lock + torch.compile, 10 steps)<audio controls preload="none" src="assets/ab/v17_selflock_s10_compile/03_ologies_female.mp3"></audio></label></div>
+        
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta">
+        <div class="slug">05_radiolab_banter</div>
+        <h3>Latif Nasser &amp; Molly Webster — Fast Banter</h3>
+        <p class="note" style="margin:0 0 12px">Tests rapid 2-speaker turn switching and speaker separation stability.</p>
+        <div class="players"><label>English Original<audio controls preload="none" src="assets/e2e_03_en.mp3"></audio></label><label>v16_baseline (no lock, style ctrl on, 15 steps)<audio controls preload="none" src="assets/ab/v16_baseline/05_radiolab_banter.mp3"></audio></label><label>v17_lock_s10 (synthetic warmup + self-lock, 10 steps)<audio controls preload="none" src="assets/ab/v17_lock_s10/05_radiolab_banter.mp3"></audio></label><label>v17_selflock_s10 (pure self-lock, uncompiled, 10 steps)<audio controls preload="none" src="assets/ab/v17_selflock_s10/05_radiolab_banter.mp3"></audio></label><label>v17_selflock_s10_compile (pure self-lock + torch.compile, 10 steps)<audio controls preload="none" src="assets/ab/v17_selflock_s10_compile/05_radiolab_banter.mp3"></audio></label></div>
+        
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta">
+        <div class="slug">08_tyson_cosmic_panel</div>
+        <h3>Neil deGrasse Tyson &amp; Gary Jordan — Panel</h3>
+        <p class="note" style="margin:0 0 12px">Tests high-dynamic-range speaker (Tyson) alongside calm host (Jordan).</p>
+        <div class="players"><label>English Original<audio controls preload="none" src="assets/e2e_04_en.mp3"></audio></label><label>v16_baseline (no lock, style ctrl on, 15 steps)<audio controls preload="none" src="assets/ab/v16_baseline/08_tyson_cosmic_panel.mp3"></audio></label><label>v17_lock_s10 (synthetic warmup + self-lock, 10 steps)<audio controls preload="none" src="assets/ab/v17_lock_s10/08_tyson_cosmic_panel.mp3"></audio></label><label>v17_selflock_s10 (pure self-lock, uncompiled, 10 steps)<audio controls preload="none" src="assets/ab/v17_selflock_s10/08_tyson_cosmic_panel.mp3"></audio></label><label>v17_selflock_s10_compile (pure self-lock + torch.compile, 10 steps)<audio controls preload="none" src="assets/ab/v17_selflock_s10_compile/08_tyson_cosmic_panel.mp3"></audio></label></div>
+        
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta">
+        <div class="slug">stress_excl_short</div>
+        <h3>Exclamation &amp; Short-Reaction Stress Block (10 turns)</h3>
+        <p class="note" style="margin:0 0 12px">Preserves genuine single &#x27;！&#x27; on attempt 0; softens adaptively on retry only if arousal/timbre drifts. Note: Alie Ward t5c0 self-locked late (t9) in v17_selflock_s10_compile.</p>
+        <div class="players"><label>v16_baseline (no lock, style ctrl on, 15 steps)<audio controls preload="none" src="assets/ab/v16_baseline/stress_excl_short.mp3"></audio></label><label>v17_lock_s10 (synthetic warmup + self-lock, 10 steps)<audio controls preload="none" src="assets/ab/v17_lock_s10/stress_excl_short.mp3"></audio></label><label>v17_selflock_s10 (pure self-lock, uncompiled, 10 steps)<audio controls preload="none" src="assets/ab/v17_selflock_s10/stress_excl_short.mp3"></audio></label><label>v17_selflock_s10_compile (pure self-lock + torch.compile, 10 steps)<audio controls preload="none" src="assets/ab/v17_selflock_s10_compile/stress_excl_short.mp3"></audio></label></div>
+        <details><summary>Stress Script (10 turns, mixed ！ &amp; short reactions)</summary><div class="turns"><div class="turn"><span class="spk">Andrew Huberman</span><p>说到专注力，其实大多数人都把顺序搞反了。我们总以为要靠意志力硬扛，但大脑真不是这么工作的。</p></div><div class="turn"><span class="spk">Andrew Huberman</span><p>没错！</p></div><div class="turn"><span class="spk">Andrew Huberman</span><p>如果你每天早上醒来先刷二十分钟手机，多巴胺基线一下就被拉乱了，整个上午都会觉得心浮气躁，很难静下来。</p></div><div class="turn"><span class="spk">Andrew Huberman</span><p>真的吗？听起来也太夸张了！</p></div><div class="turn"><span class="spk">Andrew Huberman</span><p>我一开始也不信，后来自己试了两周，结果变化非常明显！现在我都会先出门晒十分钟太阳，再打开电脑工作。</p></div><div class="turn"><span class="spk">Alie Ward</span><p>欢迎回来！今天我们要聊一个你绝对想不到的生物冷知识，其实它在淡水溪流里特别常见。</p></div><div class="turn"><span class="spk">Alie Ward</span><p>哇，太厉害了！</p></div><div class="turn"><span class="spk">Alie Ward</span><p>科学家在实验室观察了整整三年，才发现它们居然能记住同伴的气味，而且遇到危险时会主动往石缝里躲！</p></div><div class="turn"><span class="spk">Alie Ward</span><p>对对，就是那种感觉！</p></div><div class="turn"><span class="spk">Alie Ward</span><p>所以说自然界永远比我们想象的更有意思，下次去郊外玩的时候，不妨多留意一下脚边的小水沟。</p></div></div></details>
+      </div>
+    </article></div>
+</section>
+</body>
+</html>
