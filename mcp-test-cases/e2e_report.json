@@ -1,0 +1,112 @@
+{
+  "mcp_url": "http://<mcp-server>/mcp",
+  "list_voices": {
+    "count": 35,
+    "sample0_bytes": 97197,
+    "sample0_ok": true
+  },
+  "transcribe_5m": {
+    "elapsed_s": 22.21,
+    "detected_language": "en",
+    "speakers": 1,
+    "turns": 19,
+    "chapters": 6
+  },
+  "translate_10m_2wave": {
+    "seg0_ready_s": 147.85,
+    "total_s": 319.97,
+    "segments": 2,
+    "speakers": [
+      {
+        "id": "S1",
+        "gender": "male",
+        "voice_id": "V2_MTE_14",
+        "name_guess": "Harry Stebbings / Jason（主持与对谈）"
+      },
+      {
+        "id": "S2",
+        "gender": "male",
+        "voice_id": "V2_T2S0",
+        "name_guess": "Rory（对谈嘉宾）"
+      }
+    ],
+    "turns": 42,
+    "empty_zh_turns": 0,
+    "chapters": 5,
+    "audio_probe": {
+      "codec_name": "mp3",
+      "sample_rate": "24000",
+      "channels": 1,
+      "bit_rate": "128000"
+    },
+    "cover": {
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 1647302
+    },
+    "cover_plain": {
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 1799982
+    },
+    "webhooks_received": 8,
+    "webhook_statuses": [
+      "running",
+      "succeeded"
+    ]
+  },
+  "regenerate_cover": {
+    "cover": {
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 1902476
+    },
+    "cover_plain": {
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 2047599
+    },
+    "meta": {
+      "provider": "api",
+      "model": "gemini-3.1-flash-image"
+    }
+  },
+  "multilingual_kimi": {
+    "ja_src": "今日は生成AIの話。",
+    "ja_zh": "今天来聊聊生成式AI。",
+    "ko_src": "오늘은 인공지능 이야기입니다.",
+    "ko_zh": "今天我们来聊聊人工智能。"
+  },
+  "ok": true,
+  "align_and_cancel_live": {
+    "elapsed_s": 10.56,
+    "detected_language": "en",
+    "turns": 4,
+    "matched_turns": 4,
+    "sample0": {
+      "index": 0,
+      "speaker_id": "S2",
+      "text_src": "As crazy as this may sound, I think folks are almost underestimating Anthropic. Never has such a successful startup maimed itself so poorly that I can think of as open AI. To pay for all this infra, to pay for all these GPUs and infra and inference, we got to get rid of the people. I think that the Chinese open-weight models are pretty much over in the US.",
+      "text_zh": "这话听着可能有点离谱但我觉得大家几乎是在低估Entropic我从没见过哪家这么成功的创业公司能像OpenAI这样把自己搞得这么惨要付这些基础设施的钱要付这些GPU基建和推理的钱我们就得把人裁掉",
+      "src_start_ms": 0,
+      "src_end_ms": 17260,
+      "zh_start_ms": 0,
+      "zh_end_ms": 15160
+    },
+    "ssrf_guard_ok": true,
+    "lang_guard_ok": true,
+    "cancel_job_ok": true
+  }
+}
